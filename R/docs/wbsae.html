@@ -1,0 +1,4041 @@
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Help for package wbsae</title>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css'>
+<script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js'></script>
+<script>const macros = {'\\R': '\\textsf{R}', '\\mbox': '\\text', '\\code': '\\texttt'};
+document.addEventListener('DOMContentLoaded', function () { if (typeof katex === 'undefined') return;
+  for (const el of document.getElementsByClassName('reqn')) katex.render(el.textContent, el,
+    {throwOnError: false, macros: macros, displayMode: el.tagName === 'P' }); });</script>
+<style>
+@media screen {
+    .container {
+	padding-right: 10px;
+	padding-left: 10px;
+	margin-right: auto;
+	margin-left: auto;
+	max-width: 900px;
+    }
+}
+
+.rimage img { /* from knitr - for examples and demos */
+    width: 96%;
+    margin-left: 2%;
+} 	
+
+.katex { font-size: 1.1em; }
+
+code {
+    color: inherit;
+    background: inherit;
+}
+
+body {
+    line-height: 1.4;
+    background: white;
+    color: black;
+}
+
+a:link {
+    background: white;
+    color: blue;
+}
+
+a:visited {
+    background: white;
+    color: rgb(50%, 0%, 50%);
+}
+
+h1 {
+    background: white;
+    color: rgb(55%, 55%, 55%);
+    font-family: monospace;
+    font-size: 1.4em; /* x-large; */
+    text-align: center;
+}
+
+h2 {
+    background: white;
+    color: rgb(40%, 40%, 40%);
+    font-family: monospace;
+    font-size: 1.2em; /* large; */
+    text-align: center;
+}
+
+h3 {
+    background: white;
+    color: rgb(40%, 40%, 40%);
+    font-family: monospace;
+    font-size: 1.2em; /* large; */
+}
+
+h4 {
+    background: white;
+    color: rgb(40%, 40%, 40%);
+    font-family: monospace;
+    font-style: italic;
+    font-size: 1.2em; /* large; */
+}
+
+h5 {
+    background: white;
+    color: rgb(40%, 40%, 40%);
+    font-family: monospace;
+}
+
+h6 {
+    background: white;
+    color: rgb(40%, 40%, 40%);
+    font-family: monospace;
+    font-style: italic;
+}
+
+img.toplogo {
+    width: 4em;
+    vertical-align: middle;
+}
+
+img.arrow {
+    width: 30px;
+    height: 30px;
+    border: 0;
+}
+
+span.acronym {
+    font-size: small;
+}
+
+span.env {
+    font-family: monospace;
+}
+
+span.file {
+    font-family: monospace;
+}
+
+span.option{
+    font-family: monospace;
+}
+
+span.pkg {
+    font-weight: bold;
+}
+
+span.samp{
+    font-family: monospace;
+}
+
+div.vignettes a:hover {
+    background: rgb(85%, 85%, 85%);
+}
+
+tr {
+    vertical-align: top;
+}
+
+span.rlang {
+    font-family: Courier New, Courier;
+    color: #666666;
+}
+
+body { margin: 0 auto; } h2 { text-align: left; } table.desc td:first-child { vertical-align: top;
+font-weight: bold; white-space: nowrap; padding-right: 1em; } pre { background: #f8f8f8; padding: .5em; overflow-x: auto; }
+</style></head><body><div class='container'>
+<h1>Package &lsquo;wbsae&rsquo;</h1>
+<p style='text-align:center'>October 24, 2026</p>
+<table class='desc'>
+<tr><td>Type:</td><td>Package</td></tr>
+<tr><td>Title:</td><td>Unit-Level Small Area Estimation of Poverty and Inequality</td></tr>
+<tr><td>Version:</td><td>1.0.0</td></tr>
+<tr><td>Description:</td><td>Unit-level small area estimation of poverty and inequality, an R implementation of the World Bank 'sae' Stata package. The package fits nested error models to household survey data with the ELL or Henderson III variance decomposition, survey weights and heteroskedastic errors (alpha model), or by REML with one or two levels of random effects. It then simulates welfare for every household of a census to estimate the mean, the Foster-Greer-Thorbecke poverty measures, generalized entropy indices and the Gini at several aggregation levels. Methods: ELL (Elbers, Lanjouw and Lanjouw (2003) &lt;doi:10.1111/1468-0262.00399&gt;), empirical best and census empirical best prediction with parametric bootstrap MSE (Molina and Rao (2010) &lt;doi:10.1002/cjs.10051&gt;; Corral, Molina and Nguyen (2021) &lt;doi:10.1080/00949655.2021.1926460&gt;), the twofold nested error model (Marhuenda et al. (2017) &lt;doi:10.1111/rssa.12306&gt;), benchmarking, zero-skewness Box-Cox and log-shift transformations, automatic model selection, and a portable file format for census and simulated data shared with the Python package 'wbsae'.</td></tr>
+<tr><td>License:</td><td>GPL (&gt;= 3)</td></tr>
+<tr><td>Encoding:</td><td>UTF-8</td></tr>
+<tr><td>Language:</td><td>en-US</td></tr>
+<tr><td>Depends:</td><td>R (&gt;= 3.6)</td></tr>
+<tr><td>Imports:</td><td>jsonlite, stats, utils</td></tr>
+<tr><td>Suggests:</td><td>testthat (&gt;= 3.0.0), lme4, haven</td></tr>
+<tr><td>Author:</td><td>Minh Cong Nguyen [aut, cre], Paul Andres Corral Rodas [aut], Joao Pedro Azevedo [aut], Qinghua Zhao [aut]</td></tr>
+<tr><td>Maintainer:</td><td>Minh Cong Nguyen &lt;mnguyen3@worldbank.org&gt;</td></tr>
+</table>
+<h2>Contents</h2><ul style='columns: 1'>
+<li><a href='#wbsae-package'><code>wbsae-package</code></a>: wbsae: Unit-Level Small Area Estimation of Poverty</li>
+<li><a href='#bcskew0'><code>bcskew0</code></a>: Zero-skewness Box-Cox transformation (Stata bcskew0)</li>
+<li><a href='#boxcox'><code>boxcox</code></a>: Box-Cox transformation and its inverse</li>
+<li><a href='#coef_table'><code>coef_table</code></a>: Coefficient table of a first-stage fit</li>
+<li><a href='#direct_indicators'><code>direct_indicators</code></a>: Indicators of one welfare vector by aggregation level</li>
+<li><a href='#draw_parameters'><code>draw_parameters</code></a>: Draw the model parameters used by the ELL simulation</li>
+<li><a href='#fgt'><code>fgt</code></a>: Poverty and inequality indicators of a welfare vector</li>
+<li><a href='#fit_lmm'><code>fit_lmm</code></a>: Fit the first stage of ELL or Henderson III (sae model lmm / h3 / ell)</li>
+<li><a href='#fit_nested'><code>fit_nested</code></a>: REML estimation of one-fold and two-fold nested error models (low level)</li>
+<li><a href='#indicator_names'><code>indicator_names</code></a>: Output column names for a set of indicators</li>
+<li><a href='#inv_lnskew'><code>inv_lnskew</code></a>: Inverse of the log-shift transformation</li>
+<li><a href='#lmm_scalars'><code>lmm_scalars</code></a>: Diagnostics and variance components of a first-stage fit</li>
+<li><a href='#lnskew0'><code>lnskew0</code></a>: Zero-skewness log-shift transformation (Stata lnskew0 / lnskew0w)</li>
+<li><a href='#make_population'><code>make_population</code></a>: Simulate a population with a two-fold nested error structure</li>
+<li><a href='#make_survey'><code>make_survey</code></a>: Draw a stratified simple random sample from a population</li>
+<li><a href='#parse_indicators'><code>parse_indicators</code></a>: Parse the indicators option</li>
+<li><a href='#pline_name'><code>pline_name</code></a>: Suffix of output columns for a poverty line</li>
+<li><a href='#predict_xb'><code>predict_xb</code></a>: Linear prediction from the GLS coefficients</li>
+<li><a href='#print_methods'><code>print_methods</code></a>: Print methods for wbsae results</li>
+<li><a href='#read_census'><code>read_census</code></a>: Read a whole .wbsae file into a data frame</li>
+<li><a href='#sae'><code>sae</code></a>: Stata-style dispatcher for the sae commands</li>
+<li><a href='#sae_col'><code>sae_col</code></a>: Read one column of a .wbsae file</li>
+<li><a href='#sae_data_export'><code>sae_data_export</code></a>: Export a ydump or census file (sae data export)</li>
+<li><a href='#sae_data_import'><code>sae_data_import</code></a>: Import target (census) data (sae data import)</li>
+<li><a href='#sae_file'><code>sae_file</code></a>: Open a .wbsae data file</li>
+<li><a href='#sae_model_auto'><code>sae_model_auto</code></a>: Automatic model selection (sae model auto)</li>
+<li><a href='#sae_model_reml'><code>sae_model_reml</code></a>: Fit a one-fold nested error model by REML (sae model reml)</li>
+<li><a href='#sae_model_reml2'><code>sae_model_reml2</code></a>: Fit a two-fold nested error model by REML (sae model reml2)</li>
+<li><a href='#sae_proc_indicators'><code>sae_proc_indicators</code></a>: Indicators from saved simulations (sae proc indicator)</li>
+<li><a href='#sae_proc_stats'><code>sae_proc_stats</code></a>: Profiles of the poor from saved simulations (sae proc stats)</li>
+<li><a href='#sae_sim_auto'><code>sae_sim_auto</code></a>: Run every ELL simulation option and stack the results (sae sim auto)</li>
+<li><a href='#sae_sim_censuseb'><code>sae_sim_censuseb</code></a>: CensusEB estimates with parametric bootstrap MSE (sae sim h3 / sae sim elleb)</li>
+<li><a href='#sae_sim_lmm'><code>sae_sim_lmm</code></a>: ELL simulation of welfare in the census (sae sim lmm / sae sim ell)</li>
+<li><a href='#sae_sim_reml'><code>sae_sim_reml</code></a>: EB and CensusEB under a one-fold REML model with bootstrap MSE (sae sim reml)</li>
+<li><a href='#sae_sim_reml2'><code>sae_sim_reml2</code></a>: CensusEB under a two-fold REML model with bootstrap MSE (sae sim reml2)</li>
+<li><a href='#sae_transform'><code>sae_transform</code></a>: Transformation of the dependent variable used by the simulation functions</li>
+<li><a href='#sae_writer'><code>sae_writer</code></a>: Write a .wbsae file column by column</li>
+<li><a href='#stata_pctile'><code>stata_pctile</code></a>: Percentiles as computed by Stata</li>
+<li><a href='#stepvif'><code>stepvif</code></a>: Remove covariates with a high variance inflation factor</li>
+<li><a href='#summary.sae_lmm'><code>summary.sae_lmm</code></a>: Display a first-stage fit</li>
+<li><a href='#vif'><code>vif</code></a>: Variance inflation factors</li>
+<li><a href='#wskew'><code>wskew</code></a>: Skewness as computed by Stata</li>
+</ul>
+<hr>
+<h2 id='wbsae-package'>wbsae: Unit-Level Small Area Estimation of Poverty</h2><span id='topic+wbsae'></span><span id='topic+wbsae-package'></span>
+
+<h3>Description</h3>
+
+<p>R implementation of the World Bank Stata package <code><a href='#topic+sae'>sae</a></code> (version 2.2.4, Mata library
+<code>lsae_povmap</code> 0.6) for unit-level small area estimation of poverty and inequality.
+The package fits nested-error regression models to household survey data and simulates
+welfare for every household of a census (or another large target data set) to produce
+area-level estimates of mean welfare, poverty (FGT0, FGT1, FGT2) and inequality (GE(0), GE(1),
+GE(2), Gini), together with their noise.
+</p>
+
+
+<h3>Details</h3>
+
+<p><strong>Methods.</strong>
+</p>
+
+<ul>
+<li><p> ELL (Elbers, Lanjouw and Lanjouw 2003): <code><a href='#topic+sae_sim_ell'>sae_sim_ell</a></code>, <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code>.
+</p>
+</li>
+<li><p> CensusEB under a Henderson III or ELL fit with parametric bootstrap MSE (Corral, Molina and
+Nguyen 2021): <code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>, <code><a href='#topic+sae_sim_elleb'>sae_sim_elleb</a></code>.
+</p>
+</li>
+<li><p> EB and CensusEB under a one-fold nested error model fitted by REML (Molina and Rao 2010):
+<code><a href='#topic+sae_sim_reml'>sae_sim_reml</a></code>.
+</p>
+</li>
+<li><p> CensusEB under a two-fold nested error model (Marhuenda et al. 2017):
+<code><a href='#topic+sae_sim_reml2'>sae_sim_reml2</a></code>.
+</p>
+</li></ul>
+
+<p>All methods accept survey weights, heteroskedastic household errors through an alpha model
+(ELL and H3 fits), the transformations <code>lny</code>, <code>bcox</code>, <code>lnskew</code> and <code>lnskew_w</code>,
+several poverty lines or a poverty-line variable, and any set of hierarchical aggregation levels.
+</p>
+<p><strong>Workflow.</strong>
+</p>
+
+<ol>
+<li><p> Import the census once with <code><a href='#topic+sae_data_import'>sae_data_import</a></code>.
+</p>
+</li>
+<li><p> Fit and select the model on the survey: <code><a href='#topic+sae_model_h3'>sae_model_h3</a></code>, <code><a href='#topic+sae_model_ell'>sae_model_ell</a></code>,
+<code><a href='#topic+sae_model_reml'>sae_model_reml</a></code>, <code><a href='#topic+sae_model_reml2'>sae_model_reml2</a></code>, <code><a href='#topic+sae_model_auto'>sae_model_auto</a></code>.
+</p>
+</li>
+<li><p> Simulate small area estimates: <code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>, <code><a href='#topic+sae_sim_reml'>sae_sim_reml</a></code>,
+<code><a href='#topic+sae_sim_reml2'>sae_sim_reml2</a></code>, <code><a href='#topic+sae_sim_ell'>sae_sim_ell</a></code>.
+</p>
+</li>
+<li><p> Optionally save the simulated welfare vectors (<code>ydump</code>) and post-process them with
+<code><a href='#topic+sae_proc_indicators'>sae_proc_indicators</a></code> and <code><a href='#topic+sae_proc_stats'>sae_proc_stats</a></code>.
+</p>
+</li></ol>
+
+<p><strong>Correspondence with Stata.</strong> Every <code><a href='#topic+sae'>sae</a></code> subcommand has a function of the same name
+(<code>sae sim h3</code> is <code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>), and every option keeps its Stata name in lower case.
+<code><a href='#topic+sae'>sae</a></code> offers a Stata-style dispatcher. On the same data, first-stage estimates equal
+Stata's to every displayed digit. Simulated estimates agree in distribution: Stata and R use
+different random-number generators, so they never match digit for digit.
+</p>
+<p><strong>Differences from Stata.</strong> Census and ydump files use the portable <code>.wbsae</code> format
+(<code><a href='#topic+sae_file'>sae_file</a></code>), shared with the Python package <code><a href='#topic+wbsae'>wbsae</a></code>. The zero-skewness
+transformations are solved exactly (Stata stops at |skewness| &lt; 0.001). Simulated welfare that
+cannot be back-transformed is excluded rather than counted as zero.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p><strong>Maintainer</strong>: Minh Cong Nguyen <a href="mailto:mnguyen3@worldbank.org">mnguyen3@worldbank.org</a>
+</p>
+<p>Authors:
+</p>
+
+<ul>
+<li><p> Paul Andres Corral Rodas <a href="mailto:pcorralrodas@worldbank.org">pcorralrodas@worldbank.org</a>
+</p>
+</li>
+<li><p> Joao Pedro Azevedo
+</p>
+</li>
+<li><p> Qinghua Zhao
+</p>
+</li></ul>
+
+
+
+<h3>References</h3>
+
+<p>Corral, P., Molina, I. and Nguyen, M. (2021). Pull your small area estimates up by the
+bootstraps. <em>Journal of Statistical Computation and Simulation</em>, 91(16), 3304&ndash;3357.
+</p>
+<p>Elbers, C., Lanjouw, J. O. and Lanjouw, P. (2003). Micro-level estimation of poverty and
+inequality. <em>Econometrica</em>, 71(1), 355&ndash;364.
+</p>
+<p>Marhuenda, Y., Molina, I., Morales, D. and Rao, J. N. K. (2017). Poverty mapping in small
+areas under a twofold nested error regression model. <em>Journal of the Royal Statistical
+Society A</em>, 180(4), 1111&ndash;1136.
+</p>
+<p>Molina, I. and Rao, J. N. K. (2010). Small area estimation of poverty indicators.
+<em>Canadian Journal of Statistics</em>, 38(3), 369&ndash;385.
+</p>
+<p>Van der Weide, R. (2014). GLS estimation and empirical Bayes prediction for linear mixed
+models with heteroskedasticity and sampling weights: a background study for the POVMAP project.
+<em>World Bank Policy Research Working Paper</em> 7028.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Stata package: <a href="https://github.com/pcorralrodas/SAE-Stata-Package">https://github.com/pcorralrodas/SAE-Stata-Package</a>
+</p>
+
+<hr>
+<h2 id='bcskew0'>Zero-skewness Box-Cox transformation (Stata bcskew0)</h2><span id='topic+bcskew0'></span>
+
+<h3>Description</h3>
+
+<p>Finds <code class="reqn">\lambda</code> such that <code class="reqn">(x^\lambda - 1)/\lambda</code> has zero skewness,
+and returns the transformed variable. The <code>bcox</code> option of the simulation functions
+uses it.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>bcskew0(x, weights = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="bcskew0_:_x">x</code></td>
+<td>
+<p>Strictly positive numeric vector (missing values are kept as <code>NA</code>).</p>
+</td></tr>
+<tr><td><code id="bcskew0_:_weights">weights</code></td>
+<td>
+<p>Optional weights for the skewness.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The root is found to machine precision with <code>uniroot</code>. Stata's
+<code><a href='#topic+bcskew0'>bcskew0</a></code> stops iterating when the absolute skewness falls below 0.001, so its
+<code class="reqn">\lambda</code> may differ from this one in the third or fourth significant digit.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A list with <code>values</code> (transformed vector), <code>lambda</code> and <code>skewness</code>
+(the skewness at the solution, about 0).
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+lnskew0'>lnskew0</a></code>, <code><a href='#topic+boxcox'>boxcox</a></code>, <code><a href='#topic+wskew'>wskew</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+b &lt;- bcskew0(pop$E_Y)
+b$lambda
+wskew(b$values)
+</code></pre>
+
+<hr>
+<h2 id='boxcox'>Box-Cox transformation and its inverse</h2><span id='topic+boxcox'></span><span id='topic+inv_boxcox'></span>
+
+<h3>Description</h3>
+
+<p>Box-Cox transformation and its inverse
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>boxcox(x, lam)
+
+inv_boxcox(y, lam)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="boxcox_:_x">x</code></td>
+<td>
+<p>Positive values.</p>
+</td></tr>
+<tr><td><code id="boxcox_:_lam">lam</code></td>
+<td>
+<p>Parameter <code class="reqn">\lambda</code>; <code class="reqn">|\lambda| &lt; 10^{-12}</code> gives the log.</p>
+</td></tr>
+<tr><td><code id="boxcox_:_y">y</code></td>
+<td>
+<p>Transformed values.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p><code><a href='#topic+boxcox'>boxcox</a></code>: <code class="reqn">(x^\lambda - 1)/\lambda</code>. <code><a href='#topic+inv_boxcox'>inv_boxcox</a></code>:
+<code class="reqn">(\lambda y + 1)^{1/\lambda}</code> (<code>NaN</code> where <code class="reqn">\lambda y + 1 &lt; 0</code>).
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+bcskew0'>bcskew0</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- c(1, 5, 20)
+inv_boxcox(boxcox(x, -0.04), -0.04)
+</code></pre>
+
+<hr>
+<h2 id='coef_table'>Coefficient table of a first-stage fit</h2><span id='topic+coef_table'></span>
+
+<h3>Description</h3>
+
+<p>Coefficient table of a first-stage fit
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>coef_table(m, which = "gls")
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="coef_table_:_m">m</code></td>
+<td>
+<p>A <code>sae_lmm</code> object (<code><a href='#topic+fit_lmm'>fit_lmm</a></code>).</p>
+</td></tr>
+<tr><td><code id="coef_table_:_which">which</code></td>
+<td>
+<p><code>"gls"</code> (final model), <code>"ols"</code> (beta model) or <code>"alpha"</code>
+(heteroskedasticity model).</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A data frame with columns <code>coef</code>, <code>std_err</code>, <code>z</code> and <code>p_value</code>
+(normal approximation, as in Stata), one row per coefficient, <code>_cons</code> last.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+fit_lmm'>fit_lmm</a></code>, <code><a href='#topic+lmm_scalars'>lmm_scalars</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+m &lt;- sae_model_h3(svy, Y ~ x1 + x2, area = "HID", zvar = "x1")
+coef_table(m, "ols")
+coef_table(m, "alpha")
+coef_table(m, "gls")
+</code></pre>
+
+<hr>
+<h2 id='direct_indicators'>Indicators of one welfare vector by aggregation level</h2><span id='topic+direct_indicators'></span>
+
+<h3>Description</h3>
+
+<p>Computes the mean and the requested indicators of a single welfare vector,
+for example direct survey estimates, at every aggregation level.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>direct_indicators(
+  y,
+  w,
+  area,
+  aggids,
+  indicators = "fgt0",
+  plines = numeric(0),
+  plv = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="direct_indicators_:_y">y</code></td>
+<td>
+<p>Welfare.</p>
+</td></tr>
+<tr><td><code id="direct_indicators_:_w">w</code></td>
+<td>
+<p>Weights.</p>
+</td></tr>
+<tr><td><code id="direct_indicators_:_area">area</code></td>
+<td>
+<p>Hierarchical numeric area identifier.</p>
+</td></tr>
+<tr><td><code id="direct_indicators_:_aggids">aggids</code></td>
+<td>
+<p>Aggregation levels (digits truncated from <code>area</code>).</p>
+</td></tr>
+<tr><td><code id="direct_indicators_:_indicators">indicators</code></td>
+<td>
+<p>Indicators (see <code><a href='#topic+parse_indicators'>parse_indicators</a></code>).</p>
+</td></tr>
+<tr><td><code id="direct_indicators_:_plines">plines</code></td>
+<td>
+<p>Numeric poverty lines.</p>
+</td></tr>
+<tr><td><code id="direct_indicators_:_plv">plv</code></td>
+<td>
+<p>Named list of poverty-line vectors, one element per line variable named in
+<code>plines</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A data frame with <code>Unit</code>, <code>nHHLDs</code>, <code>nIndividuals</code> (sum of weights),
+<code>Mean</code> and the <code>avg_*</code> indicators.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+fgt'>fgt</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+head(direct_indicators(svy$E_Y, svy$hhsize, svy$HID, aggids = 2,
+                       indicators = c("fgt0", "gini"), plines = 16.5))
+</code></pre>
+
+<hr>
+<h2 id='draw_parameters'>Draw the model parameters used by the ELL simulation</h2><span id='topic+draw_parameters'></span>
+
+<h3>Description</h3>
+
+<p>Draws <code>rep</code> sets of parameters (<code class="reqn">\beta</code>, alpha-model coefficients and variance
+components) in the way the second stage of <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code> does: parametrically or by
+cluster bootstrap.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>draw_parameters(
+  model,
+  rep,
+  bootstrap = FALSE,
+  eta = "normal",
+  epsilon = "normal",
+  ebest = NULL,
+  seed = 123456789,
+  vce = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="draw_parameters_:_model">model</code></td>
+<td>
+<p>A <code>sae_lmm</code> object.</p>
+</td></tr>
+<tr><td><code id="draw_parameters_:_rep">rep</code></td>
+<td>
+<p>Number of parameter sets.</p>
+</td></tr>
+<tr><td><code id="draw_parameters_:_bootstrap">bootstrap</code></td>
+<td>
+<p>Cluster bootstrap instead of parametric drawing (always used for H3).</p>
+</td></tr>
+<tr><td><code id="draw_parameters_:_eta">eta</code>, <code id="draw_parameters_:_epsilon">epsilon</code></td>
+<td>
+<p><code>"normal"</code> or <code>"nonnormal"</code>.</p>
+</td></tr>
+<tr><td><code id="draw_parameters_:_ebest">ebest</code></td>
+<td>
+<p>Empirical-best location effects; defaults to the setting of <code>model</code>.</p>
+</td></tr>
+<tr><td><code id="draw_parameters_:_seed">seed</code></td>
+<td>
+<p>Random seed.</p>
+</td></tr>
+<tr><td><code id="draw_parameters_:_vce">vce</code></td>
+<td>
+<p>OLS variance estimator used in the bootstrap refits; defaults to the model's.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Parametric drawing (ELL only): <code class="reqn">\beta \sim N(\hat\beta_{GLS}, \hat V_{GLS})</code>,
+alpha coefficients from their estimated normal distribution, and <code class="reqn">\sigma^2_\eta</code> from a
+gamma distribution with the estimated mean and sampling variance. Bootstrap: the first stage is
+refitted on samples of areas (or PSUs) drawn with replacement.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A list of <code>rep</code> parameter sets, each a list with <code>b</code>, <code>a</code>, <code>maxA</code>,
+<code>varr</code>, <code>s2u</code>, <code>s2e</code>, <code>eta_vec</code>, <code>eps_vec</code> and <code>loc</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code>, <code><a href='#topic+fit_lmm'>fit_lmm</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+m &lt;- sae_model_ell(svy, Y ~ x1 + x2, area = "HID", ebest = FALSE)
+p &lt;- draw_parameters(m, rep = 3)
+t(sapply(p, function(s) c(s$b, s2u = s$s2u)))
+</code></pre>
+
+<hr>
+<h2 id='fgt'>Poverty and inequality indicators of a welfare vector</h2><span id='topic+fgt'></span><span id='topic+ge'></span><span id='topic+gini'></span>
+
+<h3>Description</h3>
+
+<p>Scalar versions of the indicators (Mata <code>_fFGT</code>, <code>_fGE</code>,
+<code>_fGini</code>).
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>fgt(y, z, w = NULL, alpha = 0)
+
+ge(y, w = NULL, alpha = 0)
+
+gini(y, w = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="fgt_:_y">y</code></td>
+<td>
+<p>Welfare.</p>
+</td></tr>
+<tr><td><code id="fgt_:_z">z</code></td>
+<td>
+<p>Poverty line.</p>
+</td></tr>
+<tr><td><code id="fgt_:_w">w</code></td>
+<td>
+<p>Optional weights.</p>
+</td></tr>
+<tr><td><code id="fgt_:_alpha">alpha</code></td>
+<td>
+<p>FGT parameter (0 headcount, 1 gap, 2 severity) or GE parameter (0 mean log
+deviation, 1 Theil, 2 half the squared coefficient of variation).</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A number. <code><a href='#topic+fgt'>fgt</a></code>: <code class="reqn">\sum w 1(y &lt; z)((z - y)/z)^\alpha / \sum w</code>. Note that the
+simulation functions count <code class="reqn">y \le z</code> as poor, like Stata. <code><a href='#topic+ge'>ge</a></code>: generalized entropy
+index. <code><a href='#topic+gini'>gini</a></code>: Gini coefficient.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+direct_indicators'>direct_indicators</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>y &lt;- exp(rnorm(1000, 3, 0.5))
+c(fgt0 = fgt(y, 15), fgt1 = fgt(y, 15, alpha = 1), theil = ge(y, alpha = 1), gini = gini(y))
+</code></pre>
+
+<hr>
+<h2 id='fit_lmm'>Fit the first stage of ELL or Henderson III (sae model lmm / h3 / ell)</h2><span id='topic+fit_lmm'></span><span id='topic+sae_model_lmm'></span><span id='topic+sae_model_h3'></span><span id='topic+sae_model_ell'></span>
+
+<h3>Description</h3>
+
+<p>Fits the nested-error model <code class="reqn">y_{ch} = x_{ch}'\beta + \eta_c + \varepsilon_{ch}</code> to survey
+data, where <code class="reqn">c</code> indexes the area (cluster) and <code class="reqn">h</code> the household. The function first
+runs OLS, then decomposes the residuals into location effects and household errors (Henderson
+method III or ELL), optionally models heteroskedastic household errors (alpha model), and finally
+re-estimates <code class="reqn">\beta</code> by feasible GLS. These are the first-stage estimates that the
+simulation functions use. <code><a href='#topic+sae_model_h3'>sae_model_h3</a></code> and <code><a href='#topic+sae_model_ell'>sae_model_ell</a></code> are <code>sae model h3</code>
+and <code>sae model ell</code>; <code><a href='#topic+sae_model_lmm'>sae_model_lmm</a></code> is <code>sae model lmm</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>fit_lmm(
+  data,
+  y,
+  x = NULL,
+  area,
+  weights = NULL,
+  varest = "h3",
+  zvar = NULL,
+  yhat = NULL,
+  yhat2 = NULL,
+  vce = NULL,
+  new = TRUE,
+  ebest = TRUE,
+  uniqid = NULL,
+  psu = NULL,
+  alfatest = NULL,
+  method = NULL,
+  rep = 0,
+  bootstrap = FALSE,
+  matbeta = NULL,
+  seed = 123456789,
+  verbose = FALSE
+)
+
+sae_model_lmm(data, y, x = NULL, area, varest, ...)
+
+sae_model_h3(data, y, x = NULL, area, ...)
+
+sae_model_ell(data, y, x = NULL, area, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="fit_lmm_:_data">data</code></td>
+<td>
+<p>Survey data frame.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_y">y</code></td>
+<td>
+<p>Dependent variable name, or a formula <code>y ~ x1 + x2</code> (then <code>x</code> is
+ignored).</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_x">x</code></td>
+<td>
+<p>Covariate names (a constant is always added).</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_area">area</code></td>
+<td>
+<p>Area (cluster) variable for the location effect.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_weights">weights</code></td>
+<td>
+<p>Survey weights, as a variable name or a vector (Stata analytic weights,
+<code>[aw=]</code>).</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_varest">varest</code></td>
+<td>
+<p>Variance decomposition: <code>"h3"</code> (Henderson III, Van der Weide 2014) or
+<code>"ell"</code> (Elbers, Lanjouw and Lanjouw 2003).</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_zvar">zvar</code></td>
+<td>
+<p>Variables entering the alpha model directly.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_yhat">yhat</code></td>
+<td>
+<p>Variables entering the alpha model interacted with the OLS linear prediction;
+<code>"_one"</code> adds the prediction itself.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_yhat2">yhat2</code></td>
+<td>
+<p>As <code>yhat</code>, interacted with the squared linear prediction.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_vce">vce</code></td>
+<td>
+<p>Variance estimator of the OLS and alpha models: <code>"robust"</code>,
+<code>"cluster"</code>, <code>"ell"</code> or <code>"none"</code>. Defaults to <code>"robust"</code> when
+<code>new = TRUE</code> and <code>"ell"</code> otherwise.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_new">new</code></td>
+<td>
+<p>Use the defaults of the current Stata commands (<code>new</code> option).</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_ebest">ebest</code></td>
+<td>
+<p>Compute empirical-best (EB) location effects and their variances (needed by the
+CensusEB simulations); otherwise location effects are area means of the GLS residuals.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_uniqid">uniqid</code></td>
+<td>
+<p>Household identifier (used to order the data reproducibly).</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_psu">psu</code></td>
+<td>
+<p>Primary sampling unit for bootstrap draws (must be nested in <code>area</code>).</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_alfatest">alfatest</code></td>
+<td>
+<p>Prefix of two variables returned in <code>$alfatest</code>: the dependent variable of
+the alpha model (<code>&lt;prefix&gt;_alfa</code>) and the OLS linear prediction (<code>&lt;prefix&gt;_xb</code>), one
+row per row of <code>data</code>. Useful to select alpha-model variables. Requires an alpha
+model (<code>zvar</code>, <code>yhat</code> or <code>yhat2</code>).</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_method">method</code></td>
+<td>
+<p>Matrix inversion method of Stata (<code>"invsym"</code>, <code>"cholinv"</code>,
+<code>"cholinv_la"</code>, <code>"luinv"</code>, <code>"luinv_la"</code>). It is checked but has no effect: the
+per-area GLS matrices are inverted in closed form, which gives the same results.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_rep">rep</code></td>
+<td>
+<p>If positive, also draw <code>rep</code> sets of second-stage parameters (see
+<code><a href='#topic+draw_parameters'>draw_parameters</a></code>), returned in <code>$params</code>.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_bootstrap">bootstrap</code></td>
+<td>
+<p>Draw those parameters by cluster bootstrap (forced for H3).</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_matbeta">matbeta</code></td>
+<td>
+<p>Optional <code>.rds</code> path where the drawn parameters are saved (Stata
+<code>matbeta()</code>).</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_seed">seed</code></td>
+<td>
+<p>Random seed for the parameter draws.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_verbose">verbose</code></td>
+<td>
+<p>Print the estimation results.</p>
+</td></tr>
+<tr><td><code id="fit_lmm_:_...">...</code></td>
+<td>
+<p>Arguments passed to <code><a href='#topic+fit_lmm'>fit_lmm</a></code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><strong>Variance components.</strong> With <code>varest = "h3"</code>, <code class="reqn">\sigma^2_\eta</code> and
+<code class="reqn">\sigma^2_\varepsilon</code> are estimated by Henderson method III adapted to survey weights. With
+<code>"ell"</code>, <code class="reqn">\sigma^2_\eta</code> is the ELL moment estimator (with its sampling variance) and
+<code class="reqn">\sigma^2_\varepsilon = MSE - \sigma^2_\eta</code>. A negative <code class="reqn">\sigma^2_\eta</code> stops the
+function: revise the model or the area level.
+</p>
+<p><strong>Alpha model.</strong> With <code>zvar</code>, <code>yhat</code> or <code>yhat2</code>, the household error
+variance follows the logistic model of ELL: <code class="reqn">\ln(e^2/(A - e^2))</code> is regressed on the alpha
+variables, with <code class="reqn">A = 1.05 \max(e^2)</code>, and <code class="reqn">\sigma^2_{\varepsilon,ch}</code> is computed with
+the delta-method correction. With H3 the variances are rescaled to average
+<code class="reqn">\sigma^2_\varepsilon</code>.
+</p>
+<p><strong>GLS and EB.</strong> <code class="reqn">\beta</code> is re-estimated by feasible GLS with survey weights. With
+<code>ebest = TRUE</code> the EB location effects and their conditional variances are stored for
+the sampled areas.
+</p>
+<p>Rows with a missing value in any model variable are dropped.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>sae_lmm</code>, a list with
+</p>
+<table>
+<tr><td><code>b_gls</code>, <code>V_gls</code></td>
+<td>
+<p>GLS coefficients and variance matrix.</p>
+</td></tr>
+<tr><td><code>b_beta</code>, <code>V_beta</code></td>
+<td>
+<p>OLS coefficients and variance matrix.</p>
+</td></tr>
+<tr><td><code>b_alpha</code>, <code>V_alpha</code></td>
+<td>
+<p>Alpha-model coefficients and variance matrix (if any).</p>
+</td></tr>
+<tr><td><code>fit</code></td>
+<td>
+<p>Internal estimates: <code>sigma_eta2</code>, <code>sigma_eps2</code>, <code>eta_ratio</code>,
+<code>var_sigma_eta2</code> (ELL), household variances <code>sige2</code>, location effects <code>loc</code>
+and residuals <code>eps</code>.</p>
+</td></tr>
+<tr><td><code>varest</code>, <code>xvar</code>, <code>zvar</code>, <code>yhat</code>, <code>yhat2</code>, <code>vce</code>, <code>ebest</code></td>
+<td>
+<p>Settings.</p>
+</td></tr>
+<tr><td><code>alfatest</code></td>
+<td>
+<p>Data frame with the <code>alfatest</code> variables, or <code>NULL</code>.</p>
+</td></tr>
+<tr><td><code>params</code></td>
+<td>
+<p>Drawn parameter sets when <code>rep &gt; 0</code>.</p>
+</td></tr>
+</table>
+<p>Use <code><a href='#topic+coef_table'>coef_table</a></code>, <code><a href='#topic+lmm_scalars'>lmm_scalars</a></code> and <code>summary()</code> to display them.
+</p>
+
+
+<h3>References</h3>
+
+<p>Elbers, C., Lanjouw, J. O. and Lanjouw, P. (2003). Micro-level estimation of poverty and
+inequality. <em>Econometrica</em>, 71(1), 355&ndash;364.
+</p>
+<p>Van der Weide, R. (2014). GLS estimation and empirical Bayes prediction for linear mixed
+models with heteroskedasticity and sampling weights. <em>World Bank Policy Research Working
+Paper</em> 7028.
+</p>
+<p>Corral, P., Molina, I. and Nguyen, M. (2021). Pull your small area estimates up by the
+bootstraps. <em>Journal of Statistical Computation and Simulation</em>, 91(16), 3304&ndash;3357.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+coef_table'>coef_table</a></code>, <code><a href='#topic+lmm_scalars'>lmm_scalars</a></code>, <code><a href='#topic+predict_xb'>predict_xb</a></code>,
+<code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>, <code><a href='#topic+sae_sim_ell'>sae_sim_ell</a></code>, <code><a href='#topic+sae_model_auto'>sae_model_auto</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop, frac = 0.2)
+
+# sae model h3 Y x1 x2, area(HID)
+m &lt;- sae_model_h3(svy, Y ~ x1 + x2, area = "HID")
+summary(m)
+coef_table(m, "gls")
+lmm_scalars(m)$eta_var
+
+# ELL with an alpha model and the alfatest variables
+m2 &lt;- sae_model_ell(svy, "Y", c("x1", "x2"), area = "HID", zvar = "x1", alfatest = "het")
+coef_table(m2, "alpha")
+head(m2$alfatest)
+</code></pre>
+
+<hr>
+<h2 id='fit_nested'>REML estimation of one-fold and two-fold nested error models (low level)</h2><span id='topic+fit_nested'></span>
+
+<h3>Description</h3>
+
+<p>REML estimation of one-fold and two-fold nested error models (low level)
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>fit_nested(y, X, acodes, scodes = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="fit_nested_:_y">y</code></td>
+<td>
+<p>Response vector.</p>
+</td></tr>
+<tr><td><code id="fit_nested_:_X">X</code></td>
+<td>
+<p>Design matrix, including the constant.</p>
+</td></tr>
+<tr><td><code id="fit_nested_:_acodes">acodes</code></td>
+<td>
+<p>Integer area codes <code>1..D</code>, with the data sorted by area.</p>
+</td></tr>
+<tr><td><code id="fit_nested_:_scodes">scodes</code></td>
+<td>
+<p>Integer subarea codes for the two-fold model, or <code>NULL</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list with <code>beta</code>, <code>V_beta</code>, <code>sigma2_e</code>, <code>sigma2_u</code>,
+<code>sigma2_u2</code> (two-fold), <code>loglik</code> (restricted log-likelihood), <code>converged</code>
+and <code>twofold</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_model_reml'>sae_model_reml</a></code>, <code><a href='#topic+sae_model_reml2'>sae_model_reml2</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+svy &lt;- svy[order(svy$HID), ]
+f &lt;- fit_nested(svy$Y, cbind(svy$x1, svy$x2, 1), as.integer(factor(svy$HID)))
+c(f$sigma2_u, f$sigma2_e)
+</code></pre>
+
+<hr>
+<h2 id='indicator_names'>Output column names for a set of indicators</h2><span id='topic+indicator_names'></span>
+
+<h3>Description</h3>
+
+<p>Output column names for a set of indicators
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>indicator_names(fgt, plines, ge, gini)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="indicator_names_:_fgt">fgt</code>, <code id="indicator_names_:_ge">ge</code></td>
+<td>
+<p>Character vectors of FGT and GE indicators.</p>
+</td></tr>
+<tr><td><code id="indicator_names_:_plines">plines</code></td>
+<td>
+<p>Numeric poverty lines or names of poverty-line variables.</p>
+</td></tr>
+<tr><td><code id="indicator_names_:_gini">gini</code></td>
+<td>
+<p>Logical.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Character vector: <code>"Mean"</code>, then <code>avg_&lt;fgt&gt;&lt;line&gt;</code> for each line and FGT
+indicator, <code>avg_&lt;ge&gt;</code> and <code>avg_gini</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+pline_name'>pline_name</a></code>, <code><a href='#topic+parse_indicators'>parse_indicators</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>indicator_names(c("fgt0", "fgt1"), list(16.57, "pvar"), "ge0", TRUE)
+</code></pre>
+
+<hr>
+<h2 id='inv_lnskew'>Inverse of the log-shift transformation</h2><span id='topic+inv_lnskew'></span>
+
+<h3>Description</h3>
+
+<p>Inverse of the log-shift transformation
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>inv_lnskew(y, gamma, sign = 1)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="inv_lnskew_:_y">y</code></td>
+<td>
+<p>Transformed values <code class="reqn">\ln(\pm x - k)</code>.</p>
+</td></tr>
+<tr><td><code id="inv_lnskew_:_gamma">gamma</code></td>
+<td>
+<p>The shift <code class="reqn">k</code>.</p>
+</td></tr>
+<tr><td><code id="inv_lnskew_:_sign">sign</code></td>
+<td>
+<p>+1 or -1, as returned by <code><a href='#topic+lnskew0'>lnskew0</a></code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p><code class="reqn">\pm(e^y + k)</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+lnskew0'>lnskew0</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>inv_lnskew(log(c(10, 20) - 0.5), 0.5)
+</code></pre>
+
+<hr>
+<h2 id='lmm_scalars'>Diagnostics and variance components of a first-stage fit</h2><span id='topic+lmm_scalars'></span>
+
+<h3>Description</h3>
+
+<p>The equivalent of the scalars that <code>sae model h3/ell</code> stores in
+<code>e()</code> and displays below the coefficient tables.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>lmm_scalars(m)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="lmm_scalars_:_m">m</code></td>
+<td>
+<p>A <code>sae_lmm</code> object (<code><a href='#topic+fit_lmm'>fit_lmm</a></code>).</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A named list: <code>rmse_beta</code>, <code>r2_beta</code>, <code>F_beta</code>, <code>r2a_beta</code>,
+<code>N_beta</code>, <code>dfm_beta</code> (OLS model); <code>eta_var</code> (<code class="reqn">\sigma^2_\eta</code>),
+<code>eps_var</code> (<code class="reqn">\sigma^2_\varepsilon</code>), <code>eta_ratio</code> (<code class="reqn">\sigma^2_\eta / MSE</code>);
+<code>var_eta_var</code> (ELL only: sampling variance of <code class="reqn">\sigma^2_\eta</code>); and, with an alpha
+model, <code>rmse_alpha</code>, <code>r2_alpha</code>, <code>F_alpha</code>, <code>r2a_alpha</code>, <code>N_alpha</code>,
+<code>dfm_alpha</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+fit_lmm'>fit_lmm</a></code>, <code><a href='#topic+coef_table'>coef_table</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+str(lmm_scalars(sae_model_ell(svy, Y ~ x1 + x2, area = "HID")))
+</code></pre>
+
+<hr>
+<h2 id='lnskew0'>Zero-skewness log-shift transformation (Stata lnskew0 / lnskew0w)</h2><span id='topic+lnskew0'></span>
+
+<h3>Description</h3>
+
+<p>Finds <code class="reqn">k</code> such that <code class="reqn">\ln(\pm x - k)</code> has zero skewness and returns the
+transformed variable. The sign is negative for a negatively skewed <code>x</code>. With
+<code>weights</code> the skewness is weighted, as in the <code>lnskew0w</code> command shipped with
+<code><a href='#topic+sae'>sae</a></code>. The <code>lnskew</code> and <code>lnskew_w</code> options of the simulation functions use it.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>lnskew0(x, weights = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="lnskew0_:_x">x</code></td>
+<td>
+<p>Numeric vector (missing values are kept as <code>NA</code>).</p>
+</td></tr>
+<tr><td><code id="lnskew0_:_weights">weights</code></td>
+<td>
+<p>Optional weights (<code>lnskew0w</code>).</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The root is found to machine precision. Stata stops iterating when the absolute
+skewness falls below 0.001, so its <code class="reqn">k</code> may differ from this one in the fourth or fifth
+significant digit.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A list with <code>values</code>, <code>gamma</code> (<code class="reqn">k</code>, Stata's <code>r(gamma)</code>),
+<code>sign</code> (+1 or -1) and <code>skewness</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+bcskew0'>bcskew0</a></code>, <code><a href='#topic+inv_lnskew'>inv_lnskew</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+l &lt;- lnskew0(pop$E_Y)
+l$gamma
+all.equal(inv_lnskew(l$values, l$gamma, l$sign), pop$E_Y)
+</code></pre>
+
+<hr>
+<h2 id='make_population'>Simulate a population with a two-fold nested error structure</h2><span id='topic+make_population'></span>
+
+<h3>Description</h3>
+
+<p>Generates the synthetic census used in the examples of the Stata package (<code>Sae example do
+file.do</code> and the validation do-files), following the design of Molina and Rao (2010) with an
+additional cluster effect.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>make_population(
+  n_obs = 20000,
+  area_size = 500,
+  psu_size = 50,
+  sigma_eta = 0.15,
+  sigma_psu = 0.07,
+  sigma_eps = 0.25,
+  beta = c(3, 0.03, -0.04),
+  seed = 734137
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="make_population_:_n_obs">n_obs</code></td>
+<td>
+<p>Number of households.</p>
+</td></tr>
+<tr><td><code id="make_population_:_area_size">area_size</code></td>
+<td>
+<p>Households per domain (<code>dom</code>).</p>
+</td></tr>
+<tr><td><code id="make_population_:_psu_size">psu_size</code></td>
+<td>
+<p>Households per cluster; clusters are the small areas <code>HID</code>.</p>
+</td></tr>
+<tr><td><code id="make_population_:_sigma_eta">sigma_eta</code></td>
+<td>
+<p>Standard deviation of the domain effect <code class="reqn">u_1</code>.</p>
+</td></tr>
+<tr><td><code id="make_population_:_sigma_psu">sigma_psu</code></td>
+<td>
+<p>Standard deviation of the cluster effect <code class="reqn">u_2</code>.</p>
+</td></tr>
+<tr><td><code id="make_population_:_sigma_eps">sigma_eps</code></td>
+<td>
+<p>Standard deviation of the household error <code class="reqn">e</code>.</p>
+</td></tr>
+<tr><td><code id="make_population_:_beta">beta</code></td>
+<td>
+<p>Coefficients <code class="reqn">(\beta_0, \beta_1, \beta_2)</code>.</p>
+</td></tr>
+<tr><td><code id="make_population_:_seed">seed</code></td>
+<td>
+<p>Random seed (passed to <code>set.seed</code>).</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Log welfare is <code class="reqn">Y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + u_1 + u_2 + e</code>, with <code class="reqn">x_1</code>
+a binary variable whose probability increases with the domain and cluster index and <code class="reqn">x_2 \sim</code>
+Bernoulli(0.2). The hierarchical area identifier is <code>HID = 100 * (100 + dom) + tdom</code>,
+where <code>tdom</code> numbers the clusters within a domain, so <code>aggids = 2</code> aggregates
+clusters to domains. The poverty line <code>pvar</code> is the 25th percentile of <code>E_Y</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A data frame with one row per household and columns <code>dom</code>, <code>tdom</code>,
+<code>x1</code>, <code>x2</code>, <code>Y</code> (log welfare), <code>weights</code> (uniform random numbers),
+<code>E_Y</code> (welfare), <code>HID</code>, <code>hhid</code>, <code>hhsize</code> (= 1), <code>uno</code> (= 1) and
+<code>pvar</code>.
+</p>
+
+
+<h3>References</h3>
+
+<p>Molina, I. and Rao, J. N. K. (2010). Small area estimation of poverty indicators.
+<em>Canadian Journal of Statistics</em>, 38(3), 369&ndash;385.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+make_survey'>make_survey</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+head(pop)
+length(unique(pop$HID))   # 100 clusters (areas)
+</code></pre>
+
+<hr>
+<h2 id='make_survey'>Draw a stratified simple random sample from a population</h2><span id='topic+make_survey'></span>
+
+<h3>Description</h3>
+
+<p>Samples a fixed fraction of the households of every group without replacement, as
+<code>sample 20, by(HID)</code> does in the Stata examples.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>make_survey(pop, frac = 0.2, by = "HID", seed = 1)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="make_survey_:_pop">pop</code></td>
+<td>
+<p>Population data frame, e.g. from <code><a href='#topic+make_population'>make_population</a></code>.</p>
+</td></tr>
+<tr><td><code id="make_survey_:_frac">frac</code></td>
+<td>
+<p>Sampling fraction within each group.</p>
+</td></tr>
+<tr><td><code id="make_survey_:_by">by</code></td>
+<td>
+<p>Name of the grouping variable.</p>
+</td></tr>
+<tr><td><code id="make_survey_:_seed">seed</code></td>
+<td>
+<p>Random seed.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>At least three households are drawn in every group (the minimum cluster size
+used by the first stage).
+</p>
+
+
+<h3>Value</h3>
+
+<p>The sampled rows of <code>pop</code>, in their original order.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+make_population'>make_population</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop, frac = 0.2)
+table(table(svy$HID))     # 10 households in each of the 100 areas
+</code></pre>
+
+<hr>
+<h2 id='parse_indicators'>Parse the indicators option</h2><span id='topic+parse_indicators'></span>
+
+<h3>Description</h3>
+
+<p>Parse the indicators option
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>parse_indicators(indicators)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="parse_indicators_:_indicators">indicators</code></td>
+<td>
+<p>Character vector or space-separated string of indicators: <code>"fgt0"</code>,
+<code>"fgt1"</code>, <code>"fgt2"</code>, <code>"ge0"</code>, <code>"ge1"</code>, <code>"ge2"</code>, <code>"gini"</code>
+(<code>"mean"</code> is accepted and ignored, since the mean is always computed). <code>NULL</code> means
+<code>"fgt0"</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list with <code><a href='#topic+fgt'>fgt</a></code> and <code><a href='#topic+ge'>ge</a></code> (character vectors, in the order given) and
+<code><a href='#topic+gini'>gini</a></code> (logical).
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+indicator_names'>indicator_names</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>parse_indicators("fgt0 fgt1 gini")
+</code></pre>
+
+<hr>
+<h2 id='pline_name'>Suffix of output columns for a poverty line</h2><span id='topic+pline_name'></span>
+
+<h3>Description</h3>
+
+<p>Reproduces Stata's <code>strtoname(strofreal(z))</code>: the line value printed with
+up to seven significant digits, with invalid characters replaced by <code>_</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>pline_name(pl)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="pline_name_:_pl">pl</code></td>
+<td>
+<p>Numeric line, or the name of a poverty-line variable.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A string, e.g. <code>"_16_57419"</code> for 16.574192 or <code>"_pvar"</code> for <code>"pvar"</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pline_name(16.574192)
+pline_name("pvar")
+</code></pre>
+
+<hr>
+<h2 id='predict_xb'>Linear prediction from the GLS coefficients</h2><span id='topic+predict_xb'></span>
+
+<h3>Description</h3>
+
+<p>Linear prediction from the GLS coefficients
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>predict_xb(m, data)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="predict_xb_:_m">m</code></td>
+<td>
+<p>A <code>sae_lmm</code> object.</p>
+</td></tr>
+<tr><td><code id="predict_xb_:_data">data</code></td>
+<td>
+<p>Data frame containing the covariates of the model.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Numeric vector <code class="reqn">x'\hat\beta_{GLS}</code>, one value per row of <code>data</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+fit_lmm'>fit_lmm</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+m &lt;- sae_model_h3(make_survey(pop), Y ~ x1 + x2, area = "HID")
+summary(predict_xb(m, pop))
+</code></pre>
+
+<hr>
+<h2 id='print_methods'>Print methods for wbsae results</h2><span id='topic+print_methods'></span><span id='topic+print.sae_auto'></span><span id='topic+print.sae_eb'></span><span id='topic+print.sae_reml'></span><span id='topic+print.sae_sim'></span>
+
+<h3>Description</h3>
+
+<p>Display the results returned by the model and simulation functions:
+<code>sae_auto</code> (<code><a href='#topic+sae_model_auto'>sae_model_auto</a></code>), <code>sae_eb</code> (<code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>,
+<code><a href='#topic+sae_sim_reml'>sae_sim_reml</a></code>, <code><a href='#topic+sae_sim_reml2'>sae_sim_reml2</a></code>), <code>sae_reml</code>
+(<code><a href='#topic+sae_model_reml'>sae_model_reml</a></code>, <code><a href='#topic+sae_model_reml2'>sae_model_reml2</a></code>) and <code>sae_sim</code>
+(<code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code>, <code><a href='#topic+sae_sim_ell'>sae_sim_ell</a></code>). For first-stage fits see
+<code><a href='#topic+summary.sae_lmm'>summary.sae_lmm</a></code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>## S3 method for class 'sae_auto'
+print(x, ...)
+
+## S3 method for class 'sae_eb'
+print(x, ...)
+
+## S3 method for class 'sae_reml'
+print(x, ...)
+
+## S3 method for class 'sae_sim'
+print(x, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="print_methods_:_x">x</code></td>
+<td>
+<p>An object of class <code>sae_auto</code>, <code>sae_eb</code>, <code>sae_reml</code> or
+<code>sae_sim</code>.</p>
+</td></tr>
+<tr><td><code id="print_methods_:_...">...</code></td>
+<td>
+<p>Ignored.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p><code>x</code>, invisibly.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+print(sae_model_reml(svy, Y ~ x1 + x2, area = "HID"))
+</code></pre>
+
+<hr>
+<h2 id='read_census'>Read a whole .wbsae file into a data frame</h2><span id='topic+read_census'></span>
+
+<h3>Description</h3>
+
+<p>Read a whole .wbsae file into a data frame
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>read_census(path)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="read_census_:_path">path</code></td>
+<td>
+<p>Path of a census or ydump file in <code>.wbsae</code> format.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A data frame with one column per stored variable.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_file'>sae_file</a></code>, <code><a href='#topic+sae_col'>sae_col</a></code>, <code><a href='#topic+sae_data_export'>sae_data_export</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+cen &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize"), area = "HID", uniqid = "hhid", dataout = cen)
+head(read_census(cen))
+</code></pre>
+
+<hr>
+<h2 id='sae'>Stata-style dispatcher for the sae commands</h2><span id='topic+sae'></span>
+
+<h3>Description</h3>
+
+<p>Calls the function that implements <code>sae &lt;cmd&gt; &lt;subcmd&gt;</code>, so that code can follow the
+Stata syntax closely: <code>sae("sim", "h3", ...)</code> is <code>sae_sim_h3(...)</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae(cmd, subcmd, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_:_cmd">cmd</code></td>
+<td>
+<p>Command: <code>"data"</code>, <code>"model"</code>, <code>"sim"</code> (also <code>"simulate"</code>,
+<code>"simulation"</code>) or <code>"proc"</code> (also <code>"process"</code>).</p>
+</td></tr>
+<tr><td><code id="sae_:_subcmd">subcmd</code></td>
+<td>
+<p>Subcommand, e.g. <code>"import"</code>, <code>"h3"</code>, <code>"reml2"</code>, <code>"indicator"</code>.</p>
+</td></tr>
+<tr><td><code id="sae_:_...">...</code></td>
+<td>
+<p>Arguments passed to the target function.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+
+<table>
+<tr>
+ <td style="text-align: left;">
+<code>sae("data", "import")</code> </td><td style="text-align: left;"> <code><a href='#topic+sae_data_import'>sae_data_import</a></code> </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+<code>sae("data", "export")</code> </td><td style="text-align: left;"> <code><a href='#topic+sae_data_export'>sae_data_export</a></code> </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+<code>sae("model", "lmm" | "h3" | "ell")</code> </td><td style="text-align: left;"> <code><a href='#topic+sae_model_lmm'>sae_model_lmm</a></code>, <code><a href='#topic+sae_model_h3'>sae_model_h3</a></code>, <code><a href='#topic+sae_model_ell'>sae_model_ell</a></code> </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+<code>sae("model", "reml" | "reml2" | "auto")</code> </td><td style="text-align: left;"> <code><a href='#topic+sae_model_reml'>sae_model_reml</a></code>, <code><a href='#topic+sae_model_reml2'>sae_model_reml2</a></code>, <code><a href='#topic+sae_model_auto'>sae_model_auto</a></code> </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+<code>sae("sim", "lmm" | "ell")</code> </td><td style="text-align: left;"> <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code>, <code><a href='#topic+sae_sim_ell'>sae_sim_ell</a></code> </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+<code>sae("sim", "h3" | "elleb")</code> </td><td style="text-align: left;"> <code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>, <code><a href='#topic+sae_sim_elleb'>sae_sim_elleb</a></code> </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+<code>sae("sim", "reml" | "reml2" | "auto")</code> </td><td style="text-align: left;"> <code><a href='#topic+sae_sim_reml'>sae_sim_reml</a></code>, <code><a href='#topic+sae_sim_reml2'>sae_sim_reml2</a></code>, <code><a href='#topic+sae_sim_auto'>sae_sim_auto</a></code> </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+<code>sae("proc", "indicator" | "ind" | "stats")</code> </td><td style="text-align: left;"> <code><a href='#topic+sae_proc_indicators'>sae_proc_indicators</a></code>, <code><a href='#topic+sae_proc_stats'>sae_proc_stats</a></code> </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+</td>
+</tr>
+
+</table>
+
+
+
+<h3>Value</h3>
+
+<p>The value of the target function.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+wbsae-package'>wbsae-package</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop, frac = 0.2)
+m &lt;- sae("model", "h3", svy, Y ~ x1 + x2, area = "HID")
+coef_table(m)
+</code></pre>
+
+<hr>
+<h2 id='sae_col'>Read one column of a .wbsae file</h2><span id='topic+sae_col'></span>
+
+<h3>Description</h3>
+
+<p>Read one column of a .wbsae file
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_col(f, name)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_col_:_f">f</code></td>
+<td>
+<p>Object returned by <code><a href='#topic+sae_file'>sae_file</a></code>.</p>
+</td></tr>
+<tr><td><code id="sae_col_:_name">name</code></td>
+<td>
+<p>Column name.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Numeric vector of length <code>f$nrow</code> (NaN converted to <code>NA</code>).
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_file'>sae_file</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+cen &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "hhsize"), area = "HID", uniqid = "hhid", dataout = cen)
+mean(sae_col(sae_file(cen), "x1"))
+</code></pre>
+
+<hr>
+<h2 id='sae_data_export'>Export a ydump or census file (sae data export)</h2><span id='topic+sae_data_export'></span>
+
+<h3>Description</h3>
+
+<p>Reads a <code>.wbsae</code> file, typically the simulated welfare vectors saved with the
+<code>ydump</code> option of the simulation functions, into one or more data frames and optionally
+saves them.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_data_export(
+  matasource,
+  numfiles = 1,
+  prefix = NULL,
+  datasave = NULL,
+  saveold = FALSE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_data_export_:_matasource">matasource</code></td>
+<td>
+<p>Path of the <code>.wbsae</code> file.</p>
+</td></tr>
+<tr><td><code id="sae_data_export_:_numfiles">numfiles</code></td>
+<td>
+<p>Split the columns into this many data frames; the last one takes the
+remainder.</p>
+</td></tr>
+<tr><td><code id="sae_data_export_:_prefix">prefix</code></td>
+<td>
+<p>If given, columns <code>_YHAT1</code>, <code>_YHAT2</code>, ... are renamed
+<code>prefix1</code>, <code>prefix2</code>, ...</p>
+</td></tr>
+<tr><td><code id="sae_data_export_:_datasave">datasave</code></td>
+<td>
+<p>Optional output path (<code>.dta</code>, <code>.csv</code> or <code>.rds</code>; no extension
+means <code>.dta</code>). With <code>numfiles &gt; 1</code>, <code>_1</code>, <code>_2</code>, ... are added to the
+file name.</p>
+</td></tr>
+<tr><td><code id="sae_data_export_:_saveold">saveold</code></td>
+<td>
+<p>Write <code>.dta</code> files in Stata 13 format.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>A ydump has the columns <code>_ByID</code>, <code>_ID</code> (area), <code>_WEIGHT</code>
+(expansion factor), <code>_YHAT1</code> ... <code>_YHATR</code> (simulated welfare, back-transformed)
+and any <code>addvars</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A data frame, or a list of <code>numfiles</code> data frames.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_proc_indicators'>sae_proc_indicators</a></code>, <code><a href='#topic+read_census'>read_census</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop)
+cen &lt;- tempfile(fileext = ".wbsae"); yd &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize"), area = "HID", uniqid = "hhid", dataout = cen)
+sae_sim_ell(svy, Y ~ x1 + x2, area = "HID", matin = cen, pwcensus = "hhsize",
+            uniqid = "hhid", rep = 5, lny = TRUE, ydump = yd)
+d &lt;- sae_data_export(yd)
+dim(d)
+</code></pre>
+
+<hr>
+<h2 id='sae_data_import'>Import target (census) data (sae data import)</h2><span id='topic+sae_data_import'></span>
+
+<h3>Description</h3>
+
+<p>Writes the variables of the census, or any other target data set, that the simulations will
+need to a column file in the portable <code>.wbsae</code> format. It is the equivalent of
+<code>sae data import</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_data_import(datain, varlist, area, uniqid, dataout, verbose = TRUE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_data_import_:_datain">datain</code></td>
+<td>
+<p>A data frame, or the path of a <code>.dta</code> (requires <span class="pkg">haven</span>), <code>.csv</code>
+or <code>.rds</code> file.</p>
+</td></tr>
+<tr><td><code id="sae_data_import_:_varlist">varlist</code></td>
+<td>
+<p>Variables to store: the covariates of the model, the expansion factor, the
+poverty-line variable, alpha-model variables and any variables to be passed with
+<code>addvars</code>. A character vector or a space-separated string.</p>
+</td></tr>
+<tr><td><code id="sae_data_import_:_area">area</code></td>
+<td>
+<p>Numeric area identifier. It must be hierarchical if estimates are wanted at
+several levels (see <code>aggids</code> in <code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>).</p>
+</td></tr>
+<tr><td><code id="sae_data_import_:_uniqid">uniqid</code></td>
+<td>
+<p>Numeric household identifier; <code>area</code> and <code>uniqid</code> must identify rows
+uniquely.</p>
+</td></tr>
+<tr><td><code id="sae_data_import_:_dataout">dataout</code></td>
+<td>
+<p>Path of the file to write.</p>
+</td></tr>
+<tr><td><code id="sae_data_import_:_verbose">verbose</code></td>
+<td>
+<p>If <code>TRUE</code>, warn about missing values in the stored variables.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Rows are sorted by <code>area</code> and <code>uniqid</code>, and columns (<code>varlist</code>, <code>area</code> and
+<code>uniqid</code>) are stored in alphabetical order, as in Stata. Missing values are kept: the
+simulation commands drop census households with a missing value in any model variable. The
+file can be read by the Python package <code><a href='#topic+wbsae'>wbsae</a></code>. Stata's Mata files cannot be read, so
+re-import the census from the original data.
+</p>
+
+
+<h3>Value</h3>
+
+<p>The path <code>dataout</code>, invisibly.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_file'>sae_file</a></code>, <code><a href='#topic+read_census'>read_census</a></code>, <code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+cen &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize", "pvar"), area = "HID", uniqid = "hhid",
+                dataout = cen)
+sae_file(cen)
+</code></pre>
+
+<hr>
+<h2 id='sae_file'>Open a .wbsae data file</h2><span id='topic+sae_file'></span><span id='topic+print.sae_file'></span>
+
+<h3>Description</h3>
+
+<p>Reads the header of a census or ydump file in the portable <code>.wbsae</code> format, which
+replaces Stata's Mata files and is shared by the R and Python packages.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_file(path)
+
+## S3 method for class 'sae_file'
+print(x, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_file_:_path">path</code></td>
+<td>
+<p>File path.</p>
+</td></tr>
+<tr><td><code id="sae_file_:_x">x</code></td>
+<td>
+<p>A <code><a href='#topic+sae_file'>sae_file</a></code> object.</p>
+</td></tr>
+<tr><td><code id="sae_file_:_...">...</code></td>
+<td>
+<p>Ignored.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The file starts with the 8-byte magic string <code>"WBSAE01\n"</code>, the length of a
+JSON header as a little-endian unsigned 64-bit integer, and the JSON header (format,
+version, kind, nrow, columns, meta). Then come the columns, each as <code>nrow</code>
+little-endian doubles, with missing values stored as NaN. Columns can therefore be read one
+at a time (<code><a href='#topic+sae_col'>sae_col</a></code>).
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code><a href='#topic+sae_file'>sae_file</a></code>: a list with <code>path</code>, <code>nrow</code>,
+<code>columns</code>, <code>kind</code> (<code>"census"</code> or <code>"ydump"</code>), <code>meta</code> and
+<code>offset</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_col'>sae_col</a></code>, <code><a href='#topic+sae_writer'>sae_writer</a></code>, <code><a href='#topic+read_census'>read_census</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+cen &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize"), area = "HID", uniqid = "hhid", dataout = cen)
+f &lt;- sae_file(cen)
+f
+summary(sae_col(f, "x1"))
+</code></pre>
+
+<hr>
+<h2 id='sae_model_auto'>Automatic model selection (sae model auto)</h2><span id='topic+sae_model_auto'></span>
+
+<h3>Description</h3>
+
+<p>Selects the covariates of the beta model and of the alpha (heteroskedasticity) model. It
+removes collinear variables and variables with a high variance inflation factor
+(<code><a href='#topic+stepvif'>stepvif</a></code>), then selects the beta model by forward AIC or stepwise p-values. Next
+it selects the alpha model among the selected covariates and their interactions with the linear
+prediction and its square. Finally it removes, one at a time, GLS coefficients with p-values
+above <code>pr</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_model_auto(
+  data,
+  y,
+  x = NULL,
+  area,
+  weights = NULL,
+  varest = "h3",
+  uniqid = NULL,
+  lny = FALSE,
+  pr = 5,
+  stepvif_threshold = 5,
+  seed = 123456789,
+  method = "vselect",
+  verbose = TRUE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_model_auto_:_data">data</code></td>
+<td>
+<p>Survey data frame.</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_y">y</code></td>
+<td>
+<p>Dependent variable name, or a formula <code>y ~ x1 + x2</code> (then <code>x</code> is
+ignored).</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_x">x</code></td>
+<td>
+<p>Covariate names (a constant is always added).</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_area">area</code></td>
+<td>
+<p>Area (cluster) variable for the location effect.</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_weights">weights</code></td>
+<td>
+<p>Survey weights, as a variable name or a vector (Stata analytic weights,
+<code>[aw=]</code>).</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_varest">varest</code></td>
+<td>
+<p>Variance decomposition: <code>"h3"</code> (Henderson III, Van der Weide 2014) or
+<code>"ell"</code> (Elbers, Lanjouw and Lanjouw 2003).</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_uniqid">uniqid</code></td>
+<td>
+<p>Household identifier (used to order the data reproducibly).</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_lny">lny</code></td>
+<td>
+<p>Unused; kept for compatibility with Stata.</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_pr">pr</code></td>
+<td>
+<p>Significance level in percent for keeping a variable.</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_stepvif_threshold">stepvif_threshold</code></td>
+<td>
+<p>Maximum variance inflation factor.</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_seed">seed</code></td>
+<td>
+<p>Seed of the auxiliary random variable used to obtain the alpha-model dependent
+variable.</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_method">method</code></td>
+<td>
+<p><code>"vselect"</code> (forward selection by AIC) or <code>"stepwise"</code>.</p>
+</td></tr>
+<tr><td><code id="sae_model_auto_:_verbose">verbose</code></td>
+<td>
+<p>Print the estimation results.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Unlike the Stata version, the constant is never removed, and <code><a href='#topic+stepvif'>stepvif</a></code> drops
+variables only while the largest VIF exceeds the threshold.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>sae_auto</code>: a list with <code>model</code> (final
+<code>sae_lmm</code> fit), <code>xvarlist</code>, <code>zvarlist</code>, <code>yhatlist</code>,
+<code>yhat2list</code>, <code>nrun</code> and <code>log</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+fit_lmm'>fit_lmm</a></code>, <code><a href='#topic+vif'>vif</a></code>, <code><a href='#topic+stepvif'>stepvif</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+svy$noise &lt;- rnorm(nrow(svy))
+a &lt;- sae_model_auto(svy, Y ~ x1 + x2 + noise, area = "HID", verbose = FALSE)
+a$xvarlist
+</code></pre>
+
+<hr>
+<h2 id='sae_model_reml'>Fit a one-fold nested error model by REML (sae model reml)</h2><span id='topic+sae_model_reml'></span>
+
+<h3>Description</h3>
+
+<p>Fits <code class="reqn">y_{dh} = x_{dh}'\beta + u_d + e_{dh}</code>, with <code class="reqn">u_d \sim N(0, \sigma^2_u)</code> and
+<code class="reqn">e_{dh} \sim N(0, \sigma^2_e)</code>, by restricted maximum likelihood. This replaces Stata's
+<code>xtmixed ..., reml</code> and is the model of the EB method of Molina and Rao (2010)
+(<code><a href='#topic+sae_sim_reml'>sae_sim_reml</a></code>).
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_model_reml(data, y, x = NULL, area, verbose = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_model_reml_:_data">data</code></td>
+<td>
+<p>Survey data frame.</p>
+</td></tr>
+<tr><td><code id="sae_model_reml_:_y">y</code></td>
+<td>
+<p>Dependent variable name, or a formula <code>y ~ x1 + x2</code>.</p>
+</td></tr>
+<tr><td><code id="sae_model_reml_:_x">x</code></td>
+<td>
+<p>Covariate names.</p>
+</td></tr>
+<tr><td><code id="sae_model_reml_:_area">area</code></td>
+<td>
+<p>Area variable.</p>
+</td></tr>
+<tr><td><code id="sae_model_reml_:_verbose">verbose</code></td>
+<td>
+<p>Print the results.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Survey weights and heteroskedasticity are not part of this model. Collinear
+covariates are dropped. The restricted likelihood is maximised with respect to the
+log-variances, and the variance matrix of <code class="reqn">\hat\beta</code> is the GLS one at the estimates.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>sae_reml</code>: a list with <code>beta</code> (named coefficients),
+<code>fit</code> (list with <code>beta</code>, <code>V_beta</code>, <code>sigma2_u</code>, <code>sigma2_e</code>,
+<code>loglik</code>, <code>converged</code>), <code>eta</code> (BLUP of <code class="reqn">u_d</code> for every observation),
+<code>xvar</code>, <code>yvar</code>, <code>n</code> and <code>n_areas</code>.
+</p>
+
+
+<h3>References</h3>
+
+<p>Molina, I. and Rao, J. N. K. (2010). Small area estimation of poverty
+indicators. <em>Canadian Journal of Statistics</em>, 38(3), 369&ndash;385.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_sim_reml'>sae_sim_reml</a></code>, <code><a href='#topic+sae_model_reml2'>sae_model_reml2</a></code>, <code><a href='#topic+fit_nested'>fit_nested</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+r &lt;- sae_model_reml(svy, Y ~ x1 + x2, area = "HID")
+r
+r$beta
+</code></pre>
+
+<hr>
+<h2 id='sae_model_reml2'>Fit a two-fold nested error model by REML (sae model reml2)</h2><span id='topic+sae_model_reml2'></span>
+
+<h3>Description</h3>
+
+<p>Fits <code class="reqn">y_{djh} = x_{djh}'\beta + u_{1d} + u_{2dj} + e_{djh}</code> with independent normal area
+effects <code class="reqn">u_{1d}</code>, subarea effects <code class="reqn">u_{2dj}</code> and household errors, by restricted
+maximum likelihood (Marhuenda et al. 2017). It is the model of <code><a href='#topic+sae_sim_reml2'>sae_sim_reml2</a></code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_model_reml2(data, y, x = NULL, subarea, area, verbose = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_model_reml2_:_data">data</code></td>
+<td>
+<p>Survey data frame.</p>
+</td></tr>
+<tr><td><code id="sae_model_reml2_:_y">y</code></td>
+<td>
+<p>Dependent variable name, or a formula <code>y ~ x1 + x2</code>.</p>
+</td></tr>
+<tr><td><code id="sae_model_reml2_:_x">x</code></td>
+<td>
+<p>Covariate names.</p>
+</td></tr>
+<tr><td><code id="sae_model_reml2_:_subarea">subarea</code></td>
+<td>
+<p>Subarea variable, a numeric hierarchical identifier.</p>
+</td></tr>
+<tr><td><code id="sae_model_reml2_:_area">area</code></td>
+<td>
+<p>Number of digits to drop from <code>subarea</code> to obtain the area:
+area = <code>trunc(subarea / 10^area)</code>.</p>
+</td></tr>
+<tr><td><code id="sae_model_reml2_:_verbose">verbose</code></td>
+<td>
+<p>Print the results.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>sae_reml</code>, as <code><a href='#topic+sae_model_reml'>sae_model_reml</a></code>, with
+<code>fit$sigma2_u</code> (area), <code>fit$sigma2_u2</code> (subarea), <code>eta</code> and <code>eta2</code>
+(BLUPs of the area and subarea effects) and <code>n_subareas</code>.
+</p>
+
+
+<h3>References</h3>
+
+<p>Marhuenda, Y., Molina, I., Morales, D. and Rao, J. N. K. (2017). Poverty mapping
+in small areas under a twofold nested error regression model. <em>Journal of the Royal
+Statistical Society A</em>, 180(4), 1111&ndash;1136.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_sim_reml2'>sae_sim_reml2</a></code>, <code><a href='#topic+sae_model_reml'>sae_model_reml</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+# subarea HID = 10101, ...; area = trunc(HID / 100)
+sae_model_reml2(svy, Y ~ x1 + x2, subarea = "HID", area = 2)
+</code></pre>
+
+<hr>
+<h2 id='sae_proc_indicators'>Indicators from saved simulations (sae proc indicator)</h2><span id='topic+sae_proc_indicators'></span>
+
+<h3>Description</h3>
+
+<p>Computes indicators, averaged over simulations, from a ydump file written by the <code>ydump</code>
+option of <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code> or <code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>. Indicators can thus be obtained
+for other poverty lines, indicators or aggregation levels without re-simulating.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_proc_indicators(
+  matasource,
+  aggids,
+  indicators = NULL,
+  plines = NULL,
+  plinevar = NULL,
+  area = NULL,
+  weight = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_proc_indicators_:_matasource">matasource</code></td>
+<td>
+<p>Path of the ydump (<code>.wbsae</code>) file.</p>
+</td></tr>
+<tr><td><code id="sae_proc_indicators_:_aggids">aggids</code></td>
+<td>
+<p>Aggregation levels (digits truncated from the area identifier).</p>
+</td></tr>
+<tr><td><code id="sae_proc_indicators_:_indicators">indicators</code></td>
+<td>
+<p>Indicators: <code>"fgt0"</code>, <code>"fgt1"</code>, <code>"fgt2"</code>, <code>"ge0"</code>,
+<code>"ge1"</code>, <code>"ge2"</code>, <code>"gini"</code>.</p>
+</td></tr>
+<tr><td><code id="sae_proc_indicators_:_plines">plines</code></td>
+<td>
+<p>Numeric poverty lines.</p>
+</td></tr>
+<tr><td><code id="sae_proc_indicators_:_plinevar">plinevar</code></td>
+<td>
+<p>Poverty-line variable stored in the ydump (pass it with <code>addvars</code> when
+simulating).</p>
+</td></tr>
+<tr><td><code id="sae_proc_indicators_:_area">area</code></td>
+<td>
+<p>Area variable in the ydump (default <code>_ID</code>).</p>
+</td></tr>
+<tr><td><code id="sae_proc_indicators_:_weight">weight</code></td>
+<td>
+<p>Weight variable in the ydump (default <code>_WEIGHT</code>).</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A data frame with <code>nSim</code>, <code>Unit</code>, <code>nHHLDs</code>, <code>nIndividuals</code>,
+<code>Mean</code>, <code>avg_*</code>, <code>StdErr</code> and <code>se_*</code> (standard deviations over
+simulations).
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_proc_stats'>sae_proc_stats</a></code>, <code><a href='#topic+sae_data_export'>sae_data_export</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop)
+cen &lt;- tempfile(fileext = ".wbsae"); yd &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize"), area = "HID", uniqid = "hhid", dataout = cen)
+sae_sim_ell(svy, Y ~ x1 + x2, area = "HID", matin = cen, pwcensus = "hhsize",
+            uniqid = "hhid", rep = 10, lny = TRUE, ydump = yd)
+sae_proc_indicators(yd, aggids = 2, indicators = c("fgt0", "fgt1", "gini"),
+                    plines = c(15, 20))
+</code></pre>
+
+<hr>
+<h2 id='sae_proc_stats'>Profiles of the poor from saved simulations (sae proc stats)</h2><span id='topic+sae_proc_stats'></span>
+
+<h3>Description</h3>
+
+<p>From a ydump file, computes for the poor and the non-poor the distribution of categorical
+variables and the mean of continuous variables, by unit and poverty line, averaged over
+simulations.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_proc_stats(
+  matasource,
+  aggids,
+  plines = NULL,
+  plinevar = NULL,
+  catvar = NULL,
+  contvar = NULL,
+  area = NULL,
+  weight = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_proc_stats_:_matasource">matasource</code></td>
+<td>
+<p>Path of the ydump (<code>.wbsae</code>) file.</p>
+</td></tr>
+<tr><td><code id="sae_proc_stats_:_aggids">aggids</code></td>
+<td>
+<p>Aggregation levels (digits truncated from the area identifier).</p>
+</td></tr>
+<tr><td><code id="sae_proc_stats_:_plines">plines</code></td>
+<td>
+<p>Numeric poverty lines.</p>
+</td></tr>
+<tr><td><code id="sae_proc_stats_:_plinevar">plinevar</code></td>
+<td>
+<p>Poverty-line variable stored in the ydump (pass it with <code>addvars</code> when
+simulating).</p>
+</td></tr>
+<tr><td><code id="sae_proc_stats_:_catvar">catvar</code></td>
+<td>
+<p>Categorical variables stored in the ydump (<code>addvars</code>).</p>
+</td></tr>
+<tr><td><code id="sae_proc_stats_:_contvar">contvar</code></td>
+<td>
+<p>Continuous variables stored in the ydump.</p>
+</td></tr>
+<tr><td><code id="sae_proc_stats_:_area">area</code></td>
+<td>
+<p>Area variable in the ydump (default <code>_ID</code>).</p>
+</td></tr>
+<tr><td><code id="sae_proc_stats_:_weight">weight</code></td>
+<td>
+<p>Weight variable in the ydump (default <code>_WEIGHT</code>).</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>For a categorical variable <code>v</code> with sorted levels <code class="reqn">1,\dots,K</code>, the column
+<code>avg_poor_1_v_k_r</code> is the share of category <code class="reqn">k</code> among the poor and
+<code>avg_poor_0_v_k_r</code> among the non-poor. For a continuous variable, <code>avg_poor_1_v</code>
+and <code>avg_poor_0_v</code> are the means among the poor and the non-poor. A household is poor
+when <code class="reqn">y \le z</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A data frame with <code>nSim</code>, <code>Unit</code>, <code>Povline</code> (the line, or the index of
+the line variable), the <code>avg_poor_*</code> columns and their standard deviations over
+simulations (<code>se_poor_*</code>), one row per unit and line.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_proc_indicators'>sae_proc_indicators</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop)
+cen &lt;- tempfile(fileext = ".wbsae"); yd &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize"), area = "HID", uniqid = "hhid", dataout = cen)
+sae_sim_ell(svy, Y ~ x1 + x2, area = "HID", matin = cen, pwcensus = "hhsize",
+            uniqid = "hhid", rep = 10, lny = TRUE, ydump = yd, addvars = c("x1", "x2"))
+s &lt;- sae_proc_stats(yd, aggids = 4, plines = 18, catvar = "x1", contvar = "x2")
+s
+</code></pre>
+
+<hr>
+<h2 id='sae_sim_auto'>Run every ELL simulation option and stack the results (sae sim auto)</h2><span id='topic+sae_sim_auto'></span>
+
+<h3>Description</h3>
+
+<p>Runs <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code> for every combination of variance decomposition (ELL, H3),
+EB or not, normal or non-normal location effects and household errors, bootstrap or
+parametric drawing, and with or without the alpha model, and stacks the estimates. The result
+shows how sensitive the estimates are to these choices.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_sim_auto(
+  data,
+  y,
+  x = NULL,
+  area,
+  matin,
+  pwcensus,
+  uniqid,
+  rep,
+  aggids,
+  weights = NULL,
+  psu = NULL,
+  zvar = NULL,
+  yhat = NULL,
+  yhat2 = NULL,
+  lny = TRUE,
+  plines = NULL,
+  plinevar = NULL,
+  seed = 123456789,
+  vce = NULL,
+  indicators = c("fgt0", "fgt1", "fgt2"),
+  verbose = FALSE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_sim_auto_:_data">data</code></td>
+<td>
+<p>Survey data frame.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_y">y</code></td>
+<td>
+<p>Dependent variable name, or a formula <code>y ~ x1 + x2</code> (then <code>x</code> is
+ignored).</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_x">x</code></td>
+<td>
+<p>Covariate names (a constant is always added).</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_area">area</code></td>
+<td>
+<p>Area (cluster) variable for the location effect.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_matin">matin</code></td>
+<td>
+<p>Census file created with <code><a href='#topic+sae_data_import'>sae_data_import</a></code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_pwcensus">pwcensus</code></td>
+<td>
+<p>Census expansion factor (e.g. household size); indicators are per individual.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_uniqid">uniqid</code></td>
+<td>
+<p>Household identifier.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_rep">rep</code></td>
+<td>
+<p>Number of simulations.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_aggids">aggids</code></td>
+<td>
+<p>Aggregation levels: the number of trailing digits truncated from the census
+area identifier, e.g. <code>c(0, 2)</code> for areas and for <code>trunc(area/100)</code>. A level with
+at least as many digits as the identifier gives the national total (<code>Unit = 0</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_weights">weights</code></td>
+<td>
+<p>Survey weights, as a variable name or a vector (Stata analytic weights,
+<code>[aw=]</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_psu">psu</code></td>
+<td>
+<p>Primary sampling unit for bootstrap draws (must be nested in <code>area</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_zvar">zvar</code></td>
+<td>
+<p>Variables entering the alpha model directly.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_yhat">yhat</code></td>
+<td>
+<p>Variables entering the alpha model interacted with the OLS linear prediction;
+<code>"_one"</code> adds the prediction itself.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_yhat2">yhat2</code></td>
+<td>
+<p>As <code>yhat</code>, interacted with the squared linear prediction.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_lny">lny</code></td>
+<td>
+<p>The dependent variable is the log of welfare; simulated values are exponentiated.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_plines">plines</code></td>
+<td>
+<p>Numeric poverty lines.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_plinevar">plinevar</code></td>
+<td>
+<p>Census variable holding a household-specific poverty line (instead of
+<code>plines</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_seed">seed</code></td>
+<td>
+<p>Random seed (default 123456789, as in Stata).</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_vce">vce</code></td>
+<td>
+<p>Variance estimator of the OLS and alpha models: <code>"robust"</code>,
+<code>"cluster"</code>, <code>"ell"</code> or <code>"none"</code>. Defaults to <code>"robust"</code> when
+<code>new = TRUE</code> and <code>"ell"</code> otherwise.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_indicators">indicators</code></td>
+<td>
+<p>Indicators: any of <code>"fgt0"</code>, <code>"fgt1"</code>, <code>"fgt2"</code>,
+<code>"ge0"</code>, <code>"ge1"</code>, <code>"ge2"</code>, <code>"gini"</code> (a vector or a space-separated
+string). The mean is always computed.</p>
+</td></tr>
+<tr><td><code id="sae_sim_auto_:_verbose">verbose</code></td>
+<td>
+<p>Print a line for each option.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Options that fail (for example, a negative <code class="reqn">\sigma^2_\eta</code> in a bootstrap sample)
+are skipped with a warning.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A data frame: the estimates of each option, with columns identifying the option
+(<code>varest</code>, <code>ebest</code>, <code>epsilon</code>, <code>eta</code>, <code>bootstrap</code>, <code>hetero</code>,
+<code>indeps</code>, <code>group</code>) and the first-stage scalars (<code><a href='#topic+lmm_scalars'>lmm_scalars</a></code>).
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code>, <code><a href='#topic+sae_model_auto'>sae_model_auto</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop)
+cen &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize", "pvar"), area = "HID", uniqid = "hhid",
+                dataout = cen)
+a &lt;- sae_sim_auto(svy, Y ~ x1 + x2, area = "HID", matin = cen, pwcensus = "hhsize",
+                  uniqid = "hhid", rep = 5, aggids = 2, plinevar = "pvar",
+                  indicators = "fgt0")
+table(a$group)
+
+</code></pre>
+
+<hr>
+<h2 id='sae_sim_censuseb'>CensusEB estimates with parametric bootstrap MSE (sae sim h3 / sae sim elleb)</h2><span id='topic+sae_sim_censuseb'></span><span id='topic+sae_sim_h3'></span><span id='topic+sae_sim_elleb'></span>
+
+<h3>Description</h3>
+
+<p>Computes empirical best (CensusEB) estimates of welfare indicators for every unit of every
+aggregation level, and their MSE by parametric bootstrap, following Corral, Molina and Nguyen
+(2021). The first stage is fitted by Henderson III (<code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>) or ELL
+(<code><a href='#topic+sae_sim_elleb'>sae_sim_elleb</a></code>) with survey weights and, optionally, heteroskedastic errors.
+<code><a href='#topic+sae_sim_censuseb'>sae_sim_censuseb</a></code> is the common function, with <code>varest</code> selecting the fit.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_sim_censuseb(
+  data,
+  y,
+  x = NULL,
+  area,
+  matin,
+  pwcensus,
+  uniqid,
+  mcrep,
+  bsrep,
+  aggids,
+  indicators = NULL,
+  weights = NULL,
+  varest = "h3",
+  zvar = NULL,
+  yhat = NULL,
+  yhat2 = NULL,
+  lny = FALSE,
+  bcox = FALSE,
+  lnskew = FALSE,
+  lnskew_w = FALSE,
+  s2s_spec = FALSE,
+  seed = 3498743,
+  plines = NULL,
+  plinevar = NULL,
+  ydump = NULL,
+  addvars = NULL,
+  method = NULL,
+  benchmarklevel = NULL,
+  bmindicator = NULL,
+  wbm = NULL,
+  verbose = FALSE
+)
+
+sae_sim_h3(data, y, x = NULL, area, ...)
+
+sae_sim_elleb(data, y, x = NULL, area, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_sim_censuseb_:_data">data</code></td>
+<td>
+<p>Survey data frame.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_y">y</code></td>
+<td>
+<p>Dependent variable name, or a formula <code>y ~ x1 + x2</code> (then <code>x</code> is
+ignored).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_x">x</code></td>
+<td>
+<p>Covariate names (a constant is always added).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_area">area</code></td>
+<td>
+<p>Area (cluster) variable for the location effect.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_matin">matin</code></td>
+<td>
+<p>Census file created with <code><a href='#topic+sae_data_import'>sae_data_import</a></code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_pwcensus">pwcensus</code></td>
+<td>
+<p>Census expansion factor (e.g. household size); indicators are per individual.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_uniqid">uniqid</code></td>
+<td>
+<p>Household identifier.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_mcrep">mcrep</code></td>
+<td>
+<p>Number of Monte Carlo simulations for the point estimates.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_bsrep">bsrep</code></td>
+<td>
+<p>Number of bootstrap replications for the MSE (0 for no MSE).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_aggids">aggids</code></td>
+<td>
+<p>Aggregation levels: the number of trailing digits truncated from the census
+area identifier, e.g. <code>c(0, 2)</code> for areas and for <code>trunc(area/100)</code>. A level with
+at least as many digits as the identifier gives the national total (<code>Unit = 0</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_indicators">indicators</code></td>
+<td>
+<p>Indicators: any of <code>"fgt0"</code>, <code>"fgt1"</code>, <code>"fgt2"</code>,
+<code>"ge0"</code>, <code>"ge1"</code>, <code>"ge2"</code>, <code>"gini"</code> (a vector or a space-separated
+string). The mean is always computed.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_weights">weights</code></td>
+<td>
+<p>Survey weights, as a variable name or a vector (Stata analytic weights,
+<code>[aw=]</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_varest">varest</code></td>
+<td>
+<p><code>"h3"</code> or <code>"ell"</code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_zvar">zvar</code></td>
+<td>
+<p>Variables entering the alpha model directly.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_yhat">yhat</code></td>
+<td>
+<p>Variables entering the alpha model interacted with the OLS linear prediction;
+<code>"_one"</code> adds the prediction itself.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_yhat2">yhat2</code></td>
+<td>
+<p>As <code>yhat</code>, interacted with the squared linear prediction.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_lny">lny</code></td>
+<td>
+<p>The dependent variable is the log of welfare; simulated values are exponentiated.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_bcox">bcox</code></td>
+<td>
+<p>Box-Cox transformation of the dependent variable with zero skewness
+(<code><a href='#topic+bcskew0'>bcskew0</a></code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_lnskew">lnskew</code></td>
+<td>
+<p>Log-shift transformation <code class="reqn">\ln(y - k)</code> with zero skewness
+(<code><a href='#topic+lnskew0'>lnskew0</a></code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_lnskew_w">lnskew_w</code></td>
+<td>
+<p>As <code>lnskew</code>, with the skewness weighted by the survey weights.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_s2s_spec">s2s_spec</code></td>
+<td>
+<p>Allow survey areas that are absent from the census (their location effects are
+drawn from <code class="reqn">N(0, \sigma^2_\eta)</code> in the bootstrap).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_seed">seed</code></td>
+<td>
+<p>Random seed (default 123456789, as in Stata).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_plines">plines</code></td>
+<td>
+<p>Numeric poverty lines.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_plinevar">plinevar</code></td>
+<td>
+<p>Census variable holding a household-specific poverty line (instead of
+<code>plines</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_ydump">ydump</code></td>
+<td>
+<p>Path of a <code>.wbsae</code> file for the <code>mcrep</code> simulated welfare vectors of the
+point estimates.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_addvars">addvars</code></td>
+<td>
+<p>Census variables added to the ydump.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_method">method</code></td>
+<td>
+<p>Accepted for compatibility (see <code><a href='#topic+fit_lmm'>fit_lmm</a></code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_benchmarklevel">benchmarklevel</code></td>
+<td>
+<p>Number of digits to truncate from the area identifier to obtain the
+benchmark level, at which the estimates are made to match direct survey estimates.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_bmindicator">bmindicator</code></td>
+<td>
+<p>Indicators to benchmark: <code>"FGT0"</code> and/or <code>"MEAN"</code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_wbm">wbm</code></td>
+<td>
+<p>Survey weight variable for the direct estimates used in benchmarking.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_verbose">verbose</code></td>
+<td>
+<p>Print the estimation results.</p>
+</td></tr>
+<tr><td><code id="sae_sim_censuseb_:_...">...</code></td>
+<td>
+<p>For <code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code> and <code><a href='#topic+sae_sim_elleb'>sae_sim_elleb</a></code>, arguments passed to
+<code><a href='#topic+sae_sim_censuseb'>sae_sim_censuseb</a></code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><strong>Point estimates.</strong> For each of <code>mcrep</code> simulations, the location effect of each
+census area is drawn from its EB conditional distribution given the survey (sampled areas) or
+from <code class="reqn">N(0, \sigma^2_\eta)</code> (other areas), and household errors from
+<code class="reqn">N(0, \sigma^2_{\varepsilon,ch})</code>. Welfare is back-transformed (<code>lny</code>, <code>bcox</code>,
+<code>lnskew</code>) and the indicators are averaged over simulations.
+</p>
+<p><strong>MSE.</strong> Each bootstrap replication generates a census population from the fitted model
+and computes its true indicators. It also generates a survey sample with the same location effects,
+refits the model on it, and repeats the Monte Carlo step. The MSE is the average squared difference
+between the two (Gonzalez-Manteiga et al. 2008). Replications with a negative <code class="reqn">\sigma^2_\eta</code> are
+re-run, at most 20 times.
+</p>
+<p><strong>Benchmarking.</strong> With <code>benchmarklevel</code>, the estimates of FGT0 and/or the mean are
+multiplied by the ratio of the direct survey estimate to the aggregated small area estimate at the
+benchmark level, both in the point estimates and in each bootstrap replication.
+</p>
+<p><strong>Differences from Stata.</strong> The transformation parameters are solved exactly (Stata stops
+iterating at |skewness| &lt; 0.001), so with <code>bcox</code>/<code>lnskew</code> the first stage differs
+slightly from Stata's. Simulated estimates and MSEs differ from Stata's by Monte Carlo error.
+With <code>mcrep = bsrep = 100</code>, an area's point estimate typically varies by about 1% and its
+MSE by about 15% from run to run.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>sae_eb</code>, a list with
+</p>
+<table>
+<tr><td><code>estimates</code></td>
+<td>
+<p>Data frame with one row per unit of every aggregation level: <code>MC</code>,
+<code>BS</code>, <code>Unit</code>, <code>nHHLDs</code>, <code>nIndividuals</code>, <code>Mean</code>,
+<code>avg_&lt;indicator&gt;&lt;line&gt;</code>, benchmarked <code>bm_*</code> columns if requested, and
+<code>mse_&lt;column&gt;</code> for every estimate.</p>
+</td></tr>
+<tr><td><code>model</code></td>
+<td>
+<p>The first-stage fit (<code>sae_lmm</code>).</p>
+</td></tr>
+<tr><td><code>transform</code></td>
+<td>
+<p>The transformation (<code><a href='#topic+sae_transform'>sae_transform</a></code>); <code>$lam</code> is
+<code class="reqn">\lambda</code> or <code class="reqn">k</code>.</p>
+</td></tr>
+<tr><td><code>settings</code></td>
+<td>
+<p>Options used.</p>
+</td></tr>
+<tr><td><code>boot_beta</code></td>
+<td>
+<p>Matrix of the GLS coefficients of the bootstrap refits.</p>
+</td></tr>
+</table>
+
+
+<h3>References</h3>
+
+<p>Corral, P., Molina, I. and Nguyen, M. (2021). Pull your small area estimates up by the
+bootstraps. <em>Journal of Statistical Computation and Simulation</em>, 91(16), 3304&ndash;3357.
+</p>
+<p>Gonzalez-Manteiga, W., Lombardia, M. J., Molina, I., Morales, D. and Santamaria, L. (2008).
+Bootstrap mean squared error of a small-area EBLUP. <em>Journal of Statistical Computation
+and Simulation</em>, 78(5), 443&ndash;462.
+</p>
+<p>Van der Weide, R. (2014). GLS estimation and empirical Bayes prediction for linear mixed
+models with heteroskedasticity and sampling weights. <em>World Bank Policy Research Working
+Paper</em> 7028.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_model_h3'>sae_model_h3</a></code>, <code><a href='#topic+sae_sim_reml'>sae_sim_reml</a></code>, <code><a href='#topic+sae_sim_reml2'>sae_sim_reml2</a></code>,
+<code><a href='#topic+sae_data_import'>sae_data_import</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop, frac = 0.2)
+cen &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize", "pvar"), area = "HID", uniqid = "hhid",
+                dataout = cen)
+
+# sae sim h3 Y x1 x2, area(HID) lny uniqid(hhid) pwcensus(hhsize) plinevar(pvar) ///
+#     mcrep(20) bsrep(10) indicators(fgt0) aggids(0 2) matin(census)
+r &lt;- sae_sim_h3(svy, Y ~ x1 + x2, area = "HID", lny = TRUE, uniqid = "hhid",
+                pwcensus = "hhsize", plinevar = "pvar", mcrep = 20, bsrep = 10,
+                indicators = "fgt0", aggids = c(0, 2), matin = cen)
+head(r$estimates)
+# coefficient of variation of the headcount
+e &lt;- r$estimates
+summary(sqrt(e$mse_avg_fgt0_pvar) / e$avg_fgt0_pvar)
+
+
+# Box-Cox transformation of welfare, alpha model and benchmarking to domains
+r2 &lt;- sae_sim_h3(svy, E_Y ~ x1 + x2, area = "HID", bcox = TRUE, zvar = "x2",
+                 uniqid = "hhid", pwcensus = "hhsize", plinevar = "pvar",
+                 mcrep = 20, bsrep = 10, indicators = "fgt0", aggids = c(0, 2),
+                 matin = cen, benchmarklevel = 2, bmindicator = "FGT0", wbm = "weights")
+r2$transform$lam
+head(r2$estimates)
+
+</code></pre>
+
+<hr>
+<h2 id='sae_sim_lmm'>ELL simulation of welfare in the census (sae sim lmm / sae sim ell)</h2><span id='topic+sae_sim_lmm'></span><span id='topic+sae_sim_ell'></span>
+
+<h3>Description</h3>
+
+<p>Second stage of the ELL (PovMap) method. The function fits the first stage (<code><a href='#topic+fit_lmm'>fit_lmm</a></code>)
+and draws <code>rep</code> sets of model parameters. For each set it simulates welfare for every
+census household, <code class="reqn">y^*_{ch} = x_{ch}'\beta^* + \eta^*_c + \varepsilon^*_{ch}</code>, and computes
+the requested indicators at every aggregation level. Estimates are means over simulations;
+their standard errors are the standard deviations over simulations. <code><a href='#topic+sae_sim_ell'>sae_sim_ell</a></code> is
+<code>sae sim ell</code>: <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code> with <code>varest = "ell"</code> and <code>new = TRUE</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_sim_lmm(
+  data,
+  y,
+  x = NULL,
+  area,
+  matin,
+  pwcensus,
+  uniqid,
+  rep,
+  varest = "ell",
+  weights = NULL,
+  eta = "normal",
+  epsilon = "normal",
+  zvar = NULL,
+  yhat = NULL,
+  yhat2 = NULL,
+  psu = NULL,
+  lny = FALSE,
+  plines = NULL,
+  plinevar = NULL,
+  bootstrap = FALSE,
+  ebest = FALSE,
+  seed = 123456789,
+  ydump = NULL,
+  ydumpdta = NULL,
+  numfiles = 1,
+  prefix = NULL,
+  saveold = FALSE,
+  results = NULL,
+  addvars = NULL,
+  indicators = NULL,
+  aggids = NULL,
+  vce = NULL,
+  new = FALSE,
+  method = NULL,
+  allmata = TRUE,
+  colprocess = 1,
+  verbose = FALSE
+)
+
+sae_sim_ell(data, y, x = NULL, area, ..., new = TRUE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_sim_lmm_:_data">data</code></td>
+<td>
+<p>Survey data frame.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_y">y</code></td>
+<td>
+<p>Dependent variable name, or a formula <code>y ~ x1 + x2</code> (then <code>x</code> is
+ignored).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_x">x</code></td>
+<td>
+<p>Covariate names (a constant is always added).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_area">area</code></td>
+<td>
+<p>Area (cluster) variable for the location effect.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_matin">matin</code></td>
+<td>
+<p>Census file created with <code><a href='#topic+sae_data_import'>sae_data_import</a></code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_pwcensus">pwcensus</code></td>
+<td>
+<p>Census expansion factor (e.g. household size); indicators are per individual.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_uniqid">uniqid</code></td>
+<td>
+<p>Household identifier.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_rep">rep</code></td>
+<td>
+<p>Number of simulations.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_varest">varest</code></td>
+<td>
+<p>Variance decomposition: <code>"h3"</code> (Henderson III, Van der Weide 2014) or
+<code>"ell"</code> (Elbers, Lanjouw and Lanjouw 2003).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_weights">weights</code></td>
+<td>
+<p>Survey weights, as a variable name or a vector (Stata analytic weights,
+<code>[aw=]</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_eta">eta</code>, <code id="sae_sim_lmm_:_epsilon">epsilon</code></td>
+<td>
+<p>Drawing of location effects and household errors: <code>"normal"</code>, or
+<code>"nonnormal"</code> to resample the empirical first-stage effects and residuals. With
+<code>ebest = TRUE</code> both are forced to <code>"normal"</code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_zvar">zvar</code></td>
+<td>
+<p>Variables entering the alpha model directly.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_yhat">yhat</code></td>
+<td>
+<p>Variables entering the alpha model interacted with the OLS linear prediction;
+<code>"_one"</code> adds the prediction itself.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_yhat2">yhat2</code></td>
+<td>
+<p>As <code>yhat</code>, interacted with the squared linear prediction.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_psu">psu</code></td>
+<td>
+<p>Primary sampling unit for bootstrap draws (must be nested in <code>area</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_lny">lny</code></td>
+<td>
+<p>The dependent variable is the log of welfare; simulated values are exponentiated.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_plines">plines</code></td>
+<td>
+<p>Numeric poverty lines.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_plinevar">plinevar</code></td>
+<td>
+<p>Census variable holding a household-specific poverty line (instead of
+<code>plines</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_bootstrap">bootstrap</code></td>
+<td>
+<p>Draw the parameters by cluster bootstrap instead of parametrically (forced
+for H3).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_ebest">ebest</code></td>
+<td>
+<p>Draw the location effects of sampled areas from their empirical-best conditional
+distribution (requires <code>bootstrap = TRUE</code> and <code>new = TRUE</code>). Not recommended; use
+<code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code> for CensusEB.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_seed">seed</code></td>
+<td>
+<p>Random seed (default 123456789, as in Stata).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_ydump">ydump</code></td>
+<td>
+<p>Path of a <code>.wbsae</code> file in which every simulated welfare vector is saved
+(see <code><a href='#topic+sae_data_export'>sae_data_export</a></code>, <code><a href='#topic+sae_proc_indicators'>sae_proc_indicators</a></code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_ydumpdta">ydumpdta</code></td>
+<td>
+<p>Optional path to which the ydump is also exported (<code>.dta</code>, <code>.csv</code>,
+<code>.rds</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_numfiles">numfiles</code>, <code id="sae_sim_lmm_:_prefix">prefix</code>, <code id="sae_sim_lmm_:_saveold">saveold</code></td>
+<td>
+<p>Options of the export, as in <code><a href='#topic+sae_data_export'>sae_data_export</a></code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_results">results</code></td>
+<td>
+<p>Optional <code>.csv</code> path for the estimates.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_addvars">addvars</code></td>
+<td>
+<p>Census variables added to the ydump (for example, to group results later with
+<code><a href='#topic+sae_proc_stats'>sae_proc_stats</a></code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_indicators">indicators</code></td>
+<td>
+<p>Indicators: any of <code>"fgt0"</code>, <code>"fgt1"</code>, <code>"fgt2"</code>,
+<code>"ge0"</code>, <code>"ge1"</code>, <code>"ge2"</code>, <code>"gini"</code> (a vector or a space-separated
+string). The mean is always computed.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_aggids">aggids</code></td>
+<td>
+<p>Aggregation levels: the number of trailing digits truncated from the census
+area identifier, e.g. <code>c(0, 2)</code> for areas and for <code>trunc(area/100)</code>. A level with
+at least as many digits as the identifier gives the national total (<code>Unit = 0</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_vce">vce</code></td>
+<td>
+<p>Variance estimator of the OLS and alpha models: <code>"robust"</code>,
+<code>"cluster"</code>, <code>"ell"</code> or <code>"none"</code>. Defaults to <code>"robust"</code> when
+<code>new = TRUE</code> and <code>"ell"</code> otherwise.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_new">new</code></td>
+<td>
+<p>Use the defaults of the current Stata commands (<code>new</code> option).</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_method">method</code></td>
+<td>
+<p>Matrix inversion method of Stata (<code>"invsym"</code>, <code>"cholinv"</code>,
+<code>"cholinv_la"</code>, <code>"luinv"</code>, <code>"luinv_la"</code>). It is checked but has no effect: the
+per-area GLS matrices are inverted in closed form, which gives the same results.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_allmata">allmata</code>, <code id="sae_sim_lmm_:_colprocess">colprocess</code></td>
+<td>
+<p>Accepted for compatibility with Stata; they have no effect.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_verbose">verbose</code></td>
+<td>
+<p>Print the estimation results.</p>
+</td></tr>
+<tr><td><code id="sae_sim_lmm_:_...">...</code></td>
+<td>
+<p>For <code><a href='#topic+sae_sim_ell'>sae_sim_ell</a></code>, arguments passed to <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Parameters are drawn by <code><a href='#topic+draw_parameters'>draw_parameters</a></code>. In the parametric option,
+<code class="reqn">\beta^* \sim N(\hat\beta_{GLS}, \hat V)</code> and <code class="reqn">\sigma^{2*}_\eta</code> is drawn from a gamma
+distribution. Location effects are drawn per census area, and household errors from
+<code class="reqn">N(0, \sigma^2_{\varepsilon,ch})</code> with the alpha model, or from the empirical residuals.
+Rows of the census with a missing model variable are excluded. FGT indicators count a household
+as poor when <code class="reqn">y \le z</code>.
+</p>
+<p>Results differ from Stata's by Monte Carlo error only, because R and Stata use different
+random-number generators. The run-to-run standard deviation of an area estimate is roughly
+<code>StdErr / sqrt(rep)</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>sae_sim</code>, a list with
+</p>
+<table>
+<tr><td><code>estimates</code></td>
+<td>
+<p>Data frame with one row per unit of every aggregation level: <code>nSim</code>,
+<code>Unit</code>, <code>nHHLDs</code>, <code>nIndividuals</code>, <code>Mean</code>, <code>avg_&lt;indicator&gt;&lt;line&gt;</code>,
+<code>StdErr</code> and <code>se_&lt;indicator&gt;&lt;line&gt;</code>. <code>&lt;line&gt;</code> is <code>_&lt;plinevar&gt;</code>, or the
+line value with the decimal point replaced by <code>_</code> (<code><a href='#topic+pline_name'>pline_name</a></code>).</p>
+</td></tr>
+<tr><td><code>model</code></td>
+<td>
+<p>The first-stage fit (<code>sae_lmm</code>).</p>
+</td></tr>
+<tr><td><code>ydump</code></td>
+<td>
+<p>Path of the ydump file, if any.</p>
+</td></tr>
+<tr><td><code>settings</code></td>
+<td>
+<p>List of the options used.</p>
+</td></tr>
+</table>
+
+
+<h3>References</h3>
+
+<p>Elbers, C., Lanjouw, J. O. and Lanjouw, P. (2003). Micro-level estimation of
+poverty and inequality. <em>Econometrica</em>, 71(1), 355&ndash;364.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code> (CensusEB, recommended), <code><a href='#topic+fit_lmm'>fit_lmm</a></code>,
+<code><a href='#topic+sae_proc_indicators'>sae_proc_indicators</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop, frac = 0.2)
+cen &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize", "pvar"), area = "HID", uniqid = "hhid",
+                dataout = cen)
+
+# sae sim ell Y x1 x2 [aw=weights], area(HID) eta(normal) eps(normal) lny ///
+#     uniqid(hhid) pwcensus(hhsize) plinevar(pvar) rep(20) indicators(fgt0) aggids(0 2)
+r &lt;- sae_sim_ell(svy, Y ~ x1 + x2, area = "HID", weights = "weights", matin = cen,
+                 pwcensus = "hhsize", uniqid = "hhid", eta = "normal", epsilon = "normal",
+                 lny = TRUE, plinevar = "pvar", rep = 20, indicators = "fgt0",
+                 aggids = c(0, 2))
+head(r$estimates)
+</code></pre>
+
+<hr>
+<h2 id='sae_sim_reml'>EB and CensusEB under a one-fold REML model with bootstrap MSE (sae sim reml)</h2><span id='topic+sae_sim_reml'></span>
+
+<h3>Description</h3>
+
+<p>Empirical best estimates of welfare indicators under the nested error model of Molina and Rao
+(2010), fitted by REML (<code><a href='#topic+sae_model_reml'>sae_model_reml</a></code>), with MSE by parametric bootstrap. By
+default the function computes CensusEB estimates, which simulate every census household. With
+<code>appendsvy = TRUE</code> it computes EB estimates proper, which combine the simulated
+non-sampled households with the observed welfare of the sampled ones.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_sim_reml(
+  data,
+  y,
+  x = NULL,
+  area,
+  matin,
+  pwcensus,
+  uniqid,
+  mcrep,
+  bsrep,
+  aggids,
+  indicators = NULL,
+  pwsurvey = NULL,
+  lny = FALSE,
+  bcox = FALSE,
+  lnskew = FALSE,
+  seed = 12345,
+  plines = NULL,
+  plinevar = NULL,
+  appendsvy = FALSE,
+  complex = FALSE,
+  verbose = FALSE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_sim_reml_:_data">data</code></td>
+<td>
+<p>Survey data frame.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_y">y</code></td>
+<td>
+<p>Dependent variable name, or a formula <code>y ~ x1 + x2</code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_x">x</code></td>
+<td>
+<p>Covariate names.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_area">area</code></td>
+<td>
+<p>Area variable.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_matin">matin</code></td>
+<td>
+<p>Census file created with <code><a href='#topic+sae_data_import'>sae_data_import</a></code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_pwcensus">pwcensus</code></td>
+<td>
+<p>Census expansion factor.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_uniqid">uniqid</code></td>
+<td>
+<p>Household identifier (required).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_mcrep">mcrep</code></td>
+<td>
+<p>Number of Monte Carlo simulations.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_bsrep">bsrep</code></td>
+<td>
+<p>Number of bootstrap replications (0 for no MSE).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_aggids">aggids</code></td>
+<td>
+<p>Aggregation levels (see <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_indicators">indicators</code></td>
+<td>
+<p>Indicators (see <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code>). With <code>appendsvy</code> only FGT
+indicators are allowed.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_pwsurvey">pwsurvey</code></td>
+<td>
+<p>Survey weights, used by <code>appendsvy</code> (to combine survey and census
+households) and by <code>complex</code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_lny">lny</code>, <code id="sae_sim_reml_:_bcox">bcox</code>, <code id="sae_sim_reml_:_lnskew">lnskew</code></td>
+<td>
+<p>Transformation of the dependent variable: log, zero-skewness Box-Cox
+(<code><a href='#topic+bcskew0'>bcskew0</a></code>) or zero-skewness log-shift (<code><a href='#topic+lnskew0'>lnskew0</a></code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_seed">seed</code></td>
+<td>
+<p>Random seed (default 12345, as in Stata).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_plines">plines</code></td>
+<td>
+<p>Numeric poverty lines.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_plinevar">plinevar</code></td>
+<td>
+<p>Census poverty-line variable (not allowed with <code>appendsvy</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_appendsvy">appendsvy</code></td>
+<td>
+<p>Combine the census simulations with the survey sample (EB estimator);
+the survey weights must not exceed 20 times the number of observations.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_complex">complex</code></td>
+<td>
+<p>Use the survey-weighted EB of Guadarrama et al. (2016) for the area effects
+(CensusEB only).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml_:_verbose">verbose</code></td>
+<td>
+<p>Print the model and progress.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Area effects of sampled areas are drawn from <code class="reqn">N(\hat u_d, \sigma^2_u(1 - \gamma_d))</code>, with
+<code class="reqn">\gamma_d = \sigma^2_u / (\sigma^2_u + \sigma^2_e / n_d)</code>, and those of other areas from
+<code class="reqn">N(0, \sigma^2_u)</code>. The bootstrap generates a census and a matching survey from the fitted
+model, refits the REML model on the bootstrap survey (re-running non-converged replications, at
+most 20 times) and averages the squared errors. Simulated estimates differ from Stata's by Monte
+Carlo error only.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>sae_eb</code> (see <code><a href='#topic+sae_sim_censuseb'>sae_sim_censuseb</a></code>) whose
+<code>estimates</code> have the columns <code>MC</code>, <code>BS</code>, <code>Unit</code>, <code>nIndividuals</code>,
+<code>nHHLDs</code>, <code>Mean</code>, <code>avg_*</code> and <code>mse_*</code>, and whose <code>model</code> is a
+<code>sae_reml</code> fit.
+</p>
+
+
+<h3>References</h3>
+
+<p>Molina, I. and Rao, J. N. K. (2010). Small area estimation of poverty indicators.
+<em>Canadian Journal of Statistics</em>, 38(3), 369&ndash;385.
+</p>
+<p>Guadarrama, M., Molina, I. and Rao, J. N. K. (2016). A comparison of small area estimation
+methods for poverty mapping. <em>Statistics in Transition new series</em>, 17(1), 41&ndash;66.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_model_reml'>sae_model_reml</a></code>, <code><a href='#topic+sae_sim_reml2'>sae_sim_reml2</a></code>, <code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop, frac = 0.2)
+cen &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize", "pvar"), area = "HID", uniqid = "hhid",
+                dataout = cen)
+z &lt;- stata_pctile(svy$E_Y, c(25))
+
+# sae sim reml Y x1 x2, area(HID) lny uniqid(hhid) pwcensus(hhsize) pline(z) ///
+#     mcrep(20) bsrep(5) indicators(fgt0) aggids(0) matin(census) appendsvy
+r &lt;- sae_sim_reml(svy, Y ~ x1 + x2, area = "HID", lny = TRUE, uniqid = "hhid",
+                  pwcensus = "hhsize", plines = z, mcrep = 20, bsrep = 5,
+                  indicators = "fgt0", aggids = 0, matin = cen, appendsvy = TRUE)
+head(r$estimates)
+</code></pre>
+
+<hr>
+<h2 id='sae_sim_reml2'>CensusEB under a two-fold REML model with bootstrap MSE (sae sim reml2)</h2><span id='topic+sae_sim_reml2'></span>
+
+<h3>Description</h3>
+
+<p>CensusEB estimates under the two-fold nested error model of Marhuenda et al. (2017), with
+area and subarea random effects fitted by REML (<code><a href='#topic+sae_model_reml2'>sae_model_reml2</a></code>), and their MSE by
+parametric bootstrap. Estimates can be produced at the subarea and at the area level.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_sim_reml2(
+  data,
+  y,
+  x = NULL,
+  subarea,
+  area,
+  matin,
+  pwcensus,
+  uniqid,
+  mcrep,
+  bsrep,
+  aggids,
+  indicators = NULL,
+  pwsurvey = NULL,
+  lny = FALSE,
+  bcox = FALSE,
+  lnskew = FALSE,
+  seed = 12345,
+  plines = NULL,
+  plinevar = NULL,
+  appendsvy = FALSE,
+  complex = FALSE,
+  verbose = FALSE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_sim_reml2_:_data">data</code></td>
+<td>
+<p>Survey data frame.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_y">y</code></td>
+<td>
+<p>Dependent variable name, or a formula <code>y ~ x1 + x2</code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_x">x</code></td>
+<td>
+<p>Covariate names.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_subarea">subarea</code></td>
+<td>
+<p>Subarea variable (hierarchical numeric identifier).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_area">area</code></td>
+<td>
+<p>Number of digits to drop from <code>subarea</code> to obtain the area.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_matin">matin</code></td>
+<td>
+<p>Census file created with <code><a href='#topic+sae_data_import'>sae_data_import</a></code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_pwcensus">pwcensus</code></td>
+<td>
+<p>Census expansion factor.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_uniqid">uniqid</code></td>
+<td>
+<p>Household identifier (required).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_mcrep">mcrep</code></td>
+<td>
+<p>Number of Monte Carlo simulations.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_bsrep">bsrep</code></td>
+<td>
+<p>Number of bootstrap replications (0 for no MSE).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_aggids">aggids</code></td>
+<td>
+<p>Aggregation levels (see <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_indicators">indicators</code></td>
+<td>
+<p>Indicators (see <code><a href='#topic+sae_sim_lmm'>sae_sim_lmm</a></code>). With <code>appendsvy</code> only FGT
+indicators are allowed.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_pwsurvey">pwsurvey</code></td>
+<td>
+<p>Survey weights, used by <code>appendsvy</code> (to combine survey and census
+households) and by <code>complex</code>.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_lny">lny</code>, <code id="sae_sim_reml2_:_bcox">bcox</code>, <code id="sae_sim_reml2_:_lnskew">lnskew</code></td>
+<td>
+<p>Transformation of the dependent variable: log, zero-skewness Box-Cox
+(<code><a href='#topic+bcskew0'>bcskew0</a></code>) or zero-skewness log-shift (<code><a href='#topic+lnskew0'>lnskew0</a></code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_seed">seed</code></td>
+<td>
+<p>Random seed (default 12345, as in Stata).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_plines">plines</code></td>
+<td>
+<p>Numeric poverty lines.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_plinevar">plinevar</code></td>
+<td>
+<p>Census poverty-line variable (not allowed with <code>appendsvy</code>).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_appendsvy">appendsvy</code></td>
+<td>
+<p>Combine the census simulations with the survey sample (EB estimator);
+the survey weights must not exceed 20 times the number of observations.</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_complex">complex</code></td>
+<td>
+<p>Use the survey-weighted EB of Guadarrama et al. (2016) for the area effects
+(CensusEB only).</p>
+</td></tr>
+<tr><td><code id="sae_sim_reml2_:_verbose">verbose</code></td>
+<td>
+<p>Print the model and progress.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>As in Stata (<code>_s2sc_sim_ebp2</code>), each simulated census household is drawn
+independently from its conditional distribution
+<code class="reqn">N(x'\beta + \hat u_{1d} + \hat u_{2dj}, s^2_{dj})</code>, which includes the conditional
+variance of the area and subarea effects. This leaves the expected value of the mean and of the
+FGT indicators unchanged. Inequality indicators computed per simulation (Gini, GE), however, are
+larger than with effects shared by all households of a subarea. Subareas not in the survey use
+the area effect when their area is sampled, and are otherwise drawn from the unconditional
+distribution.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>sae_eb</code>, as <code><a href='#topic+sae_sim_reml'>sae_sim_reml</a></code>.
+</p>
+
+
+<h3>References</h3>
+
+<p>Marhuenda, Y., Molina, I., Morales, D. and Rao, J. N. K. (2017). Poverty mapping
+in small areas under a twofold nested error regression model. <em>Journal of the Royal
+Statistical Society A</em>, 180(4), 1111&ndash;1136.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_model_reml2'>sae_model_reml2</a></code>, <code><a href='#topic+sae_sim_reml'>sae_sim_reml</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>pop &lt;- make_population(n_obs = 5000)
+svy &lt;- make_survey(pop, frac = 0.2)
+cen &lt;- tempfile(fileext = ".wbsae")
+sae_data_import(pop, c("x1", "x2", "hhsize", "pvar"), area = "HID", uniqid = "hhid",
+                dataout = cen)
+
+# sae sim reml2 Y x1 x2, subarea(HID) area(2) lny uniqid(hhid) pwcensus(hhsize) ///
+#     plinevar(pvar) mcrep(20) bsrep(5) indicators(fgt0) aggids(0 2) matin(census)
+r &lt;- sae_sim_reml2(svy, Y ~ x1 + x2, subarea = "HID", area = 2, lny = TRUE,
+                   uniqid = "hhid", pwcensus = "hhsize", plinevar = "pvar",
+                   mcrep = 20, bsrep = 5, indicators = "fgt0", aggids = c(0, 2),
+                   matin = cen)
+head(r$estimates)    # domains (aggids 2) first, then subareas
+</code></pre>
+
+<hr>
+<h2 id='sae_transform'>Transformation of the dependent variable used by the simulation functions</h2><span id='topic+sae_transform'></span>
+
+<h3>Description</h3>
+
+<p>Creates the object that the simulation functions use to back-transform
+simulated values to welfare. It is returned in <code>$transform</code> by
+<code><a href='#topic+sae_sim_h3'>sae_sim_h3</a></code>, <code><a href='#topic+sae_sim_reml'>sae_sim_reml</a></code> and <code><a href='#topic+sae_sim_reml2'>sae_sim_reml2</a></code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_transform(lny = FALSE, bcox = FALSE, lnskew = FALSE, lam = NULL, sign = 1)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_transform_:_lny">lny</code></td>
+<td>
+<p>Model <code class="reqn">\ln(welfare)</code>.</p>
+</td></tr>
+<tr><td><code id="sae_transform_:_bcox">bcox</code></td>
+<td>
+<p>Model the Box-Cox transform of welfare (of <code class="reqn">\ln(welfare)</code> when <code>lny</code>).</p>
+</td></tr>
+<tr><td><code id="sae_transform_:_lnskew">lnskew</code></td>
+<td>
+<p>Model <code class="reqn">\ln(welfare - k)</code>.</p>
+</td></tr>
+<tr><td><code id="sae_transform_:_lam">lam</code></td>
+<td>
+<p><code class="reqn">\lambda</code> (Box-Cox) or <code class="reqn">k</code> (log-shift).</p>
+</td></tr>
+<tr><td><code id="sae_transform_:_sign">sign</code></td>
+<td>
+<p>Sign of the log-shift.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code><a href='#topic+sae_transform'>sae_transform</a></code>: a list with the arguments.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>sae_transform(bcox = TRUE, lam = -0.037)
+</code></pre>
+
+<hr>
+<h2 id='sae_writer'>Write a .wbsae file column by column</h2><span id='topic+sae_writer'></span>
+
+<h3>Description</h3>
+
+<p>Low-level streaming writer used by <code><a href='#topic+sae_data_import'>sae_data_import</a></code> and by the <code>ydump</code>
+option of the simulation functions.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sae_writer(path, nrow, columns, kind = "census", meta = list())
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="sae_writer_:_path">path</code></td>
+<td>
+<p>Output path.</p>
+</td></tr>
+<tr><td><code id="sae_writer_:_nrow">nrow</code></td>
+<td>
+<p>Number of rows.</p>
+</td></tr>
+<tr><td><code id="sae_writer_:_columns">columns</code></td>
+<td>
+<p>Column names, in the order in which they will be written.</p>
+</td></tr>
+<tr><td><code id="sae_writer_:_kind">kind</code></td>
+<td>
+<p><code>"census"</code> or <code>"ydump"</code>.</p>
+</td></tr>
+<tr><td><code id="sae_writer_:_meta">meta</code></td>
+<td>
+<p>Named list stored in the header.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An environment with functions <code>write(values)</code>, which writes the next column,
+and <code>close()</code>, which closes the file and checks that every declared column was
+written.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+sae_file'>sae_file</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- tempfile(fileext = ".wbsae")
+w &lt;- sae_writer(p, nrow = 3, columns = c("a", "b"))
+w$write(1:3); w$write(c(0.5, NA, 2)); w$close()
+read_census(p)
+</code></pre>
+
+<hr>
+<h2 id='stata_pctile'>Percentiles as computed by Stata</h2><span id='topic+stata_pctile'></span>
+
+<h3>Description</h3>
+
+<p>Reproduces the percentiles of <code>summarize, detail</code> and <code>_pctile</code>,
+with optional analytic weights, so that poverty lines defined as percentiles match Stata's.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>stata_pctile(x, p, w = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="stata_pctile_:_x">x</code></td>
+<td>
+<p>Values.</p>
+</td></tr>
+<tr><td><code id="stata_pctile_:_p">p</code></td>
+<td>
+<p>Percentile, between 0 and 100.</p>
+</td></tr>
+<tr><td><code id="stata_pctile_:_w">w</code></td>
+<td>
+<p>Optional weights.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>With <code class="reqn">W_i</code> the cumulative weight of the sorted data and <code class="reqn">P = W_n p / 100</code>,
+the percentile is <code class="reqn">x_1</code> if <code class="reqn">W_1 &gt; P</code>; <code class="reqn">(x_i + x_{i+1})/2</code> if <code class="reqn">W_i = P</code>; and
+<code class="reqn">x_{i+1}</code> if <code class="reqn">W_i &lt; P &lt; W_{i+1}</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A number.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+stata_pctile(svy$E_Y, 25)                 # sum E_Y, d -&gt; r(p25)
+stata_pctile(svy$E_Y, 25, svy$weights)    # sum E_Y [aw=weights], d
+</code></pre>
+
+<hr>
+<h2 id='stepvif'>Remove covariates with a high variance inflation factor</h2><span id='topic+stepvif'></span>
+
+<h3>Description</h3>
+
+<p>Drops, one at a time, the covariate with the largest VIF while that VIF exceeds
+<code>threshold</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>stepvif(df, xvars, w, threshold)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="stepvif_:_df">df</code></td>
+<td>
+<p>Data frame.</p>
+</td></tr>
+<tr><td><code id="stepvif_:_xvars">xvars</code></td>
+<td>
+<p>Covariate names.</p>
+</td></tr>
+<tr><td><code id="stepvif_:_w">w</code></td>
+<td>
+<p>Weights.</p>
+</td></tr>
+<tr><td><code id="stepvif_:_threshold">threshold</code></td>
+<td>
+<p>VIF threshold.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The Mata original always drops the covariate with the largest VIF at least once, even
+when every VIF is below the threshold; this function keeps the intended behaviour.
+</p>
+
+
+<h3>Value</h3>
+
+<p>The names of the covariates kept.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+vif'>vif</a></code>, <code><a href='#topic+sae_model_auto'>sae_model_auto</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+svy$x1b &lt;- svy$x1 + rnorm(nrow(svy), sd = 0.05)
+stepvif(svy, c("x1", "x2", "x1b"), rep(1, nrow(svy)), threshold = 5)
+</code></pre>
+
+<hr>
+<h2 id='summary.sae_lmm'>Display a first-stage fit</h2><span id='topic+summary.sae_lmm'></span><span id='topic+print.sae_lmm'></span>
+
+<h3>Description</h3>
+
+<p>Prints the OLS, alpha and GLS coefficient tables, the model settings, the
+diagnostics and the variance components, as Stata's <code>sae model</code> does.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>## S3 method for class 'sae_lmm'
+summary(object, ...)
+
+## S3 method for class 'sae_lmm'
+print(x, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="summary.sae_lmm_:_object">object</code>, <code id="summary.sae_lmm_:_x">x</code></td>
+<td>
+<p>A <code>sae_lmm</code> object (<code><a href='#topic+fit_lmm'>fit_lmm</a></code>).</p>
+</td></tr>
+<tr><td><code id="summary.sae_lmm_:_...">...</code></td>
+<td>
+<p>Ignored.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>The object, invisibly.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+coef_table'>coef_table</a></code>, <code><a href='#topic+lmm_scalars'>lmm_scalars</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+summary(sae_model_h3(svy, Y ~ x1 + x2, area = "HID", zvar = "x1"))
+</code></pre>
+
+<hr>
+<h2 id='vif'>Variance inflation factors</h2><span id='topic+vif'></span>
+
+<h3>Description</h3>
+
+<p>Variance inflation factors
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>vif(X, w)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="vif_:_X">X</code></td>
+<td>
+<p>Matrix of covariates, without the constant.</p>
+</td></tr>
+<tr><td><code id="vif_:_w">w</code></td>
+<td>
+<p>Weights.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Numeric vector of variance inflation factors <code class="reqn">1/(1 - \bar R^2_j)</code>, using the
+adjusted <code class="reqn">R^2</code> of the weighted regression of each column on the others (Mata
+<code>_f_vif_mata</code>).
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+stepvif'>stepvif</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>svy &lt;- make_survey(make_population(n_obs = 5000))
+vif(cbind(svy$x1, svy$x2, svy$x1 + rnorm(nrow(svy), sd = 0.1)), rep(1, nrow(svy)))
+</code></pre>
+
+<hr>
+<h2 id='wskew'>Skewness as computed by Stata</h2><span id='topic+wskew'></span>
+
+<h3>Description</h3>
+
+<p>Skewness as computed by Stata
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>wskew(x, w = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="wskew_:_x">x</code></td>
+<td>
+<p>Numeric vector.</p>
+</td></tr>
+<tr><td><code id="wskew_:_w">w</code></td>
+<td>
+<p>Optional weights (analytic weights).</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>The skewness <code class="reqn">m_3 / m_2^{3/2}</code> with weighted central moments, as reported by
+<code>summarize, detail</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href='#topic+bcskew0'>bcskew0</a></code>, <code><a href='#topic+lnskew0'>lnskew0</a></code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>wskew(exp(rnorm(1000)))
+</code></pre>
+
+</div></body></html>

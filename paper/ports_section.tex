@@ -1,0 +1,139 @@
+% ============================================================================
+% R and Python implementations of sae: design and syntax.
+% Drop-in section for sae_sj.tex, placed before the validation section:
+%   \input{ports_section}
+%   \input{validation_section}
+% Citations are written out; replace them with your \citet{} keys.
+% ============================================================================
+\section{R and Python implementations}
+\label{sec:ports}
+
+Small area estimates of poverty are increasingly produced in R and Python, and statistical
+offices often cannot rely on a single proprietary platform. We therefore provide two
+implementations of \texttt{sae} outside Stata, the R package and the Python package
+\texttt{wbsae} (version 1.0.0). Both cover every estimation and simulation command
+described in this article: ELL, CensusEB under Henderson III and ELL fits, EB and CensusEB under
+one- and two-fold REML models, the parametric bootstrap MSE, benchmarking, the transformations, and the
+\texttt{data} and \texttt{proc} subcommands.
+
+Three design rules make results and scripts portable between the three platforms.
+\begin{enumerate}
+\item \emph{The same commands and options.} Every \texttt{sae} subcommand has a function of the same
+name (\texttt{sae sim h3} is \texttt{sim\_h3()} in Python and \texttt{sae\_sim\_h3()} in R), and every option keeps its
+Stata name in lower case. A Stata command can be translated mechanically
+(Table~\ref{tab:ports_rules}).
+\item \emph{The same algorithms.} The Mata routines were translated rather than re-derived, including
+behaviour that users may rely on for comparability with earlier work (section~\ref{sec:validation}).
+Wherever an operation does not involve random numbers, the ports reproduce Stata's results to
+every displayed digit.
+\item \emph{The same outputs and files.} The estimates have the same columns as Stata's output
+(\texttt{Unit}, \texttt{nHHLDs}, \texttt{nIndividuals}, \texttt{Mean}, \texttt{avg\_fgt0\_pvar},
+\texttt{mse\_avg\_fgt0\_pvar}, \ldots). The Mata census and simulation files are replaced by one
+portable format that both packages read and write, so a census prepared in R can be used from Python.
+\end{enumerate}
+
+The two packages are written in plain R and plain Python (numpy, scipy and pandas), without compiled
+code or the PovcPlugin DLL, and run on any operating system.
+
+\begin{table}[h!]
+\begin{center}
+\caption{Translating \texttt{sae} syntax to R and Python}
+\label{tab:ports_rules}
+\footnotesize
+\begin{tabular}{p{3.6cm}p{4.6cm}p{4.6cm}}
+\hline
+Stata & Python (\texttt{import wbsae}) & R (\texttt{library(wbsae)}) \\
+\hline
+\texttt{sae sim h3} & \texttt{wbsae.sim\_h3(\ldots)} & \texttt{sae\_sim\_h3(\ldots)} \\
+data in memory & DataFrame, first argument & data.frame, first argument \\
+\texttt{Y x1 x2} & \texttt{"Y", ["x1", "x2"]} & \texttt{Y \~{} x1 + x2} \\
+\texttt{[aw=w]} & \texttt{weights="w"} & \texttt{weights = "w"} \\
+\texttt{if}, \texttt{in} & subset the DataFrame & subset the data.frame \\
+\texttt{area(HID)} & \texttt{area="HID"} & \texttt{area = "HID"} \\
+\texttt{lny} (switch) & \texttt{lny=True} & \texttt{lny = TRUE} \\
+\texttt{aggids(0 2)} & \texttt{aggids=[0, 2]} & \texttt{aggids = c(0, 2)} \\
+\texttt{eps()}, \texttt{pline()} & \texttt{epsilon=}, \texttt{plines=} & \texttt{epsilon =}, \texttt{plines =} \\
+\texttt{matin(\`{}census')} & path of a \texttt{.wbsae} file & path of a \texttt{.wbsae} file \\
+results in memory & \texttt{res.estimates} & \texttt{res\$estimates} \\
+\texttt{e(b\_gls)}, \texttt{e(V\_gls)} & \texttt{m.b\_gls}, \texttt{m.V\_gls} & \texttt{m\$b\_gls}, \texttt{m\$V\_gls} \\
+\texttt{r(p25)} of \texttt{summarize, detail} & \texttt{wbsae.stata\_pctile(y, 25)} & \texttt{stata\_pctile(y, 25)} \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+As an example, the H3 CensusEB estimates of the earlier example (log welfare, the poverty line stored in
+the census variable \texttt{pvar}, 100 Monte Carlo and 100 bootstrap replications) are obtained
+in the three languages with
+\begin{stverbatim}
+\begin{verbatim}
+. sae data import, datain(census.dta) varlist(x1 x2 hhsize pvar) area(HID)
+>     uniqid(hhid) dataout(census)
+. sae sim h3 Y x1 x2, area(HID) lny uniqid(hhid) pwcensus(hhsize) plinevar(pvar)
+>     mcrep(100) bsrep(100) indicators(fgt0) aggids(0) matin(census)
+\end{verbatim}
+\end{stverbatim}
+\noindent in Stata,
+\begin{stverbatim}
+\begin{verbatim}
+import pandas as pd, wbsae
+svy = pd.read_stata("survey.dta")
+cen = wbsae.data_import("census.dta", ["x1", "x2", "hhsize", "pvar"],
+                        area="HID", uniqid="hhid", dataout="census.wbsae")
+res = wbsae.sim_h3(svy, "Y", ["x1", "x2"], "HID", lny=True, uniqid="hhid",
+                   pwcensus="hhsize", plinevar="pvar", mcrep=100, bsrep=100,
+                   indicators="fgt0", aggids=[0], matin=cen)
+res.estimates
+\end{verbatim}
+\end{stverbatim}
+\noindent in Python, and
+\begin{stverbatim}
+\begin{verbatim}
+library(wbsae)
+svy <- as.data.frame(haven::zap_labels(haven::read_dta("survey.dta")))
+cen <- sae_data_import("census.dta", c("x1", "x2", "hhsize", "pvar"),
+                       area = "HID", uniqid = "hhid", dataout = "census.wbsae")
+res <- sae_sim_h3(svy, Y ~ x1 + x2, area = "HID", lny = TRUE, uniqid = "hhid",
+                  pwcensus = "hhsize", plinevar = "pvar", mcrep = 100, bsrep = 100,
+                  indicators = "fgt0", aggids = 0, matin = cen)
+res$estimates
+\end{verbatim}
+\end{stverbatim}
+\noindent in R. The three calls return the same columns. Because each platform has its own
+random-number generator, the simulated estimates differ by Monte Carlo error, as two Stata runs with
+different seeds would. The next section quantifies this.
+
+Table~\ref{tab:ports_cmds} lists the correspondence for all subcommands. The complete option-by-option
+mapping, the examples of this article in all three languages, and a user guide are distributed
+with the packages (\texttt{docs/syntax\_comparison.md} and \texttt{docs/user\_guide.md}).
+
+\begin{table}[h!]
+\begin{center}
+\caption{\texttt{sae} subcommands and their R and Python functions}
+\label{tab:ports_cmds}
+\scriptsize
+\begin{tabular}{lll}
+\hline
+Stata & Python (\texttt{wbsae.}) & R \\
+\hline
+\texttt{sae data import} / \texttt{export} & \texttt{data\_import} / \texttt{data\_export} & \texttt{sae\_data\_import} / \texttt{sae\_data\_export} \\
+\texttt{sae model lmm} / \texttt{ell} / \texttt{h3} & \texttt{model\_lmm} / \texttt{model\_ell} / \texttt{model\_h3} & \texttt{sae\_model\_lmm} / \texttt{sae\_model\_ell} / \texttt{sae\_model\_h3} \\
+\texttt{sae model reml} / \texttt{reml2} & \texttt{model\_reml} / \texttt{model\_reml2} & \texttt{sae\_model\_reml} / \texttt{sae\_model\_reml2} \\
+\texttt{sae model auto} & \texttt{model\_auto} & \texttt{sae\_model\_auto} \\
+\texttt{sae sim lmm} / \texttt{ell} & \texttt{sim\_lmm} / \texttt{sim\_ell} & \texttt{sae\_sim\_lmm} / \texttt{sae\_sim\_ell} \\
+\texttt{sae sim h3} / \texttt{elleb} & \texttt{sim\_h3} / \texttt{sim\_elleb} & \texttt{sae\_sim\_h3} / \texttt{sae\_sim\_elleb} \\
+\texttt{sae sim reml} / \texttt{reml2} & \texttt{sim\_reml} / \texttt{sim\_reml2} & \texttt{sae\_sim\_reml} / \texttt{sae\_sim\_reml2} \\
+\texttt{sae sim auto} & \texttt{sim\_auto} & \texttt{sae\_sim\_auto} \\
+\texttt{sae proc indicator} / \texttt{stats} & \texttt{proc\_indicators} / \texttt{proc\_stats} & \texttt{sae\_proc\_indicators} / \texttt{sae\_proc\_stats} \\
+\texttt{bcskew0}, \texttt{lnskew0}, \texttt{lnskew0w} & \texttt{bcskew0}, \texttt{lnskew0} & \texttt{bcskew0}, \texttt{lnskew0} \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+Some Stata behaviour is deliberately corrected in the ports, and the corrections change results only
+when they are triggered. Simulated welfare that cannot be back-transformed is excluded instead of
+being counted as zero. \texttt{stepvif} removes variables only while the largest variance inflation
+factor exceeds the threshold. \texttt{sae model auto} never removes the constant. And
+\texttt{sae sim reml2} accepts \texttt{appendsvy}. None of these situations arises in the examples of
+this article.

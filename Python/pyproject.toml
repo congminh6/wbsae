@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wbsae"
+version = "1.0.0"
+description = "Unit-level small area estimation of poverty: Python port of the World Bank 'sae' Stata package"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+authors = [
+  { name = "Minh Cong Nguyen" }, { name = "Paul Andres Corral Rodas" },
+  { name = "Joao Pedro Azevedo" }, { name = "Qinghua Zhao" },
+]
+keywords = ["small area estimation", "poverty mapping", "ELL", "CensusEB", "empirical best",
+            "nested error model", "REML", "bootstrap MSE", "World Bank", "Stata sae"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Sociology",
+]
+dependencies = ["numpy>=1.22", "scipy>=1.8", "pandas>=1.5"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "statsmodels>=0.13"]
+parquet = ["pyarrow"]
+docs = ["sphinx>=7", "numpydoc>=1.6", "furo", "myst-parser>=2", "sphinx-copybutton"]
+
+[project.urls]
+"Stata package" = "https://github.com/pcorralrodas/SAE-Stata-Package"
+
+[tool.setuptools.packages.find]
+include = ["wbsae*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: statistical comparison with Stata's Monte Carlo runs (pytest -m slow)"]

@@ -1,0 +1,30 @@
+Package: wbsae
+Type: Package
+Title: Unit-Level Small Area Estimation of Poverty and Inequality
+Version: 1.0.0
+Authors@R: c(
+    person("Minh Cong", "Nguyen", role = c("aut", "cre"), email = "mnguyen3@worldbank.org"),
+    person("Paul Andres", "Corral Rodas", role = "aut", email = "pcorralrodas@worldbank.org"),
+    person("Joao Pedro", "Azevedo", role = "aut"),
+    person("Qinghua", "Zhao", role = "aut"))
+Description: Unit-level small area estimation of poverty and inequality, an R
+    implementation of the World Bank 'sae' Stata package. The package fits nested error models
+    to household survey data with the ELL or Henderson III variance decomposition, survey weights
+    and heteroskedastic errors (alpha model), or by REML with one or two levels of random effects.
+    It then simulates welfare for every household of a census to estimate the mean, the
+    Foster-Greer-Thorbecke poverty measures, generalized entropy indices and the Gini at several
+    aggregation levels. Methods: ELL (Elbers, Lanjouw and Lanjouw (2003)
+    <doi:10.1111/1468-0262.00399>), empirical best and census empirical best prediction with
+    parametric bootstrap MSE (Molina and Rao (2010) <doi:10.1002/cjs.10051>; Corral, Molina and
+    Nguyen (2021) <doi:10.1080/00949655.2021.1926460>), the twofold nested error model (Marhuenda
+    et al. (2017) <doi:10.1111/rssa.12306>), benchmarking, zero-skewness Box-Cox and log-shift
+    transformations, automatic model selection, and a portable file format for census and
+    simulated data shared with the Python package 'wbsae'.
+License: GPL (>= 3)
+Encoding: UTF-8
+Language: en-US
+Depends: R (>= 3.6)
+Imports: jsonlite, stats, utils
+Suggests: testthat (>= 3.0.0), lme4, haven
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1

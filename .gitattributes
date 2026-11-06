@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.do  text eol=lf
+*.dta binary
+*.wbsae binary
+*.pdf binary
+*.eps binary
+*.whl binary

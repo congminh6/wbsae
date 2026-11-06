@@ -1,0 +1,21 @@
+\begin{table}[h!]
+\begin{center}
+\caption{Zero-skewness transformations}
+\label{tab:val3_tr}
+\footnotesize
+\begin{tabular}{llrrrrrr}
+\hline
+ & & \multicolumn{3}{c}{Parameter} & \multicolumn{3}{c}{Skewness at Stata's parameter} \\
+Data & Transform & Stata & Python & R & Stata & rel.\ diff.\ Py & rel.\ diff.\ R \\
+\hline
+small & \texttt{bcskew0} $\lambda$ & -0.15921879 & -0.15905500 & -0.15905500 & $-1.61\times10^{-4}$ & $5.4\times10^{-12}$ & $5.1\times10^{-12}$ \\
+small & \texttt{lnskew0} $k$ & 2.55411140 & 2.55457268 & 2.55457268 & $3.48\times10^{-5}$ & $2.8\times10^{-11}$ & $7.6\times10^{-11}$ \\
+small & \texttt{lnskew0w} $k$ & 2.45852457 & 2.45924450 & 2.45924450 & $5.39\times10^{-5}$ & $1.9\times10^{-11}$ & $2.0\times10^{-11}$ \\
+main & \texttt{bcskew0} $\lambda$ & -0.08988298 & -0.09080790 & -0.09080790 & $8.26\times10^{-4}$ & $7.0\times10^{-12}$ & $5.6\times10^{-15}$ \\
+main & \texttt{lnskew0} $k$ & 1.61151892 & 1.61175991 & 1.61175991 & $1.36\times10^{-5}$ & $2.0\times10^{-10}$ & $10^{-10}$ \\
+main & \texttt{lnskew0w} $k$ & 2.13515680 & 2.13625935 & 2.13625935 & $6.79\times10^{-5}$ & $5.2\times10^{-12}$ & $5.0\times10^{-12}$ \\
+\hline
+\multicolumn{8}{p{13.4cm}}{\scriptsize Stata stops iterating once $|$skewness$|<0.001$; the ports solve for the root exactly, hence the different parameters. Applying the ports' transformation and skewness code at Stata's parameter reproduces Stata's skewness (last two columns).}
+\end{tabular}
+\end{center}
+\end{table}

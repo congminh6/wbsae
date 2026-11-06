@@ -1,0 +1,32 @@
+name: Fixtures
+
+# The Stata-generated fixtures are the single source of test data. This job fails if
+#  - the copies inside the two packages differ from fixtures/stata (forgot tools/sync_fixtures.py), or
+#  - the R <-> Python parity file no longer regenerates identically from the current Python code.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  in-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Package copies match fixtures/stata
+        run: python tools/sync_fixtures.py --check
+      - name: Parity fixture regenerates (to 1e-10) from the current Python code
+        run: |
+          pip install ./Python
+          cp Python/tests/fixtures/expected.json /tmp/committed.json
+          python Python/tests/fixtures/make_fixtures.py
+          python tools/compare_json.py /tmp/committed.json Python/tests/fixtures/expected.json --rtol 1e-10 || {
+            echo "::error::Python results changed. If intended: run make_fixtures.py and sync_fixtures.py, commit."
+            exit 1; }
+      - name: No file over 50 MB
+        run: |
+          big=$(git ls-files -z | xargs -0 -I{} find {} -size +50M)
+          if [ -n "$big" ]; then echo "::error::large files: $big"; exit 1; fi

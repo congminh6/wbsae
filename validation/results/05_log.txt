@@ -1,0 +1,138 @@
+                  sim                  stat            source  n_areas  K  mean_z  mean_z2  p_bias  p_spread  rel_diff_of_means
+    2e_sim_ell_normal                  Mean Stata (all areas)      400 40   0.008    0.916   0.878     0.951              0.000
+    2e_sim_ell_normal         avg_fgt0_pvar Stata (all areas)      400 40   0.006    0.906   0.951     0.951              0.001
+    2e_sim_ell_normal                StdErr Stata (all areas)      400 40   0.065    1.158   0.293     0.049              0.005
+    2e_sim_ell_normal          se_fgt0_pvar Stata (all areas)      400 40   0.046    1.100   0.659     0.341              0.004
+    2e_sim_ell_normal                  Mean python (your run)      400 40   0.061    1.115   0.463     0.220              0.001
+    2e_sim_ell_normal         avg_fgt0_pvar python (your run)      400 40  -0.057    1.053   0.512     0.512             -0.004
+    2e_sim_ell_normal                StdErr python (your run)      400 40   0.002    1.126   0.951     0.122             -0.001
+    2e_sim_ell_normal          se_fgt0_pvar python (your run)      400 40  -0.030    1.051   0.780     0.585             -0.002
+    2e_sim_ell_normal                  Mean      r (your run)      400 40  -0.011    1.023   0.805     0.683             -0.000
+    2e_sim_ell_normal         avg_fgt0_pvar      r (your run)      400 40   0.011    0.964   0.902     0.927              0.001
+    2e_sim_ell_normal                StdErr      r (your run)      400 40  -0.018    1.033   0.829     0.732             -0.003
+    2e_sim_ell_normal          se_fgt0_pvar      r (your run)      400 40   0.019    0.910   0.805     0.951              0.000
+ 2f_sim_ell_nonnormal                  Mean Stata (all areas)      401 40   0.011    1.094   0.927     0.268              0.000
+ 2f_sim_ell_nonnormal     avg_fgt0_16_57419 Stata (all areas)      401 40  -0.042    1.014   0.463     0.732             -0.004
+ 2f_sim_ell_nonnormal     avg_fgt0_24_65453 Stata (all areas)      401 40  -0.006    1.095   0.927     0.341             -0.000
+ 2f_sim_ell_nonnormal                StdErr Stata (all areas)      401 40  -0.089    1.161   0.073     0.073             -0.008
+ 2f_sim_ell_nonnormal      se_fgt0_16_57419 Stata (all areas)      401 40  -0.028    1.033   0.659     0.561             -0.003
+ 2f_sim_ell_nonnormal      se_fgt0_24_65453 Stata (all areas)      401 40  -0.072    1.172   0.220     0.122             -0.005
+ 2f_sim_ell_nonnormal                  Mean python (your run)      401 40  -0.035    1.002   0.537     0.756             -0.001
+ 2f_sim_ell_nonnormal     avg_fgt0_16_57419 python (your run)      401 40   0.036    0.981   0.585     0.902              0.003
+ 2f_sim_ell_nonnormal     avg_fgt0_24_65453 python (your run)      401 40   0.010    1.047   0.902     0.537              0.000
+ 2f_sim_ell_nonnormal                StdErr python (your run)      401 40  -0.008    1.011   0.829     0.756             -0.002
+ 2f_sim_ell_nonnormal      se_fgt0_16_57419 python (your run)      401 40   0.096    0.907   0.049     0.976              0.006
+ 2f_sim_ell_nonnormal      se_fgt0_24_65453 python (your run)      401 40  -0.019    1.066   0.756     0.439             -0.002
+ 2f_sim_ell_nonnormal                  Mean      r (your run)      401 40  -0.018    1.070   0.732     0.463             -0.000
+ 2f_sim_ell_nonnormal     avg_fgt0_16_57419      r (your run)      401 40   0.019    1.024   0.732     0.659              0.001
+ 2f_sim_ell_nonnormal     avg_fgt0_24_65453      r (your run)      401 40   0.009    1.071   0.902     0.415              0.000
+ 2f_sim_ell_nonnormal                StdErr      r (your run)      401 40  -0.001    1.184   1.000     0.073             -0.001
+ 2f_sim_ell_nonnormal      se_fgt0_16_57419      r (your run)      401 40   0.042    1.062   0.488     0.439              0.003
+ 2f_sim_ell_nonnormal      se_fgt0_24_65453      r (your run)      401 40  -0.009    1.116   0.829     0.220             -0.001
+        3f_sim_h3_lny                  Mean Stata (all areas)      400 25  -0.080    1.115   0.192     0.346             -0.001
+        3f_sim_h3_lny         avg_fgt0_pvar Stata (all areas)      400 25   0.028    1.208   0.692     0.115              0.001
+        3f_sim_h3_lny              mse_Mean Stata (all areas)      400 25   0.015    1.091   0.808     0.615              0.000
+        3f_sim_h3_lny     mse_avg_fgt0_pvar Stata (all areas)      400 25  -0.040    1.087   0.615     0.577             -0.008
+        3f_sim_h3_lny                  Mean python (your run)      400 25  -0.020    1.248   0.769     0.077             -0.000
+        3f_sim_h3_lny         avg_fgt0_pvar python (your run)      400 25   0.037    1.216   0.538     0.115              0.001
+        3f_sim_h3_lny              mse_Mean python (your run)      400 25   0.074    1.123   0.231     0.462              0.010
+        3f_sim_h3_lny     mse_avg_fgt0_pvar python (your run)      400 25   0.045    1.276   0.538     0.077              0.003
+        3f_sim_h3_lny                  Mean      r (your run)      400 25   0.002    1.043   1.000     0.846              0.000
+        3f_sim_h3_lny         avg_fgt0_pvar      r (your run)      400 25   0.009    1.101   0.923     0.577              0.001
+        3f_sim_h3_lny              mse_Mean      r (your run)      400 25  -0.050    0.924   0.308     1.000             -0.006
+        3f_sim_h3_lny     mse_avg_fgt0_pvar      r (your run)      400 25   0.049    1.088   0.538     0.577              0.006
+   3g_sim_h3_lnskew_w                  Mean Stata (all areas)      400 25  -0.080    1.113   0.192     0.346             -0.001
+   3g_sim_h3_lnskew_w         avg_fgt0_pvar Stata (all areas)      400 25   0.024    1.197   0.769     0.154              0.001
+   3g_sim_h3_lnskew_w              mse_Mean Stata (all areas)      400 25   0.018    1.084   0.769     0.654              0.001
+   3g_sim_h3_lnskew_w     mse_avg_fgt0_pvar Stata (all areas)      400 25  -0.033    1.069   0.654     0.731             -0.007
+   3g_sim_h3_lnskew_w                  Mean python (your run)      400 25  -0.019    1.248   0.769     0.077             -0.000
+   3g_sim_h3_lnskew_w         avg_fgt0_pvar python (your run)      400 25   0.027    1.213   0.731     0.115              0.001
+   3g_sim_h3_lnskew_w              mse_Mean python (your run)      400 25   0.075    1.127   0.192     0.462              0.011
+   3g_sim_h3_lnskew_w     mse_avg_fgt0_pvar python (your run)      400 25   0.048    1.267   0.462     0.077              0.004
+   3g_sim_h3_lnskew_w                  Mean      r (your run)      400 25   0.002    1.046   1.000     0.846              0.000
+   3g_sim_h3_lnskew_w         avg_fgt0_pvar      r (your run)      400 25   0.018    1.117   0.808     0.462              0.001
+   3g_sim_h3_lnskew_w              mse_Mean      r (your run)      400 25  -0.053    0.927   0.308     0.962             -0.007
+   3g_sim_h3_lnskew_w     mse_avg_fgt0_pvar      r (your run)      400 25   0.036    1.076   0.654     0.692              0.005
+       3h_sim_h3_bcox                  Mean Stata (all areas)      400 25  -0.086    1.114   0.154     0.346             -0.001
+       3h_sim_h3_bcox         avg_fgt0_pvar Stata (all areas)      400 25   0.006    1.198   0.923     0.115              0.001
+       3h_sim_h3_bcox              mse_Mean Stata (all areas)      400 25   0.014    1.083   0.808     0.654              0.000
+       3h_sim_h3_bcox     mse_avg_fgt0_pvar Stata (all areas)      400 25  -0.033    1.064   0.692     0.731             -0.007
+       3h_sim_h3_bcox                  Mean python (your run)      400 25  -0.019    1.248   0.769     0.077             -0.000
+       3h_sim_h3_bcox         avg_fgt0_pvar python (your run)      400 25   0.027    1.218   0.731     0.115              0.001
+       3h_sim_h3_bcox              mse_Mean python (your run)      400 25   0.075    1.126   0.192     0.462              0.011
+       3h_sim_h3_bcox     mse_avg_fgt0_pvar python (your run)      400 25   0.049    1.269   0.462     0.077              0.004
+       3h_sim_h3_bcox                  Mean      r (your run)      400 25   0.002    1.046   1.000     0.846              0.000
+       3h_sim_h3_bcox         avg_fgt0_pvar      r (your run)      400 25   0.018    1.110   0.769     0.462              0.001
+       3h_sim_h3_bcox              mse_Mean      r (your run)      400 25  -0.054    0.927   0.269     0.962             -0.007
+       3h_sim_h3_bcox     mse_avg_fgt0_pvar      r (your run)      400 25   0.037    1.077   0.654     0.654              0.005
+4b_sim_reml_appendsvy                  Mean Stata (all areas)      400 25  -0.025    1.117   0.654     0.346             -0.000
+4b_sim_reml_appendsvy     avg_fgt0_16_57419 Stata (all areas)      400 25  -0.016    1.121   0.731     0.385             -0.000
+4b_sim_reml_appendsvy     avg_fgt0_24_65453 Stata (all areas)      400 25   0.064    1.136   0.346     0.269              0.001
+4b_sim_reml_appendsvy              mse_Mean Stata (all areas)      400 25   0.004    1.090   0.885     0.615             -0.000
+4b_sim_reml_appendsvy mse_avg_fgt0_16_57419 Stata (all areas)      400 25   0.074    1.218   0.269     0.115              0.010
+4b_sim_reml_appendsvy mse_avg_fgt0_24_65453 Stata (all areas)      400 25   0.003    1.004   0.885     0.885              0.000
+4b_sim_reml_appendsvy                  Mean python (your run)      400 25   0.039    1.000   0.538     0.923              0.000
+4b_sim_reml_appendsvy     avg_fgt0_16_57419 python (your run)      400 25  -0.051    1.027   0.423     0.808             -0.003
+4b_sim_reml_appendsvy     avg_fgt0_24_65453 python (your run)      400 25  -0.026    0.966   0.615     0.962             -0.000
+4b_sim_reml_appendsvy              mse_Mean python (your run)      400 25   0.046    1.124   0.308     0.462              0.006
+4b_sim_reml_appendsvy mse_avg_fgt0_16_57419 python (your run)      400 25   0.113    1.145   0.077     0.269              0.016
+4b_sim_reml_appendsvy mse_avg_fgt0_24_65453 python (your run)      400 25   0.065    0.979   0.231     0.962              0.008
+4b_sim_reml_appendsvy                  Mean      r (your run)      400 25   0.078    1.019   0.192     0.885              0.000
+4b_sim_reml_appendsvy     avg_fgt0_16_57419      r (your run)      400 25  -0.076    1.119   0.308     0.423             -0.003
+4b_sim_reml_appendsvy     avg_fgt0_24_65453      r (your run)      400 25  -0.043    0.992   0.423     0.923             -0.000
+4b_sim_reml_appendsvy              mse_Mean      r (your run)      400 25  -0.005    1.058   0.885     0.731             -0.002
+4b_sim_reml_appendsvy mse_avg_fgt0_16_57419      r (your run)      400 25   0.027    1.117   0.731     0.423              0.004
+4b_sim_reml_appendsvy mse_avg_fgt0_24_65453      r (your run)      400 25  -0.047    1.105   0.385     0.500             -0.007
+   4c_sim_reml_lnskew                  Mean Stata (all areas)      400 25  -0.025    1.117   0.654     0.346             -0.000
+   4c_sim_reml_lnskew     avg_fgt0_16_57419 Stata (all areas)      400 25  -0.018    1.115   0.731     0.462             -0.001
+   4c_sim_reml_lnskew     avg_fgt0_24_65453 Stata (all areas)      400 25   0.063    1.135   0.346     0.231              0.001
+   4c_sim_reml_lnskew              mse_Mean Stata (all areas)      400 25   0.003    1.087   0.923     0.615             -0.000
+   4c_sim_reml_lnskew mse_avg_fgt0_16_57419 Stata (all areas)      400 25   0.075    1.222   0.269     0.115              0.010
+   4c_sim_reml_lnskew mse_avg_fgt0_24_65453 Stata (all areas)      400 25   0.006    1.012   0.808     0.885              0.001
+   4c_sim_reml_lnskew                  Mean python (your run)      400 25   0.038    0.999   0.538     0.923              0.000
+   4c_sim_reml_lnskew     avg_fgt0_16_57419 python (your run)      400 25  -0.055    1.026   0.385     0.808             -0.003
+   4c_sim_reml_lnskew     avg_fgt0_24_65453 python (your run)      400 25  -0.029    0.971   0.615     0.962             -0.000
+   4c_sim_reml_lnskew              mse_Mean python (your run)      400 25   0.046    1.121   0.346     0.462              0.006
+   4c_sim_reml_lnskew mse_avg_fgt0_16_57419 python (your run)      400 25   0.109    1.140   0.077     0.269              0.016
+   4c_sim_reml_lnskew mse_avg_fgt0_24_65453 python (your run)      400 25   0.061    0.973   0.231     0.962              0.007
+   4c_sim_reml_lnskew                  Mean      r (your run)      400 25   0.078    1.018   0.192     0.885              0.000
+   4c_sim_reml_lnskew     avg_fgt0_16_57419      r (your run)      400 25  -0.080    1.105   0.269     0.538             -0.004
+   4c_sim_reml_lnskew     avg_fgt0_24_65453      r (your run)      400 25  -0.049    1.004   0.385     0.923             -0.000
+   4c_sim_reml_lnskew              mse_Mean      r (your run)      400 25  -0.005    1.058   0.846     0.692             -0.002
+   4c_sim_reml_lnskew mse_avg_fgt0_16_57419      r (your run)      400 25   0.025    1.125   0.731     0.269              0.004
+   4c_sim_reml_lnskew mse_avg_fgt0_24_65453      r (your run)      400 25  -0.049    1.105   0.346     0.462             -0.008
+     5b_sim_reml2_lny                  Mean Stata (all areas)      440 25   0.027    1.067   0.692     0.731              0.000
+     5b_sim_reml2_lny         avg_fgt0_pvar Stata (all areas)      440 25  -0.024    0.919   0.731     0.962             -0.000
+     5b_sim_reml2_lny              mse_Mean Stata (all areas)      440 25   0.009    0.913   0.846     1.000              0.003
+     5b_sim_reml2_lny     mse_avg_fgt0_pvar Stata (all areas)      440 25   0.025    1.102   0.769     0.462              0.004
+     5b_sim_reml2_lny                  Mean python (your run)      440 25   0.075    1.027   0.192     0.808              0.000
+     5b_sim_reml2_lny         avg_fgt0_pvar python (your run)      440 25  -0.013    1.196   0.923     0.154             -0.000
+     5b_sim_reml2_lny              mse_Mean python (your run)      440 25   0.095    1.122   0.154     0.423              0.012
+     5b_sim_reml2_lny     mse_avg_fgt0_pvar python (your run)      440 25  -0.057    1.080   0.423     0.538             -0.010
+     5b_sim_reml2_lny                  Mean      r (your run)      440 25  -0.041    1.099   0.577     0.538             -0.000
+     5b_sim_reml2_lny         avg_fgt0_pvar      r (your run)      440 25   0.032    1.024   0.692     0.808              0.001
+     5b_sim_reml2_lny              mse_Mean      r (your run)      440 25   0.003    1.224   1.000     0.115             -0.003
+     5b_sim_reml2_lny     mse_avg_fgt0_pvar      r (your run)      440 25   0.048    1.133   0.577     0.346              0.002
+  5c_sim_reml2_lnskew                  Mean Stata (all areas)      440 25   0.026    1.067   0.692     0.731              0.000
+  5c_sim_reml2_lnskew     avg_fgt0_16_57419 Stata (all areas)      440 25  -0.019    0.914   0.769     0.962              0.000
+  5c_sim_reml2_lnskew     avg_fgt0_24_65453 Stata (all areas)      440 25  -0.037    1.090   0.385     0.615             -0.000
+  5c_sim_reml2_lnskew              mse_Mean Stata (all areas)      440 25   0.009    0.915   0.808     1.000              0.003
+  5c_sim_reml2_lnskew mse_avg_fgt0_16_57419 Stata (all areas)      440 25   0.023    1.099   0.769     0.462              0.003
+  5c_sim_reml2_lnskew mse_avg_fgt0_24_65453 Stata (all areas)      440 25  -0.006    0.934   0.923     0.923             -0.003
+  5c_sim_reml2_lnskew                  Mean python (your run)      440 25   0.075    1.026   0.192     0.808              0.000
+  5c_sim_reml2_lnskew     avg_fgt0_16_57419 python (your run)      440 25  -0.011    1.181   0.923     0.154             -0.000
+  5c_sim_reml2_lnskew     avg_fgt0_24_65453 python (your run)      440 25  -0.014    1.078   0.808     0.769             -0.000
+  5c_sim_reml2_lnskew              mse_Mean python (your run)      440 25   0.097    1.128   0.154     0.423              0.012
+  5c_sim_reml2_lnskew mse_avg_fgt0_16_57419 python (your run)      440 25  -0.055    1.074   0.462     0.538             -0.010
+  5c_sim_reml2_lnskew mse_avg_fgt0_24_65453 python (your run)      440 25   0.077    1.075   0.269     0.731              0.013
+  5c_sim_reml2_lnskew                  Mean      r (your run)      440 25  -0.040    1.098   0.577     0.538             -0.000
+  5c_sim_reml2_lnskew     avg_fgt0_16_57419      r (your run)      440 25   0.030    1.018   0.731     0.846              0.001
+  5c_sim_reml2_lnskew     avg_fgt0_24_65453      r (your run)      440 25   0.001    0.946   1.000     0.962              0.000
+  5c_sim_reml2_lnskew              mse_Mean      r (your run)      440 25   0.003    1.227   1.000     0.115             -0.003
+  5c_sim_reml2_lnskew mse_avg_fgt0_16_57419      r (your run)      440 25   0.051    1.143   0.538     0.308              0.002
+  5c_sim_reml2_lnskew mse_avg_fgt0_24_65453      r (your run)      440 25   0.019    1.109   0.615     0.615              0.002
+
+2 of 132 tests at p<=0.05 (about 13 expected by chance with two tests each):
+                 sim             stat            source  n_areas  K  mean_z  mean_z2  p_bias  p_spread  rel_diff_of_means
+   2e_sim_ell_normal           StdErr Stata (all areas)      400 40   0.065    1.158   0.293     0.049              0.005
+2f_sim_ell_nonnormal se_fgt0_16_57419 python (your run)      401 40   0.096    0.907   0.049     0.976              0.006

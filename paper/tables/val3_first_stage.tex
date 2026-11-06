@@ -1,0 +1,27 @@
+\begin{table}[h!]
+\begin{center}
+\caption{First stage: largest difference between implementations, relative to the largest Stata value of each quantity}
+\label{tab:val3_fs}
+\footnotesize
+\begin{tabular}{lllrrrr}
+\hline
+Model & Data & Options & Values & Stata--Python & Stata--R & Python--R \\
+\hline
+H3 & small & -- & 33 & $4.6\times10^{-13}$ & $1.8\times10^{-13}$ & $3.8\times10^{-13}$ \\
+H3 & small & weights, alpha, yhat, yhat2 & 59 & $9.9\times10^{-13}$ & $1.4\times10^{-12}$ & $2.4\times10^{-12}$ \\
+ELL & small & -- & 34 & $3.4\times10^{-15}$ & $1.8\times10^{-13}$ & $1.8\times10^{-13}$ \\
+ELL & small & weights, alpha & 46 & $1.6\times10^{-12}$ & $1.6\times10^{-12}$ & $1.6\times10^{-13}$ \\
+H3 & small & weights, \texttt{vce(none)} & 33 & $2.1\times10^{-13}$ & $2.1\times10^{-13}$ & $4.2\times10^{-13}$ \\
+H3 & small & weights, \texttt{vce(robust)} & 33 & $2.1\times10^{-13}$ & $2.1\times10^{-13}$ & $4.2\times10^{-13}$ \\
+H3 & small & weights, \texttt{vce(cluster)} & 33 & $2.1\times10^{-13}$ & $2.1\times10^{-13}$ & $4.2\times10^{-13}$ \\
+H3 & small & weights, \texttt{vce(ell)} & 33 & $2.1\times10^{-13}$ & $2.1\times10^{-13}$ & $4.2\times10^{-13}$ \\
+H3 & main & -- & 33 & $7.0\times10^{-14}$ & $1.2\times10^{-12}$ & $1.3\times10^{-12}$ \\
+ELL & main & -- & 34 & $1.5\times10^{-14}$ & $8.3\times10^{-13}$ & $8.3\times10^{-13}$ \\
+H3 & main & alpha & 45 & $5.7\times10^{-12}$ & $1.2\times10^{-10}$ & $1.2\times10^{-10}$ \\
+REML & small & one-fold & 6 & $5.0\times10^{-8}$ & $7.7\times10^{-8}$ & $4.7\times10^{-8}$ \\
+REML & small & two-fold, \texttt{area(2)} & 7 & $1.7\times10^{-6}$ & $1.6\times10^{-6}$ & $9.0\times10^{-8}$ \\
+\hline
+\multicolumn{7}{p{13.4cm}}{\scriptsize Values: every element of $\hat\beta_{\rm GLS}$, $\hat\beta_{\rm OLS}$, the alpha-model coefficients and their variance matrices, and every \texttt{e()} scalar the ports report under Stata's name ($\hat\sigma^2_\eta$, $\hat\sigma^2_\varepsilon$, $R^2$, $F$, root MSE, \ldots). REML: $\hat\beta$, the variance components and the log likelihood, against \texttt{xtmixed, reml}. Each entry is $\max_k |a_k-b_k| / \max_k |a^{\rm Stata}_k|$ within a quantity, maximised over the quantities of the case.}
+\end{tabular}
+\end{center}
+\end{table}

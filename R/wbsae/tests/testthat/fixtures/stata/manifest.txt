@@ -1,0 +1,7 @@
+generated_by: Stata/fixtures/make_test_fixtures.do
+date:  6 Nov 2026 00:58:10
+stata_version: 19.5 (IC, Windows)
+rng: mt64
+nseeds: 20  seed0: 20261105  mcrep: 50  bsrep: 50
+plines: 16 24
+sae_ado_header: *! version 2.2.4  June 17, 2025
