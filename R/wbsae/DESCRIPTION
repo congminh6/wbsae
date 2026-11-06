@@ -6,7 +6,9 @@ Authors@R: c(
     person("Minh Cong", "Nguyen", role = c("aut", "cre"), email = "mnguyen3@worldbank.org"),
     person("Paul Andres", "Corral Rodas", role = "aut", email = "pcorralrodas@worldbank.org"),
     person("Joao Pedro", "Azevedo", role = "aut"),
-    person("Qinghua", "Zhao", role = "aut"))
+    person("Qinghua", "Zhao", role = "aut"),
+    person("Diana Carolina, Garcia Rojas", role = "aut", email = "dgarciarojas@worldbank.org"),
+    person("Hoa Bao", "Nguyen", role = "aut"))
 Description: Unit-level small area estimation of poverty and inequality, an R
     implementation of the World Bank 'sae' Stata package. The package fits nested error models
     to household survey data with the ELL or Henderson III variance decomposition, survey weights
