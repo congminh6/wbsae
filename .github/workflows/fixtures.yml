@@ -18,12 +18,12 @@ jobs:
           python-version: "3.12"
       - name: Package copies match fixtures/stata
         run: python tools/sync_fixtures.py --check
-      - name: Parity fixture regenerates (to 1e-10) from the current Python code
+      - name: Parity fixture regenerates (to 1e-8) from the current Python code
         run: |
           pip install ./Python
           cp Python/tests/fixtures/expected.json /tmp/committed.json
           python Python/tests/fixtures/make_fixtures.py
-          python tools/compare_json.py /tmp/committed.json Python/tests/fixtures/expected.json --rtol 1e-10 || {
+          python tools/compare_json.py /tmp/committed.json Python/tests/fixtures/expected.json --rtol 1e-8 || {
             echo "::error::Python results changed. If intended: run make_fixtures.py and sync_fixtures.py, commit."
             exit 1; }
       - name: No file over 50 MB

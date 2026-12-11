@@ -64,7 +64,7 @@ Sys.setenv(WBSAE_SLOW_TESTS = "true"); devtools::test("R/wbsae", filter = "stata
 |---|---|---|
 | `python.yml` | push / PR touching `Python/` or `fixtures/` | pytest on Windows, macOS, Linux × Python 3.9 / 3.11 / 3.13, coverage |
 | `r.yml` | push / PR touching `R/` or `fixtures/` | `R CMD check` on Windows, macOS, Linux × R release / devel / oldrel, plus R 4.1 (the minimum in DESCRIPTION) on Linux, coverage |
-| `fixtures.yml` | every push / PR | package copies match `fixtures/stata`; parity file regenerates from the current code (≤ 1e-10); no file > 50 MB |
+| `fixtures.yml` | every push / PR | package copies match `fixtures/stata`; parity file regenerates from the current code (≤ 1e-8; the REML optimum moves ~1e-9 across numpy / BLAS versions); no file > 50 MB |
 | `stata-distribution.yml` | Mondays 04:17 UTC, manual, push to `main` | layer 3 in both languages; reports uploaded as artifacts |
 
 `sae model auto` as a whole has no Stata reference: sae 2.2.4 does not ship `sae_model_auto.ado`,
