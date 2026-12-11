@@ -44,7 +44,7 @@ import wbsae
 print(wbsae.__version__)        # 1.0.0
 ```
 
-**R** (≥ 3.6; depends on jsonlite; haven is recommended for reading `.dta` files)
+**R** (≥ 4.1; depends on jsonlite; haven is recommended for reading `.dta` files)
 
 ```r
 install.packages(c("jsonlite", "haven"))

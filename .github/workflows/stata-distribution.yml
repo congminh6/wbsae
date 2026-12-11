@@ -1,7 +1,7 @@
 name: Simulations vs Stata (slow)
 
-# Statistical comparison of sim h3 / sim ell with Stata's Monte Carlo runs
-# (fixtures/stata/sim_*_seeds.dta). About a minute per language; run weekly, on demand,
+# Statistical comparison of sim h3 / ell / elleb / reml / reml2 / lmm with Stata's Monte Carlo runs
+# (fixtures/stata/sim_*_seeds.dta). A few minutes per language; run weekly, on demand,
 # and on every push to main, not on every pull request.
 on:
   schedule:

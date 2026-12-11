@@ -57,3 +57,45 @@ test_that("sae_sim_ell has Stata's Monte Carlo distribution", {
   }))
   compare_runs(st, ours, c(STATS, "StdErr", "se_fgt0_16"))
 })
+
+# ---- the other simulation commands (same design) --------------------------------------------
+runs_of <- function(fun, ...) {
+  do.call(rbind, lapply(seq_len(K_OURS), function(s) cbind(fun(..., seed = s)$estimates, seed = s)))
+}
+eb_args <- list(matin = if (exists("SCEN")) SCEN else NULL, pwcensus = "hhsize", uniqid = "hhid",
+                mcrep = 50, bsrep = 50, aggids = c(0, 2), indicators = "fgt0", plines = c(16, 24), lny = TRUE)
+lmm_args <- list(weights = "w", pwcensus = "hhsize", uniqid = "hhid", rep = 50, aggids = c(0, 2),
+                 indicators = "fgt0", plines = c(16, 24), lny = TRUE)
+mse_of <- function(d) grep("^mse_", names(d), value = TRUE)
+
+test_that("sae_sim_reml has Stata's Monte Carlo distribution", {
+  skip_if_not(identical(Sys.getenv("WBSAE_SLOW_TESTS"), "true"), "set WBSAE_SLOW_TESTS=true")
+  ours <- do.call(runs_of, c(list(sae_sim_reml, SSVY, "Y", X2, area = "HID"), eb_args))
+  compare_runs(fx_read("sim_reml_seeds"), ours, c(STATS, mse_of(ours)))
+})
+
+test_that("sae_sim_reml2 has Stata's Monte Carlo distribution", {
+  skip_if_not(identical(Sys.getenv("WBSAE_SLOW_TESTS"), "true"), "set WBSAE_SLOW_TESTS=true")
+  ours <- do.call(runs_of, c(list(sae_sim_reml2, SSVY, "Y", X2, subarea = "HID", area = 2), eb_args))
+  compare_runs(fx_read("sim_reml2_seeds"), ours, c(STATS, mse_of(ours)))
+})
+
+test_that("sae_sim_elleb has Stata's Monte Carlo distribution", {
+  skip_if_not(identical(Sys.getenv("WBSAE_SLOW_TESTS"), "true"), "set WBSAE_SLOW_TESTS=true")
+  ours <- do.call(runs_of, c(list(sae_sim_elleb, SSVY, "Y", X2, area = "HID"), eb_args))
+  compare_runs(fx_read("sim_elleb_seeds"), ours, c(STATS, mse_of(ours)))
+})
+
+test_that("sae_sim_lmm (H3, EB, alpha model) has Stata's Monte Carlo distribution", {
+  skip_if_not(identical(Sys.getenv("WBSAE_SLOW_TESTS"), "true"), "set WBSAE_SLOW_TESTS=true")
+  ours <- do.call(runs_of, c(list(sae_sim_lmm, SSVY, "Y", X2, area = "HID", matin = SCEN, varest = "h3",
+                                  ebest = TRUE, zvar = "z1"), lmm_args))
+  compare_runs(fx_read("sim_lmm_eb_seeds"), ours, c(STATS, "StdErr", "se_fgt0_16"))
+})
+
+test_that("sae_sim_lmm (ELL, non-normal, bootstrap) has Stata's Monte Carlo distribution", {
+  skip_if_not(identical(Sys.getenv("WBSAE_SLOW_TESTS"), "true"), "set WBSAE_SLOW_TESTS=true")
+  ours <- do.call(runs_of, c(list(sae_sim_lmm, SSVY, "Y", X2, area = "HID", matin = SCEN, varest = "ell",
+                                  eta = "nonnormal", epsilon = "nonnormal", bootstrap = TRUE), lmm_args))
+  compare_runs(fx_read("sim_lmm_np_seeds"), ours, c(STATS, "StdErr", "se_fgt0_16"))
+})

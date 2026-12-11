@@ -564,9 +564,9 @@ def fit_lmm(data: pd.DataFrame, y: str, x: Sequence[str], area: str, weights=Non
     -------
     LMMResult
         Fitted model. ``b_gls``, ``V_gls`` (GLS), ``b_beta``, ``V_beta`` (OLS), ``b_alpha``,
-        ``V_alpha`` (alpha model); methods :meth:`~LMMResult.coef_table`,
-        :meth:`~LMMResult.scalars`, :meth:`~LMMResult.summary` and
-        :meth:`~LMMResult.predict_xb`; ``fit`` holds the variance components, household
+        ``V_alpha`` (alpha model); methods :meth:`~wbsae.LMMResult.coef_table`,
+        :meth:`~wbsae.LMMResult.scalars`, :meth:`~wbsae.LMMResult.summary` and
+        :meth:`~wbsae.LMMResult.predict_xb`; ``fit`` holds the variance components, household
         variances, location effects and residuals.
 
     Notes

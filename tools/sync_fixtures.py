@@ -89,7 +89,8 @@ def main() -> int:
             problems.append(f"fixtures/stata/{SUMS} is out of date for: {sorted({n for n, _ in diff})} "
                             "(fixtures changed without running sync)")
     else:
-        (SRC / SUMS).write_text(listing, newline="\n")
+        with open(SRC / SUMS, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(listing)
     for t in TARGETS:
         if a.check:
             have = {p.name: sha(p) for p in files(t)}

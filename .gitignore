@@ -31,3 +31,7 @@ Thumbs.db
 
 # leftover from the 2026-11 split into package / paper repositories
 _reorg/
+Python/.venv/
+Python/uv.lock
+Python/docs/generated/
+Stata/fixtures/*.log

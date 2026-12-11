@@ -94,3 +94,50 @@ def test_sim_ell_distribution_matches_stata(small_svy, small_census):
     ours = pd.concat(runs, ignore_index=True)
     stats = STATS + ["StdErr", "se_fgt0_16"]
     print(_compare(st, ours, stats).to_string())
+
+
+# ---- the other simulation commands (same design: 20 Stata seeds vs 20 port seeds) ----------
+
+EB_KW = dict(matin=None, pwcensus="hhsize", uniqid="hhid", mcrep=50, bsrep=50, aggids=[0, 2],
+             indicators=["fgt0"], plines=PLINES, lny=True)
+
+
+def _runs(fun, *args, **kw):
+    return pd.concat([fun(*args, seed=s, **kw).estimates.assign(seed=s) for s in range(1, K_OURS + 1)],
+                     ignore_index=True)
+
+
+def test_sim_reml_distribution_matches_stata(small_svy, small_census):
+    st = fx.read("sim_reml_seeds")
+    ours = _runs(wbsae.sim_reml, small_svy, "Y", X, "HID", **{**EB_KW, "matin": small_census})
+    print(_compare(st, ours, STATS + _mse_cols(ours)).to_string())
+
+
+def test_sim_reml2_distribution_matches_stata(small_svy, small_census):
+    st = fx.read("sim_reml2_seeds")
+    ours = _runs(wbsae.sim_reml2, small_svy, "Y", X, "HID", 2, **{**EB_KW, "matin": small_census})
+    print(_compare(st, ours, STATS + _mse_cols(ours)).to_string())
+
+
+def test_sim_elleb_distribution_matches_stata(small_svy, small_census):
+    st = fx.read("sim_elleb_seeds")
+    ours = _runs(wbsae.sim_elleb, small_svy, "Y", X, "HID", **{**EB_KW, "matin": small_census})
+    print(_compare(st, ours, STATS + _mse_cols(ours)).to_string())
+
+
+LMM_KW = dict(weights="w", pwcensus="hhsize", uniqid="hhid", rep=50, aggids=[0, 2], indicators="fgt0",
+              plines=PLINES, lny=True)
+
+
+def test_sim_lmm_h3_eb_alpha_distribution_matches_stata(small_svy, small_census):
+    st = fx.read("sim_lmm_eb_seeds")
+    ours = _runs(wbsae.sim_lmm, small_svy, "Y", X, "HID", matin=small_census, varest="h3", ebest=True,
+                 zvar=["z1"], **LMM_KW)
+    print(_compare(st, ours, STATS + ["StdErr", "se_fgt0_16"]).to_string())
+
+
+def test_sim_lmm_nonnormal_bootstrap_distribution_matches_stata(small_svy, small_census):
+    st = fx.read("sim_lmm_np_seeds")
+    ours = _runs(wbsae.sim_lmm, small_svy, "Y", X, "HID", matin=small_census, varest="ell", eta="nonnormal",
+                 epsilon="nonnormal", bootstrap=True, **LMM_KW)
+    print(_compare(st, ours, STATS + ["StdErr", "se_fgt0_16"]).to_string())

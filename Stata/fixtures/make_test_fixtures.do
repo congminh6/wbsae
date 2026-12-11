@@ -30,6 +30,9 @@
 *   Reference distributions from Stata (random; compared statistically)
 *     sim_h3_seeds.dta     `sae sim h3' on the small data, $NSEEDS seeds
 *     sim_ell_seeds.dta    `sae sim ell' on the small data, $NSEEDS seeds
+*     sim_reml_seeds.dta, sim_reml2_seeds.dta, sim_elleb_seeds.dta,
+*     sim_lmm_eb_seeds.dta, sim_lmm_np_seeds.dta   the other simulation commands
+*     expected_auto.dta    VIFs and stepwise selections (`sae model auto' steps)
 *
 *     manifest.txt         Stata version, sae version, date, seeds
 *
@@ -281,6 +284,75 @@ forvalues s = 1/$NSEEDS {
 use `acc', clear
 sort seed Unit
 save "$FX/sim_ell_seeds.dta", replace
+
+* The other simulation commands, same design. Each block: one Stata run per seed, stacked.
+capture program drop fx_seeds
+program define fx_seeds
+    gettoken name 0 : 0
+    local cmd `0'
+    tempfile acc
+    forvalues s = 1/$NSEEDS {
+        use "$FX/svy_small.dta", clear
+        qui `cmd' seed(`=$SEED0 + `s'')
+        gen double seed = $SEED0 + `s'
+        if (`s' > 1) append using `acc'
+        save `acc', replace
+        di as txt "`name' seed `s' / $NSEEDS"
+    }
+    use `acc', clear
+    sort seed Unit
+    save "$FX/`name'.dta", replace
+end
+
+* CensusEB under a one-fold REML fit (sae_ebp.ado)
+fx_seeds sim_reml_seeds sae sim reml Y x1 x2, area(HID) lny uniqid(hhid)        ///
+    pwcensus(hhsize) plines($PLINES) mcrep($MCREP) bsrep($BSREP)                ///
+    indicators(fgt0) aggids(0 2) matin(`cen_small')
+* CensusEB under a two-fold REML fit (sae_ebp_two.ado): subarea HID, area = HID/100
+fx_seeds sim_reml2_seeds sae sim reml2 Y x1 x2, subarea(HID) area(2) lny        ///
+    uniqid(hhid) pwcensus(hhsize) plines($PLINES) mcrep($MCREP) bsrep($BSREP)   ///
+    indicators(fgt0) aggids(0 2) matin(`cen_small')
+* CensusEB under an ELL fit (sae_mc_bs.ado, varest(ell))
+fx_seeds sim_elleb_seeds sae sim elleb Y x1 x2, area(HID) lny uniqid(hhid)      ///
+    pwcensus(hhsize) plines($PLINES) mcrep($MCREP) bsrep($BSREP)                ///
+    indicators(fgt0) aggids(0 2) matin(`cen_small')
+* sim lmm: H3 fit (bootstrap drawing is forced), EB location effects, alpha model
+fx_seeds sim_lmm_eb_seeds sae sim lmm Y x1 x2 [aw=w], area(HID) varest(h3)      ///
+    eta(normal) eps(normal) ebest zvar(z1) lny uniqid(hhid) pwcensus(hhsize)    ///
+    plines($PLINES) rep($MCREP) indicators(fgt0) aggids(0 2) matin(`cen_small') allmata
+* sim lmm: ELL fit, non-normal (empirical) eta and epsilon, bootstrap drawing
+fx_seeds sim_lmm_np_seeds sae sim lmm Y x1 x2 [aw=w], area(HID) varest(ell)     ///
+    eta(nonnormal) eps(nonnormal) bootstrap lny uniqid(hhid) pwcensus(hhsize)   ///
+    plines($PLINES) rep($MCREP) indicators(fgt0) aggids(0 2) matin(`cen_small') allmata
+
+*------------------------------------------------------------------------------
+* 5b. Building blocks of `sae model auto'
+*     sae 2.2.4 does not ship sae_model_auto.ado, and the GitHub version stops
+*     with a Mata error against lsae_povmap 0.6, so the command itself has no
+*     Stata reference. Its two selection steps do: the VIFs of the Mata
+*     function _f_vif_mata and Stata's  stepwise, pr(): regress [aw=].
+*------------------------------------------------------------------------------
+use "$FX/svy_small.dta", clear
+gen double x1z = x1*z1
+gen double x2z = x2*z1
+gen double x12 = x1*x2
+global AUTOX x1 x2 z1 x9 x1z x2z x12
+postfile fx_a str32 name double value str244 text using "$FX/expected_auto.dta", replace
+mata: st_matrix("VIF", _f_vif_mata(st_data(., tokens("$AUTOX")), st_data(., "w")))
+local i = 0
+foreach v of global AUTOX {
+    local ++i
+    post fx_a ("vif:`v'") (VIF[`i', 1]) ("")
+}
+foreach p in 0.05 0.3 {
+    stepwise, pr(`p'): regress Y $AUTOX [aw=w]
+    local sel : colnames e(b)
+    local cons _cons
+    local sel : list sel - cons
+    local sel : list sort sel
+    post fx_a ("stepwise:`p'") (`p') ("`sel'")
+}
+postclose fx_a
 
 *------------------------------------------------------------------------------
 * 6. Manifest

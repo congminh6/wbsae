@@ -47,7 +47,7 @@ intersphinx_mapping = {
 
 html_theme = "furo"
 html_title = f"wbsae {release}"
-html_static_path = ["_static"]
+html_static_path: list = []
 templates_path = ["_templates"]
 exclude_patterns = ["_build"]
 suppress_warnings = ["myst.xref_missing"]

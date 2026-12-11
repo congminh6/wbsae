@@ -82,7 +82,7 @@ Result classes
 
 .. autosummary::
    :toctree: generated
-   :template: class.rst
+   :template: autosummary/class.rst
    :nosignatures:
 
    LMMResult

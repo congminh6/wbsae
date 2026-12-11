@@ -1,5 +1,5 @@
 generated_by: Stata/fixtures/make_test_fixtures.do
-date: 11 Dec 2026 09:17:21
+date: 11 Dec 2026 12:34:56
 stata_version: 19.5 (IC, Windows)
 rng: mt64
 nseeds: 20  seed0: 20261105  mcrep: 50  bsrep: 50

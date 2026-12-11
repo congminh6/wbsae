@@ -23,6 +23,7 @@ jobs:
           - { os: ubuntu-latest,  r: release }
           - { os: ubuntu-latest,  r: devel }
           - { os: ubuntu-latest,  r: oldrel-1 }
+          - { os: ubuntu-22.04,   r: '4.1' }     # oldest R in DESCRIPTION (testthat needs >= 4.1)
           - { os: windows-latest, r: release }
           - { os: macos-latest,   r: release }
     env:

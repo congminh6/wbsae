@@ -29,7 +29,7 @@ classifiers = [
 dependencies = ["numpy>=1.22", "scipy>=1.8", "pandas>=1.5"]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "statsmodels>=0.13"]
+test = ["pytest>=7", "statsmodels>=0.13.2"]
 parquet = ["pyarrow"]
 docs = ["sphinx>=7", "numpydoc>=1.6", "furo", "myst-parser>=2", "sphinx-copybutton"]
 

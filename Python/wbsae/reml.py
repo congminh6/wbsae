@@ -304,8 +304,8 @@ def model_reml(data: pd.DataFrame, y: str, x: Sequence[str], area: str, verbose:
     Returns
     -------
     REMLResult
-        ``beta``, :meth:`~REMLResult.coef_table`, :meth:`~REMLResult.variance_components`,
-        :meth:`~REMLResult.summary`, ``eta`` (BLUP of the area effect for every observation) and
+        ``beta``, :meth:`~wbsae.REMLResult.coef_table`, :meth:`~wbsae.REMLResult.variance_components`,
+        :meth:`~wbsae.REMLResult.summary`, ``eta`` (BLUP of the area effect for every observation) and
         ``fit`` (``sigma2_u``, ``sigma2_e``, ``loglik``, ``converged``, ``V_beta``).
 
     Notes
