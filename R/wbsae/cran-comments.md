@@ -4,9 +4,9 @@ This is a new submission.
 
 ## Test environments
 
-* local Windows Server 2022, R 4.6.0 (`R CMD check --as-cran --no-manual`)
-* TODO before submitting: win-builder (R devel) and the GitHub Actions matrix in
-  `.github/workflows/r.yml` (Linux, Windows, macOS; R release, devel, oldrel-1)
+* local Windows Server 2022, R 4.6.0 (`R CMD check --as-cran`, including the PDF manual)
+* win-builder: R-devel (2026-12-10 r91053 ucrt)
+* GitHub Actions: Ubuntu (R release, devel, oldrel-1 and 4.1), Windows and macOS (R release)
 
 ## R CMD check results
 
@@ -14,6 +14,11 @@ This is a new submission.
 
 * checking CRAN incoming feasibility ... NOTE
   New submission
+
+  Possibly misspelled words in DESCRIPTION: Elbers, Gini, Lanjouw, Marhuenda, Rao, Thorbecke,
+  et al, heteroskedastic. These are author names (Elbers, Lanjouw and Lanjouw; Molina and Rao;
+  Marhuenda et al.; Foster, Greer and Thorbecke), the Gini index and a standard statistical
+  term; all are spelled correctly.
 
 ## Notes for the reviewer
 
