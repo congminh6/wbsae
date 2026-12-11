@@ -29,8 +29,14 @@ PARITY_DST = ROOT / "R" / "wbsae" / "tests" / "testthat" / "fixtures"
 PARITY = ["survey.csv", "census.wbsae", "ydump.wbsae", "expected.json"]
 
 
+TEXT = {".txt", ".csv", ".json"}  # git stores these with LF (.gitattributes); Stata writes CRLF on Windows
+
+
 def sha(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    b = p.read_bytes()
+    if p.suffix.lower() in TEXT:
+        b = b.replace(b"\r\n", b"\n")  # same hash on a Windows working copy and a fresh LF checkout
+    return hashlib.sha256(b).hexdigest()
 
 
 def _retry(fn, tries=10, wait=0.5):
