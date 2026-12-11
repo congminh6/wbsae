@@ -5,18 +5,14 @@ Full re-implementation of [pcorralrodas/SAE-Stata-Package](https://github.com/pc
 
 | Folder | Package | Install | Tests |
 |---|---|---|---|
-| `Python/` | `wbsae` (numpy / scipy / pandas) | `pip install ./Python` (or add `Python/` to `PYTHONPATH`) | `cd Python && python -m pytest` — 68 tests |
-| `R/wbsae/` | `wbsae` (base R + jsonlite) | `R CMD INSTALL R/wbsae` or `devtools::install("R/wbsae")` | `devtools::test("R/wbsae")` — 408 expectations; passes `R CMD check` |
+| `Python/` | `wbsae` (numpy / scipy / pandas) | `pip install ./Python` | `cd Python && python -m pytest` |
+| `R/wbsae/` | `wbsae` (base R + jsonlite) | `R CMD INSTALL R/wbsae` | `devtools::test("R/wbsae")` |
 
-Other folders: `fixtures/` (Stata-generated test data, single source for both test suites; see
-`TESTING.md`), `Stata/fixtures/` (the do-file that writes them), `tools/`, `docs/` (user guide and
-Stata ↔ R ↔ Python syntax comparison, shared by both packages), `.github/workflows/` (CI).
+Other folders: `fixtures/` (Stata-generated test data shared by both test suites, see `TESTING.md`),
+`Stata/fixtures/` (the do-file that writes them), `docs/` (user guide and Stata ↔ R ↔ Python syntax
+comparison), `tools/` and `.github/workflows/` (CI).
 
-The Stata Journal paper, the Stata-vs-R-vs-Python validation, the benchmark and the R/Python
-translations of the Stata test do-files live in a separate repository (`sae_sj_paper`), which
-uses a pinned release of these packages.
-
-Both packages use the same function names, arguments, output columns and on-disk file format, so a census
+Both packages use the same function names, arguments, output columns and file format, so a census
 imported in R can be simulated in Python and vice versa.
 
 ## Command map
@@ -68,23 +64,17 @@ res$estimates
 `Python/examples/example_do_file.py` and `R/examples/example_do_file.R` reproduce the package's
 `Sae example do file.do` end to end.
 
-## How the ports were validated
+## How the port was built and checked
 
-* **Literal translations.** The tests contain slow, loop-by-loop translations of the Mata routines
-  (`_f_wols` with all four `vce` options, `_f_henderson_p1`, `_f_hh_gls2`, `_f_ebmatch`, `_ell_sigeta`,
-  `_fGini`) and check the vectorised code against them to 1e-8 or better.
-* **REML** (replacing `xtmixed ..., reml`) matches the dense-matrix restricted likelihood exactly, and matches
-  `lme4::lmer` (one- and two-fold) to ~1e-9 in variance components, coefficients and BLUPs; one-fold also
-  matches `statsmodels.MixedLM`.
-* **OLS** variance matrices match `statsmodels` WLS HC1 and cluster-robust results.
-* **Cross-language fixture.** `Python/tests/fixtures/` holds a survey, a census file and a ydump file written by
-  Python, plus `expected.json` with deterministic results (H3/ELL first stages with weights and alpha model,
-  every vce, REML, transforms, `proc ind`, `proc stats`). The R suite reproduces all of them to ≤1e-9, and both
-  packages read each other's files.
-* **Statistical checks.** Recovery of the true variance components and coefficients on large simulated data,
-  CensusEB / EB national FGT0 against the true census value, area-level correlation with the truth, benchmarked
-  estimates aggregating exactly to the direct survey estimates, `appendsvy` equal to the population-weighted
-  combination, `proc ind` on a ydump equal to the on-the-fly estimates, seed reproducibility.
+Each Stata command and Mata routine was translated directly into R and Python, keeping the Stata
+names and formulas, then rewritten in vectorised form. Three layers of tests keep the three versions
+in line (details in `TESTING.md`):
+
+* **Exact checks against Stata.** Model fits, transformations and indicators are compared with
+  results saved from Stata 2.2.4 and must match to the displayed precision.
+* **Simulations against Stata.** Because random numbers differ between languages, simulated estimates
+  are compared with 20 Stata runs in distribution (no systematic shift, same spread).
+* **R ↔ Python.** Both packages reproduce the same reference results and read each other's files.
 
 ## Differences from the Stata package (read before comparing numbers)
 
@@ -102,20 +92,18 @@ res$estimates
    (Sherman–Morrison), which gives the same numbers faster.
 5. **bcskew0 / lnskew0** roots are found to machine precision (Stata stops at |skewness| < 0.001), so lambda / k
    can differ in the 3rd–4th decimal.
-6. **Bugs fixed rather than reproduced:** missing simulated welfare gets weight 0 (Mata sets it to 0 and counts
-   it as poor); `stepvif` only drops variables while the max VIF exceeds the threshold (Mata always dropped one);
-   `model auto` never removes `_cons`; `reml2` with `appendsvy` works (Stata referenced an undefined variable);
-   the log-shift back-transform respects the sign for negatively skewed variables; census rows with missing
-   model variables are dropped before building area panels (avoids a misalignment in `_s2sc_sim_ebp2`).
-7. **Benchmarking with several `aggids`.** The ratio is computed at the finest level ≤ `benchmarklevel` and
+6. **Benchmarking with several `aggids`.** The ratio is computed at the finest level ≤ `benchmarklevel` and
    applied level by level; Stata truncates every row's Unit by 10^level regardless of its own level. Identical
    for the documented `aggids(0)` use.
-8. **Quirks kept on purpose** (to stay faithful): the CensusEB census errors use the *unscaled* alpha-model
-   variance while the bootstrap survey errors use the rescaled one; the two-fold EB draws each unit
-   independently from N(xb + mean, sd) as in `_s2sc_sim_ebp2`; `sim lmm` with ELL + EB + bootstrap requires
-   `new=True`; FGT uses `y <= z` in simulations and `y < z` in the benchmark direct estimates.
-9. **Not ported:** Stata factor-variable syntax (`i.var`; create dummies first), legacy/unreachable Mata
+7. **Not ported:** Stata factor-variable syntax (`i.var`; create dummies first), legacy/unreachable Mata
    routines (`_s2sc_sim_cols`, `_s2sc_sim_break`, `_s2sc_inds_sim`, the `nolocation` path) and the empty
    `sae varselect / varcompare / exp` stubs.
-10. **`sim auto`** (both languages) passes `new=TRUE` to the ELL-EB-bootstrap combination so it runs
-    instead of stopping the loop.
+8. **`sim auto`** (both languages) passes `new=TRUE` to the ELL-EB-bootstrap combination so it runs
+   instead of stopping the loop.
+
+## Authors
+
+Minh Cong Nguyen (maintainer), Paul Andres Corral Rodas, Joao Pedro Azevedo, Qinghua Zhao,
+Diana Carolina Garcia Rojas and Hoa Bao Nguyen, the World Bank.
+
+The Stata `sae` package is by Minh Cong Nguyen, Paul Corral, Joao Pedro Azevedo and Qinghua Zhao.
