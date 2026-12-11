@@ -1,3 +1,4 @@
+skip_if_no_fx()
 # Exact comparisons with Stata. The reference numbers were produced by the Stata `sae` package
 # itself (Stata/fixtures/make_test_fixtures.do) on the same data these tests read. Only
 # deterministic quantities are compared here; simulations are in test-stata-stat.R.

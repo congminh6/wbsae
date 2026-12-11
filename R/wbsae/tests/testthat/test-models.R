@@ -1,3 +1,4 @@
+skip_if_no_fx()
 # survey weights w come from Stata (svy_main.dta), as in the Python suite
 sorted_svy <- SVY[order(SVY$HID, SVY$hhid), ]
 arr <- function(d) {

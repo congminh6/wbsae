@@ -1,3 +1,4 @@
+skip_if_no_fx()
 # Statistical comparison of the simulations with Stata (see Python/tests/test_stata_stat.py).
 # Stata ran each simulation with K seeds (make_test_fixtures.do); we run it with K seeds in R and
 # test, for every area and statistic, z = (mean_R - mean_Stata) / sqrt(sd_R^2/K_R + sd_Stata^2/K_Stata).

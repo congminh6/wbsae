@@ -69,7 +69,12 @@ models with heteroskedasticity and sampling weights: a background study for the 
 \emph{World Bank Policy Research Working Paper} 7028.
 }
 \seealso{
-Stata package: \url{https://github.com/pcorralrodas/SAE-Stata-Package}
+Useful links:
+\itemize{
+  \item \url{https://github.com/congminh6/wbsae}
+  \item Report bugs at \url{https://github.com/congminh6/wbsae/issues}
+  \item Stata package: \url{https://github.com/pcorralrodas/SAE-Stata-Package}
+}
 }
 \author{
 \strong{Maintainer}: Minh Cong Nguyen \email{mnguyen3@worldbank.org}
@@ -79,6 +84,8 @@ Authors:
   \item Paul Andres Corral Rodas \email{pcorralrodas@worldbank.org}
   \item Joao Pedro Azevedo
   \item Qinghua Zhao
+  \item Diana Carolina Garcia Rojas \email{dgarciarojas@worldbank.org}
+  \item Hoa Bao Nguyen
 }
 
 }

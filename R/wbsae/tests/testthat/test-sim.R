@@ -1,3 +1,4 @@
+skip_if_no_fx()
 true_fgt0 <- function(pop, pl, level) tapply(pop$E_Y <= pl, trunc(pop$HID / 10^level), mean)
 sfx <- function(pl) pline_name(pl)
 

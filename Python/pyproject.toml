@@ -9,9 +9,11 @@ description = "Unit-level small area estimation of poverty: Python port of the W
 readme = "README.md"
 requires-python = ">=3.9"
 license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 authors = [
   { name = "Minh Cong Nguyen" }, { name = "Paul Andres Corral Rodas" },
-  { name = "Joao Pedro Azevedo" }, { name = "Qinghua Zhao" }, { name = "Hoa Bao Nguyen" },
+  { name = "Joao Pedro Azevedo" }, { name = "Qinghua Zhao" },
+  { name = "Diana Carolina Garcia Rojas" }, { name = "Hoa Bao Nguyen" },
 ]
 keywords = ["small area estimation", "poverty mapping", "ELL", "CensusEB", "empirical best",
             "nested error model", "REML", "bootstrap MSE", "World Bank", "Stata sae"]
@@ -32,6 +34,9 @@ parquet = ["pyarrow"]
 docs = ["sphinx>=7", "numpydoc>=1.6", "furo", "myst-parser>=2", "sphinx-copybutton"]
 
 [project.urls]
+Homepage = "https://github.com/congminh6/wbsae"
+Repository = "https://github.com/congminh6/wbsae"
+Issues = "https://github.com/congminh6/wbsae/issues"
 "Stata package" = "https://github.com/pcorralrodas/SAE-Stata-Package"
 
 [tool.setuptools.packages.find]

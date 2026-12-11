@@ -52,8 +52,23 @@ def _unlink(p: Path):
         p.unlink()
 
 
+RESERVED = {"aux", "con", "prn", "nul"}  # Windows device names: never fixtures
+
+
 def files(d: Path):
-    return sorted(p for p in d.iterdir() if p.is_file() and p.name != SUMS) if d.exists() else []
+    return sorted(p for p in d.iterdir()
+                  if p.is_file() and p.name != SUMS and p.stem.lower() not in RESERVED) if d.exists() else []
+
+
+def read_sums(p: Path) -> dict:
+    """Parse SHA256SUMS; tolerant of CRLF / LF (Windows checkouts)."""
+    out = {}
+    if p.exists():
+        for line in p.read_text().splitlines():
+            if line.strip():
+                h, n = line.split(None, 1)
+                out[n.strip()] = h
+    return out
 
 
 def main() -> int:
@@ -68,11 +83,13 @@ def main() -> int:
     listing = "".join(f"{h}  {n}\n" for n, h in sums.items())
     problems = []
     if a.check:
-        recorded = (SRC / SUMS).read_text() if (SRC / SUMS).exists() else ""
-        if recorded != listing:
-            problems.append(f"{SRC / SUMS} is out of date (fixtures changed without running sync)")
+        recorded = read_sums(SRC / SUMS)
+        if recorded != sums:
+            diff = sorted(set(recorded.items()) ^ set(sums.items()))
+            problems.append(f"fixtures/stata/{SUMS} is out of date for: {sorted({n for n, _ in diff})} "
+                            "(fixtures changed without running sync)")
     else:
-        (SRC / SUMS).write_text(listing)
+        (SRC / SUMS).write_text(listing, newline="\n")
     for t in TARGETS:
         if a.check:
             have = {p.name: sha(p) for p in files(t)}

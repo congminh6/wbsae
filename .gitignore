@@ -20,18 +20,14 @@ R/wbsae/src/*.o
 R/wbsae/src/*.so
 R/wbsae/src/*.dll
 
-# Large or regenerable outputs (GitHub refuses files > 100 MB)
-Stata/bench/popX.dta
-run_results/**/results_code_check_all.csv
-run_results/**/results_code_check_v2_all.csv
-run_results/**/*.smcl
-validation/work/
-validation/stata/stata_ydump_2f.dta
+# Built documentation and manuals (published from CI, not committed)
+R/docs/*.pdf
+R/docs/*.html
 
 # OS / editors
 .DS_Store
 Thumbs.db
 .vscode/
 
-# originals of files changed when the CI / Stata-fixture setup was added (delete when happy)
-_backup_before_ci/
+# leftover from the 2026-11 split into package / paper repositories
+_reorg/

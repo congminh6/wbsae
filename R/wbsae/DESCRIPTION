@@ -7,10 +7,10 @@ Authors@R: c(
     person("Paul Andres", "Corral Rodas", role = "aut", email = "pcorralrodas@worldbank.org"),
     person("Joao Pedro", "Azevedo", role = "aut"),
     person("Qinghua", "Zhao", role = "aut"),
-    person("Diana Carolina, Garcia Rojas", role = "aut", email = "dgarciarojas@worldbank.org"),
+    person("Diana Carolina", "Garcia Rojas", role = "aut", email = "dgarciarojas@worldbank.org"),
     person("Hoa Bao", "Nguyen", role = "aut"))
 Description: Unit-level small area estimation of poverty and inequality, an R
-    implementation of the World Bank 'sae' Stata package. The package fits nested error models
+    implementation of the World Bank 'sae' 'Stata' package. The package fits nested error models
     to household survey data with the ELL or Henderson III variance decomposition, survey weights
     and heteroskedastic errors (alpha model), or by REML with one or two levels of random effects.
     It then simulates welfare for every household of a census to estimate the mean, the
@@ -23,6 +23,8 @@ Description: Unit-level small area estimation of poverty and inequality, an R
     transformations, automatic model selection, and a portable file format for census and
     simulated data shared with the Python package 'wbsae'.
 License: GPL (>= 3)
+URL: https://github.com/congminh6/wbsae
+BugReports: https://github.com/congminh6/wbsae/issues
 Encoding: UTF-8
 Language: en-US
 Depends: R (>= 3.6)

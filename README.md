@@ -8,6 +8,14 @@ Full re-implementation of [pcorralrodas/SAE-Stata-Package](https://github.com/pc
 | `Python/` | `wbsae` (numpy / scipy / pandas) | `pip install ./Python` (or add `Python/` to `PYTHONPATH`) | `cd Python && python -m pytest` — 68 tests |
 | `R/wbsae/` | `wbsae` (base R + jsonlite) | `R CMD INSTALL R/wbsae` or `devtools::install("R/wbsae")` | `devtools::test("R/wbsae")` — 408 expectations; passes `R CMD check` |
 
+Other folders: `fixtures/` (Stata-generated test data, single source for both test suites; see
+`TESTING.md`), `Stata/fixtures/` (the do-file that writes them), `tools/`, `docs/` (user guide and
+Stata ↔ R ↔ Python syntax comparison, shared by both packages), `.github/workflows/` (CI).
+
+The Stata Journal paper, the Stata-vs-R-vs-Python validation, the benchmark and the R/Python
+translations of the Stata test do-files live in a separate repository (`sae_sj_paper`), which
+uses a pinned release of these packages.
+
 Both packages use the same function names, arguments, output columns and on-disk file format, so a census
 imported in R can be simulated in Python and vice versa.
 

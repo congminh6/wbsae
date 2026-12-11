@@ -1,0 +1,5 @@
+^\.Rbuildignore$
+^cran-comments\.md$
+^\.Rproj\.user$
+^.*\.Rproj$
+^\.github$

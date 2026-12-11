@@ -98,6 +98,44 @@ class REMLFit:
     twofold: bool
 
 
+def _newton_polish(th, s: _Suff, twofold: bool, steps: int = 8) -> np.ndarray:
+    """Newton steps on the REML criterion from the quasi-Newton solution.
+
+    L-BFGS-B with a finite-difference gradient stops with |gradient| ~ 1e-4, i.e. variance
+    components ~1e-7 (relative) short of the optimum. A few Newton steps with central-difference
+    gradient and Hessian reach it to ~1e-10, the precision of R's nlminb(rel.tol = 1e-14).
+    A step is kept only if it does not worsen the criterion."""
+    th = np.asarray(th, float)
+    if not np.all(np.isfinite(th)):
+        return th
+    f = lambda t: _neg_reml(t, s, twofold)
+    k = th.size
+    E = np.eye(k)
+    best = f(th)
+    for _ in range(steps):
+        g = np.array([(f(th + 1e-5 * e) - f(th - 1e-5 * e)) / 2e-5 for e in E])
+        H = np.empty((k, k))
+        h = 1e-4
+        for i in range(k):
+            for j in range(i, k):
+                a, b = E[i] * h, E[j] * h
+                H[i, j] = H[j, i] = (f(th + a + b) - f(th + a - b) - f(th - a + b) + f(th - a - b)) / (4 * h * h)
+        try:
+            if np.any(np.linalg.eigvalsh(H) <= 0):
+                break
+            new = th - np.linalg.solve(H, g)
+        except np.linalg.LinAlgError:
+            break
+        fn = f(new)
+        if not np.isfinite(fn) or fn > best + 1e-12:
+            break
+        done = np.max(np.abs(new - th)) < 1e-12
+        th, best = new, fn
+        if done:
+            break
+    return th
+
+
 def fit_nested(y, X, area_codes, sub_codes=None, start=None, maxiter: int = 1000) -> REMLFit:
     """REML fit of the one-fold (sub_codes None) or two-fold nested error model."""
     twofold = sub_codes is not None
@@ -126,7 +164,7 @@ def fit_nested(y, X, area_codes, sub_codes=None, start=None, maxiter: int = 1000
     if not np.isfinite(best.fun):
         best = minimize(_neg_reml, starts[0], args=(s, twofold), method="Nelder-Mead",
                         options=dict(maxiter=4000, xatol=1e-10, fatol=1e-12))
-    th = best.x
+    th = _newton_polish(best.x, s, twofold)
     # convergence: small gradient of the restricted log-likelihood in log-variance scale
     h = 1e-4
     grad = np.array([(_neg_reml(th + h * e, s, twofold) - _neg_reml(th - h * e, s, twofold)) / (2 * h)
@@ -273,7 +311,7 @@ def model_reml(data: pd.DataFrame, y: str, x: Sequence[str], area: str, verbose:
     Notes
     -----
     Survey weights and heteroskedasticity are not part of this model. Estimates agree with Stata's
-    ``xtmixed`` to about :math:`10^{-7}` (optimiser tolerance).
+    ``xtmixed`` to the precision Stata displays; R and Python agree to about :math:`10^{-8}`.
 
     References
     ----------

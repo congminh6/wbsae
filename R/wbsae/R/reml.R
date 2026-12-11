@@ -43,6 +43,33 @@
   0.5 * (q$logdet + 2 * sum(log(diag(L))) + rVr + (s$n - s$p) * log(2 * pi))
 }
 
+# Newton steps on the REML criterion from the nlminb solution. nlminb can stop where the criterion
+# is flat to ~1e-11, i.e. variance components ~1e-7 (relative) short of the optimum. A few Newton
+# steps with central-difference gradient and Hessian reach it; a step is kept only if it does not
+# worsen the criterion. Same procedure as the Python port.
+.newton_polish <- function(th, s, twofold, steps = 8) {
+  if (!all(is.finite(th))) return(th)
+  f <- function(t) .neg_reml(t, s, twofold)
+  k <- length(th); E <- diag(k); best <- f(th)
+  for (it in seq_len(steps)) {
+    g <- vapply(seq_len(k), function(i) (f(th + 1e-5 * E[, i]) - f(th - 1e-5 * E[, i])) / 2e-5, 0)
+    H <- matrix(0, k, k); h <- 1e-4
+    for (i in seq_len(k)) for (j in i:k) {
+      a <- E[, i] * h; b <- E[, j] * h
+      H[i, j] <- H[j, i] <- (f(th + a + b) - f(th + a - b) - f(th - a + b) + f(th - a - b)) / (4 * h * h)
+    }
+    if (any(eigen(H, symmetric = TRUE, only.values = TRUE)$values <= 0)) break
+    new <- tryCatch(th - solve(H, g), error = function(e) NULL)
+    if (is.null(new)) break
+    fn <- f(new)
+    if (!is.finite(fn) || fn > best + 1e-12) break
+    done <- max(abs(new - th)) < 1e-12
+    th <- new; best <- fn
+    if (done) break
+  }
+  th
+}
+
 #' REML estimation of one-fold and two-fold nested error models (low level)
 #'
 #' @param y Response vector.
@@ -75,7 +102,7 @@ fit_nested <- function(y, X, acodes, scodes = NULL) {
                        control = list(eval.max = 2000, iter.max = 1000, rel.tol = 1e-14, x.tol = 1e-12))
     if (is.null(best) || r$objective < best$objective) best <- r
   }
-  th <- best$par
+  th <- .newton_polish(best$par, s, twofold)
   h <- 1e-4
   grad <- vapply(seq_along(th), function(i) {
     e <- replace(numeric(length(th)), i, h)

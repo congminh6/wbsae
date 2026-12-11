@@ -108,16 +108,26 @@ write_wbsae_from_dta <- function(d, path) {
 }
 
 # ---- shared datasets used across the test files -------------------------------------------
+# The fixtures are read with 'haven' (Suggests). Without it, or without the fixture files, the
+# test files that need them are skipped (skip_if_no_fx() at their top) instead of failing.
+HAVE_FX <- requireNamespace("haven", quietly = TRUE) &&
+  file.exists(file.path(fx_dir(), "pop_main.dta"))
+skip_if_no_fx <- function() {
+  testthat::skip_if_not(HAVE_FX, "needs the 'haven' package and the Stata fixtures (TESTING.md)")
+}
+
 CENSUS_VARS <- c("x1", "x2", "z1", "uno", "hhsize", "pvar", "weights")
-POP <- fx_read("pop_main")
-SVY <- fx_read("svy_main")
-PL <- POP$pvar[1]
-CEN <- tempfile(fileext = ".wbsae")
-sae_data_import(POP, CENSUS_VARS, "HID", "hhid", CEN, verbose = FALSE)
-SPOP <- fx_read("pop_small")
-SSVY <- fx_read("svy_small")
-SPL <- SPOP$pvar[1]
-SCEN <- tempfile(fileext = ".wbsae")
-sae_data_import(SPOP, CENSUS_VARS, "HID", "hhid", SCEN, verbose = FALSE)
-AUX <- fx_read("auxvec")
 X2 <- c("x1", "x2")
+if (HAVE_FX) {
+  POP <- fx_read("pop_main")
+  SVY <- fx_read("svy_main")
+  PL <- POP$pvar[1]
+  CEN <- tempfile(fileext = ".wbsae")
+  sae_data_import(POP, CENSUS_VARS, "HID", "hhid", CEN, verbose = FALSE)
+  SPOP <- fx_read("pop_small")
+  SSVY <- fx_read("svy_small")
+  SPL <- SPOP$pvar[1]
+  SCEN <- tempfile(fileext = ".wbsae")
+  sae_data_import(SPOP, CENSUS_VARS, "HID", "hhid", SCEN, verbose = FALSE)
+  AUX <- fx_read("auxvec")
+}

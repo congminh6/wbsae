@@ -34,7 +34,7 @@ fixture (`test_crosslang.py` / `test-crosslang.R`, ≤ 1e-9, and each package re
 | REML log likelihood | rel 1e-9 | |
 | skewness of a transform at Stata's λ / k | rel 1e-8 | exact check of `boxcox`, `ln(y−k)`, weighted skewness |
 | λ / k themselves | abs 5e-3 | Stata stops at \|skewness\| < 0.001; the ports solve the root exactly (known, documented difference) |
-| indicators from Stata's simulated vectors | rel 5e-7; counts and FGT0 rel 1e-12 | no random numbers involved, but `sae data export` writes the ydump in float precision |
+| indicators from Stata's simulated vectors | rel 5e-7; counts and FGT0 exact | aggregation and FGT / GE / Gini code, no random numbers involved; `sae data export` stores the ydump as float, so smooth indicators differ from Stata's (computed in double) at ~1e-8 |
 | simulations | \|mean z\| < 4/√n + 0.25; ≤ 5% of \|z\| > 4; median sd ratio in (0.6, 1.6) | different random-number generators: equality only in distribution |
 
 ## Workflow
@@ -42,7 +42,7 @@ fixture (`test_crosslang.py` / `test-crosslang.R`, ≤ 1e-9, and each package re
 ### When the Stata package or the test design changes (rare)
 
 1. In Stata: `global REPO "D:/Minh/sae_new"` then `do Stata/fixtures/make_test_fixtures.do` (a few minutes).
-2. `python Python/tests/fixtures/make_fixtures.py` (rebuilds the R ↔ Python parity file from `fixtures/stata`).
+2. `python Python/tests/fixtures/make_fixtures.py` (rebuilds the R ↔ Python parity file from the new data).
 3. `python tools/sync_fixtures.py` (copies into both packages, writes `SHA256SUMS`).
 4. Run both suites locally, then commit `fixtures/`, `Python/tests/fixtures/`, `R/wbsae/tests/testthat/fixtures/`.
 

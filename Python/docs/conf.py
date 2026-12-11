@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.abspath(".."))
 import wbsae  # noqa: E402
 
 project = "wbsae"
-author = "Minh Cong Nguyen, Paul Andres Corral Rodas, Joao Pedro Azevedo, Qinghua Zhao"
+author = "Minh Cong Nguyen, Paul Andres Corral Rodas, Joao Pedro Azevedo, Qinghua Zhao, Diana Carolina Garcia Rojas, Hoa Bao Nguyen"
 copyright = "2026, " + author
 release = wbsae.__version__
 version = ".".join(release.split(".")[:2])
