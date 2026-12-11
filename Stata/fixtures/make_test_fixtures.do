@@ -50,7 +50,7 @@ set type double         // every generated variable is double
 * 0. Paths and settings
 *------------------------------------------------------------------------------
 * $REPO = root of the git repository (the folder holding Python/, R/, Stata/).
-if ("$REPO" == "") global REPO "D:/Minh/sae_new"
+if ("$REPO" == "") global REPO "D:/Minh/wbsae"
 global FX "$REPO/fixtures/stata"
 capture mkdir "$REPO/fixtures"
 capture mkdir "$FX"

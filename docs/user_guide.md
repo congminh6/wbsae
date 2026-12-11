@@ -33,7 +33,7 @@ Both packages are pure code (no compiled extensions or plug-ins) and run on Wind
 **Python** (≥ 3.9; depends on numpy, scipy, pandas)
 
 ```bash
-pip install ./Python            # from the sae_new folder
+pip install ./Python            # from the repository folder
 pip install "./Python[test]"    # + pytest, statsmodels for the test suite
 ```
 
@@ -48,7 +48,7 @@ print(wbsae.__version__)        # 1.0.0
 
 ```r
 install.packages(c("jsonlite", "haven"))
-install.packages("R/wbsae", repos = NULL, type = "source")   # from the sae_new folder
+install.packages("R/wbsae", repos = NULL, type = "source")   # from the repository folder
 library(wbsae)
 ```
 

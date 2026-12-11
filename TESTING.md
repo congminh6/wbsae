@@ -42,7 +42,7 @@ fixture (`test_crosslang.py` / `test-crosslang.R`, ≤ 1e-9, and each package re
 
 ### When the Stata package or the test design changes (rare)
 
-1. In Stata: `global REPO "D:/Minh/sae_new"` then `do Stata/fixtures/make_test_fixtures.do` (a few minutes).
+1. In Stata: `global REPO "D:/Minh/wbsae"` then `do Stata/fixtures/make_test_fixtures.do` (a few minutes).
 2. `python Python/tests/fixtures/make_fixtures.py` (rebuilds the R ↔ Python parity file from the new data).
 3. `python tools/sync_fixtures.py` (copies into both packages, writes `SHA256SUMS`).
 4. Run both suites locally, then commit `fixtures/`, `Python/tests/fixtures/`, `R/wbsae/tests/testthat/fixtures/`.

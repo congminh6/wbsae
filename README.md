@@ -1,4 +1,4 @@
-# sae_new — R and Python ports of the World Bank `sae` Stata package
+# wbsae — R and Python ports of the World Bank `sae` Stata package
 
 Full re-implementation of [pcorralrodas/SAE-Stata-Package](https://github.com/pcorralrodas/SAE-Stata-Package)
 (`sae` v2.2.4, Mata library `lsae_povmap` 0.6) in two native packages, each with its own unit tests:
