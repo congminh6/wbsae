@@ -23,7 +23,10 @@ jobs:
           - { os: ubuntu-latest,  r: release }
           - { os: ubuntu-latest,  r: devel }
           - { os: ubuntu-latest,  r: oldrel-1 }
-          - { os: ubuntu-22.04,   r: '4.1' }     # oldest R in DESCRIPTION (testthat needs >= 4.1)
+          # Oldest R in DESCRIPTION (testthat needs >= 4.1). Today's CRAN versions of the test-only
+          # packages need newer R (haven -> S7 needs 4.2; lme4 -> Matrix needs 4.4), so this job
+          # installs from a dated Posit Package Manager snapshot from when R 4.1 was supported.
+          - { os: ubuntu-22.04,   r: '4.1', snapshot: 'https://packagemanager.posit.co/cran/__linux__/jammy/2023-03-01' }
           - { os: windows-latest, r: release }
           - { os: macos-latest,   r: release }
     env:
@@ -35,6 +38,11 @@ jobs:
         with:
           r-version: ${{ matrix.r }}
           use-public-rspm: true
+      - name: Pin a dated CRAN snapshot (old R only)
+        if: matrix.snapshot
+        run: |
+          echo 'options(repos = c(CRAN = "${{ matrix.snapshot }}"))' >> ~/.Rprofile
+          Rscript -e 'print(getOption("repos"))'
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: R/wbsae
