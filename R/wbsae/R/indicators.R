@@ -171,7 +171,7 @@ indicator_names <- function(fgt, plines, ge, gini) {
 #' @export
 direct_indicators <- function(y, w, area, aggids, indicators = "fgt0", plines = numeric(0), plv = NULL) {
   pi <- parse_indicators(indicators)
-  plan <- .agg_plan(as.numeric(area), aggids)
+  plan <- .agg_plan(as.numeric(.num_id(area, "area")), aggids)
   nm <- indicator_names(pi$fgt, plines, pi$ge, pi$gini)
   b <- .compute_block(as.numeric(y), as.numeric(w), plan, pi$fgt, plines, plv, pi$ge, pi$gini)
   out <- data.frame(Unit = plan$unit, nHHLDs = plan$nHHLDs, nIndividuals = b$nind)

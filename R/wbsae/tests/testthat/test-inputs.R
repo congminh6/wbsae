@@ -30,6 +30,8 @@ test_that("a factor area gives the same results as the numeric one", {
                                 plinevar = "pvar", mcrep = 5, bsrep = 0, indicators = "fgt0", aggids = 0,
                                 matin = cen_i)$estimates
   expect_equal(run(svf), run(svy_i))
+  expect_equal(direct_indicators(svy_i$E_Y, svy_i$hhsize, factor(svy_i$HID), aggids = c(0, 2), plines = 16.5),
+               direct_indicators(svy_i$E_Y, svy_i$hhsize, svy_i$HID, aggids = c(0, 2), plines = 16.5))
   svc <- svy_i; svc$HID <- paste0("A", svc$HID)
   expect_error(sae_model_h3(svc, Y ~ x1 + x2, area = "HID"), "must be numeric")
 })
