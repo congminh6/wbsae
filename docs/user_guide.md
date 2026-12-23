@@ -145,7 +145,8 @@ census files cannot be read; re-import the census from the original data.
 | `sae model reml2 y x1 x2, subarea(HID) area(2)` | `wbsae.model_reml2(svy, "y", ["x1","x2"], "HID", 2)` | `sae_model_reml2(svy, y ~ x1 + x2, subarea = "HID", area = 2)` |
 
 In R the dependent variable and covariates can be given as a formula (`y ~ x1 + x2`) or as
-`y = "y", x = c("x1", "x2")`. Survey weights (Stata `[aw=w]`) are given with `weights = "w"`.
+`y = "y", x = c("x1", "x2")`. A formula takes variable names only, since the same names are read
+from the census: create transformed variables, such as `log(y)`, first. Survey weights (Stata `[aw=w]`) are given with `weights = "w"`.
 
 ```python
 svy = pd.read_stata("survey.dta")
@@ -327,8 +328,8 @@ These shrink with `1/sqrt(mcrep)` (point estimates) and `1/sqrt(bsrep)` (MSE). U
 replications for final estimates than for exploration. A difference between two implementations, or
 between two runs, should be judged against this Monte Carlo error.
 
-R's packages set the global random-number state when `seed` is given (via `set.seed`). Python uses a
-local generator and does not change numpy's global state.
+In R, `seed` is set for the duration of a call (via `set.seed`) and the session's random-number state
+is restored afterwards. Python uses a local generator and does not change numpy's global state.
 
 ## 10. Validation against Stata
 

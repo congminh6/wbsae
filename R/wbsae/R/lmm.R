@@ -160,6 +160,7 @@
   yhat <- if (one_yhat) character(0) else .ssort(yhat)
   yhat2 <- if (one_yhat2) character(0) else .ssort(yhat2)
   df <- as.data.frame(data)
+  df[[area]] <- .num_id(df[[area]], area)
   df$.row <- seq_len(nrow(df))
   if (is.character(weights)) wcol <- weights
   else { df$.w <- if (is.null(weights)) 1 else as.numeric(weights); wcol <- ".w" }
@@ -326,9 +327,11 @@ print.sae_lmm <- function(x, ...) summary.sae_lmm(x)
 #'
 #' @param data Survey data frame.
 #' @param y Dependent variable name, or a formula \code{y ~ x1 + x2} (then \code{x} is
-#'   ignored).
+#'   ignored). A formula takes variable names only: create a transformed variable, such as
+#'   \code{log(y)}, before the call.
 #' @param x Covariate names (a constant is always added).
-#' @param area Area (cluster) variable for the location effect.
+#' @param area Area (cluster) variable for the location effect, with numeric identifiers (a
+#'   factor is converted from its labels, which must be numbers).
 #' @param weights Survey weights, as a variable name or a vector (Stata analytic weights,
 #'   \code{[aw=]}).
 #' @param varest Variance decomposition: \code{"h3"} (Henderson III, Van der Weide 2014) or
@@ -357,7 +360,7 @@ print.sae_lmm <- function(x, ...) summary.sae_lmm(x)
 #' @param bootstrap Draw those parameters by cluster bootstrap (forced for H3).
 #' @param matbeta Optional \code{.rds} path where the drawn parameters are saved (Stata
 #'   \code{matbeta()}).
-#' @param seed Random seed for the parameter draws.
+#' @param seed Random seed for the parameter draws. The session's random-number state is restored on exit.
 #' @param verbose Print the estimation results.
 #' @param ... Arguments passed to \code{fit_lmm}.
 #'

@@ -98,9 +98,11 @@
 #' non-sampled households with the observed welfare of the sampled ones.
 #'
 #' @param data Survey data frame.
-#' @param y Dependent variable name, or a formula \code{y ~ x1 + x2}.
+#' @param y Dependent variable name, or a formula \code{y ~ x1 + x2} of variable names (create a
+#'   transformed variable, such as \code{log(y)}, before the call).
 #' @param x Covariate names.
-#' @param area Area variable.
+#' @param area Area variable, with numeric identifiers (a factor is converted from its labels,
+#'   which must be numbers).
 #' @param matin Census file created with \code{\link{sae_data_import}}.
 #' @param pwcensus Census expansion factor.
 #' @param uniqid Household identifier (required).
@@ -113,7 +115,7 @@
 #'   households) and by \code{complex}.
 #' @param lny,bcox,lnskew Transformation of the dependent variable: log, zero-skewness Box-Cox
 #'   (\code{\link{bcskew0}}) or zero-skewness log-shift (\code{\link{lnskew0}}).
-#' @param seed Random seed (default 12345, as in Stata).
+#' @param seed Random seed (default 12345, as in Stata). The session's random-number state is restored on exit.
 #' @param plines Numeric poverty lines.
 #' @param plinevar Census poverty-line variable (not allowed with \code{appendsvy}).
 #' @param appendsvy Combine the census simulations with the survey sample (EB estimator);
@@ -166,6 +168,7 @@ sae_sim_reml <- function(data, y, x = NULL, area, matin, pwcensus, uniqid, mcrep
   aggids <- sort(as.numeric(.as_list(aggids)))
   .set_seed(seed)
   df <- as.data.frame(data)
+  df[[area]] <- .num_id(df[[area]], area)
   df <- df[stats::complete.cases(df[c(yx$y, yx$x, area, pwsurvey)]), , drop = FALSE]
   kept <- .ssort(.rmcoll(.cols(df, yx$x), yx$x))
   ft <- .fit_transform(as.numeric(df[[yx$y]]), lny, bcox, lnskew)
@@ -317,6 +320,7 @@ sae_sim_reml2 <- function(data, y, x = NULL, subarea, area, matin, pwcensus, uni
   aggids <- sort(as.numeric(.as_list(aggids)))
   .set_seed(seed)
   df <- as.data.frame(data)
+  df[[subarea]] <- .num_id(df[[subarea]], subarea)
   df <- df[stats::complete.cases(df[c(yx$y, yx$x, subarea, pwsurvey)]), , drop = FALSE]
   if (nchar(format(trunc(df[[subarea]][1]), scientific = FALSE)) < area)
     stop("The digit value for subarea should be less than the number of digits in area()")

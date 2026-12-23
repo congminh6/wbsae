@@ -30,7 +30,7 @@ make_population(
 
 \item{beta}{Coefficients \eqn{(\beta_0, \beta_1, \beta_2)}.}
 
-\item{seed}{Random seed (passed to \code{\link{set.seed}}).}
+\item{seed}{Random seed. The session's random-number state is restored on exit.}
 }
 \value{
 A data frame with one row per household and columns \code{dom}, \code{tdom},

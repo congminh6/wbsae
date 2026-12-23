@@ -48,11 +48,13 @@ sae_sim_elleb(data, y, x = NULL, area, ...)
 \item{data}{Survey data frame.}
 
 \item{y}{Dependent variable name, or a formula \code{y ~ x1 + x2} (then \code{x} is
-ignored).}
+ignored). A formula takes variable names only: create a transformed variable, such as
+\code{log(y)}, before the call.}
 
 \item{x}{Covariate names (a constant is always added).}
 
-\item{area}{Area (cluster) variable for the location effect.}
+\item{area}{Area (cluster) variable for the location effect, with numeric identifiers (a
+factor is converted from its labels, which must be numbers).}
 
 \item{matin}{Census file created with \code{\link{sae_data_import}}.}
 
@@ -97,7 +99,7 @@ string). The mean is always computed.}
 \item{s2s_spec}{Allow survey areas that are absent from the census (their location effects are
 drawn from \eqn{N(0, \sigma^2_\eta)} in the bootstrap).}
 
-\item{seed}{Random seed (default 123456789, as in Stata).}
+\item{seed}{Random seed (default 3498743, as in Stata). The session's random-number state is restored on exit.}
 
 \item{plines}{Numeric poverty lines.}
 

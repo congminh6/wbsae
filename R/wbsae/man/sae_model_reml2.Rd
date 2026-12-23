@@ -9,7 +9,8 @@ sae_model_reml2(data, y, x = NULL, subarea, area, verbose = FALSE)
 \arguments{
 \item{data}{Survey data frame.}
 
-\item{y}{Dependent variable name, or a formula \code{y ~ x1 + x2}.}
+\item{y}{Dependent variable name, or a formula \code{y ~ x1 + x2} of variable names (create a
+transformed variable, such as \code{log(y)}, before the call).}
 
 \item{x}{Covariate names.}
 

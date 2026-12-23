@@ -123,7 +123,7 @@ stepvif <- function(df, xvars, w, threshold) {
 #' @param pr Significance level in percent for keeping a variable.
 #' @param stepvif_threshold Maximum variance inflation factor.
 #' @param seed Seed of the auxiliary random variable used to obtain the alpha-model dependent
-#'   variable.
+#'   variable. The session's random-number state is restored on exit.
 #' @param method \code{"vselect"} (forward selection by AIC) or \code{"stepwise"}.
 #' @return An object of class \code{sae_auto}: a list with \code{model} (final
 #'   \code{sae_lmm} fit), \code{xvarlist}, \code{zvarlist}, \code{yhatlist},

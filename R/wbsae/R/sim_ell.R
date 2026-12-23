@@ -40,7 +40,7 @@
 #' @param bootstrap Cluster bootstrap instead of parametric drawing (always used for H3).
 #' @param eta,epsilon \code{"normal"} or \code{"nonnormal"}.
 #' @param ebest Empirical-best location effects; defaults to the setting of \code{model}.
-#' @param seed Random seed.
+#' @param seed Random seed. The session's random-number state is restored on exit.
 #' @param vce OLS variance estimator used in the bootstrap refits; defaults to the model's.
 #'
 #' @details Parametric drawing (ELL only): \eqn{\beta \sim N(\hat\beta_{GLS}, \hat V_{GLS})},
@@ -109,7 +109,7 @@ draw_parameters <- function(model, rep, bootstrap = FALSE, eta = "normal", epsil
 #' @param ebest Draw the location effects of sampled areas from their empirical-best conditional
 #'   distribution (requires \code{bootstrap = TRUE} and \code{new = TRUE}). Not recommended; use
 #'   \code{\link{sae_sim_h3}} for CensusEB.
-#' @param seed Random seed (default 123456789, as in Stata).
+#' @param seed Random seed (default 123456789, as in Stata). The session's random-number state is restored on exit.
 #' @param ydump Path of a \code{.wbsae} file in which every simulated welfare vector is saved
 #'   (see \code{\link{sae_data_export}}, \code{\link{sae_proc_indicators}}).
 #' @param ydumpdta Optional path to which the ydump is also exported (\code{.dta}, \code{.csv},
