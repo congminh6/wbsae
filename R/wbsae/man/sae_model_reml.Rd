@@ -9,11 +9,13 @@ sae_model_reml(data, y, x = NULL, area, verbose = FALSE)
 \arguments{
 \item{data}{Survey data frame.}
 
-\item{y}{Dependent variable name, or a formula \code{y ~ x1 + x2}.}
+\item{y}{Dependent variable name, or a formula \code{y ~ x1 + x2} of variable names (create a
+transformed variable, such as \code{log(y)}, before the call).}
 
 \item{x}{Covariate names.}
 
-\item{area}{Area variable.}
+\item{area}{Area variable, with numeric identifiers (a factor is converted from its labels,
+which must be numbers).}
 
 \item{verbose}{Print the results.}
 }

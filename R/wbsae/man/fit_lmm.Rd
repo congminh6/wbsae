@@ -41,11 +41,13 @@ sae_model_ell(data, y, x = NULL, area, ...)
 \item{data}{Survey data frame.}
 
 \item{y}{Dependent variable name, or a formula \code{y ~ x1 + x2} (then \code{x} is
-ignored).}
+ignored). A formula takes variable names only: create a transformed variable, such as
+\code{log(y)}, before the call.}
 
 \item{x}{Covariate names (a constant is always added).}
 
-\item{area}{Area (cluster) variable for the location effect.}
+\item{area}{Area (cluster) variable for the location effect, with numeric identifiers (a
+factor is converted from its labels, which must be numbers).}
 
 \item{weights}{Survey weights, as a variable name or a vector (Stata analytic weights,
 \code{[aw=]}).}
@@ -90,7 +92,7 @@ per-area GLS matrices are inverted in closed form, which gives the same results.
 \item{matbeta}{Optional \code{.rds} path where the drawn parameters are saved (Stata
 \code{matbeta()}).}
 
-\item{seed}{Random seed for the parameter draws.}
+\item{seed}{Random seed for the parameter draws. The session's random-number state is restored on exit.}
 
 \item{verbose}{Print the estimation results.}
 

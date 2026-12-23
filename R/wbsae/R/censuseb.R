@@ -91,6 +91,7 @@
 #' @param mcrep Number of Monte Carlo simulations for the point estimates.
 #' @param bsrep Number of bootstrap replications for the MSE (0 for no MSE).
 #' @param varest \code{"h3"} or \code{"ell"}.
+#' @param seed Random seed (default 3498743, as in Stata). The session's random-number state is restored on exit.
 #' @param bcox Box-Cox transformation of the dependent variable with zero skewness
 #'   (\code{\link{bcskew0}}).
 #' @param lnskew Log-shift transformation \eqn{\ln(y - k)} with zero skewness
@@ -209,6 +210,7 @@ sae_sim_censuseb <- function(data, y, x = NULL, area, matin, pwcensus, uniqid, m
   }
   .set_seed(seed)
   df <- as.data.frame(data)
+  df[[area]] <- .num_id(df[[area]], area)
   wvec <- NULL
   if (is.character(weights)) wvec <- as.numeric(df[[weights]])
   else if (!is.null(weights)) { wvec <- as.numeric(weights); df$.w <- wvec; weights <- ".w" }

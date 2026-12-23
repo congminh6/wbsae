@@ -24,11 +24,13 @@ sae_model_auto(
 \item{data}{Survey data frame.}
 
 \item{y}{Dependent variable name, or a formula \code{y ~ x1 + x2} (then \code{x} is
-ignored).}
+ignored). A formula takes variable names only: create a transformed variable, such as
+\code{log(y)}, before the call.}
 
 \item{x}{Covariate names (a constant is always added).}
 
-\item{area}{Area (cluster) variable for the location effect.}
+\item{area}{Area (cluster) variable for the location effect, with numeric identifiers (a
+factor is converted from its labels, which must be numbers).}
 
 \item{weights}{Survey weights, as a variable name or a vector (Stata analytic weights,
 \code{[aw=]}).}
@@ -45,7 +47,7 @@ ignored).}
 \item{stepvif_threshold}{Maximum variance inflation factor.}
 
 \item{seed}{Seed of the auxiliary random variable used to obtain the alpha-model dependent
-variable.}
+variable. The session's random-number state is restored on exit.}
 
 \item{method}{\code{"vselect"} (forward selection by AIC) or \code{"stepwise"}.}
 

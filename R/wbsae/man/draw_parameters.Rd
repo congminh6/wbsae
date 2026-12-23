@@ -26,7 +26,7 @@ draw_parameters(
 
 \item{ebest}{Empirical-best location effects; defaults to the setting of \code{model}.}
 
-\item{seed}{Random seed.}
+\item{seed}{Random seed. The session's random-number state is restored on exit.}
 
 \item{vce}{OLS variance estimator used in the bootstrap refits; defaults to the model's.}
 }

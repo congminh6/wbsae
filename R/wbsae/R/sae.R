@@ -127,7 +127,7 @@ sae <- function(cmd, subcmd, ...) {
 #' @param sigma_psu Standard deviation of the cluster effect \eqn{u_2}.
 #' @param sigma_eps Standard deviation of the household error \eqn{e}.
 #' @param beta Coefficients \eqn{(\beta_0, \beta_1, \beta_2)}.
-#' @param seed Random seed (passed to \code{\link{set.seed}}).
+#' @param seed Random seed. The session's random-number state is restored on exit.
 #'
 #' @details
 #' Log welfare is \eqn{Y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + u_1 + u_2 + e}, with \eqn{x_1}
@@ -150,7 +150,7 @@ sae <- function(cmd, subcmd, ...) {
 #' @export
 make_population <- function(n_obs = 20000, area_size = 500, psu_size = 50, sigma_eta = 0.15, sigma_psu = 0.07,
                             sigma_eps = 0.25, beta = c(3, 0.03, -0.04), seed = 734137) {
-  set.seed(seed)
+  .set_seed(seed)
   i <- 0:(n_obs - 1)
   dom <- i %/% area_size + 1
   psu <- i %/% psu_size + 1
@@ -179,7 +179,7 @@ make_population <- function(n_obs = 20000, area_size = 500, psu_size = 50, sigma
 #' @param pop Population data frame, e.g. from \code{\link{make_population}}.
 #' @param frac Sampling fraction within each group.
 #' @param by Name of the grouping variable.
-#' @param seed Random seed.
+#' @param seed Random seed. The session's random-number state is restored on exit.
 #' @details At least three households are drawn in every group (the minimum cluster size
 #'   used by the first stage).
 #' @return The sampled rows of \code{pop}, in their original order.
@@ -190,7 +190,7 @@ make_population <- function(n_obs = 20000, area_size = 500, psu_size = 50, sigma
 #' table(table(svy$HID))     # 10 households in each of the 100 areas
 #' @export
 make_survey <- function(pop, frac = 0.2, by = "HID", seed = 1) {
-  set.seed(seed)
+  .set_seed(seed)
   idx <- unlist(lapply(split(seq_len(nrow(pop)), pop[[by]]), function(r) {
     k <- max(round(frac * length(r)), 3)
     sort(r[sample.int(length(r), k)])

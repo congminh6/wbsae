@@ -51,11 +51,13 @@ sae_sim_ell(data, y, x = NULL, area, ..., new = TRUE)
 \item{data}{Survey data frame.}
 
 \item{y}{Dependent variable name, or a formula \code{y ~ x1 + x2} (then \code{x} is
-ignored).}
+ignored). A formula takes variable names only: create a transformed variable, such as
+\code{log(y)}, before the call.}
 
 \item{x}{Covariate names (a constant is always added).}
 
-\item{area}{Area (cluster) variable for the location effect.}
+\item{area}{Area (cluster) variable for the location effect, with numeric identifiers (a
+factor is converted from its labels, which must be numbers).}
 
 \item{matin}{Census file created with \code{\link{sae_data_import}}.}
 
@@ -98,7 +100,7 @@ for H3).}
 distribution (requires \code{bootstrap = TRUE} and \code{new = TRUE}). Not recommended; use
 \code{\link{sae_sim_h3}} for CensusEB.}
 
-\item{seed}{Random seed (default 123456789, as in Stata).}
+\item{seed}{Random seed (default 123456789, as in Stata). The session's random-number state is restored on exit.}
 
 \item{ydump}{Path of a \code{.wbsae} file in which every simulated welfare vector is saved
 (see \code{\link{sae_data_export}}, \code{\link{sae_proc_indicators}}).}

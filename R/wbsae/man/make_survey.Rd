@@ -13,7 +13,7 @@ make_survey(pop, frac = 0.2, by = "HID", seed = 1)
 
 \item{by}{Name of the grouping variable.}
 
-\item{seed}{Random seed.}
+\item{seed}{Random seed. The session's random-number state is restored on exit.}
 }
 \value{
 The sampled rows of \code{pop}, in their original order.

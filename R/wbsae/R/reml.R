@@ -153,9 +153,11 @@ fit_nested <- function(y, X, acodes, scodes = NULL) {
 #' (\code{\link{sae_sim_reml}}).
 #'
 #' @param data Survey data frame.
-#' @param y Dependent variable name, or a formula \code{y ~ x1 + x2}.
+#' @param y Dependent variable name, or a formula \code{y ~ x1 + x2} of variable names (create a
+#'   transformed variable, such as \code{log(y)}, before the call).
 #' @param x Covariate names.
-#' @param area Area variable.
+#' @param area Area variable, with numeric identifiers (a factor is converted from its labels,
+#'   which must be numbers).
 #' @param verbose Print the results.
 #' @details Survey weights and heteroskedasticity are not part of this model. Collinear
 #'   covariates are dropped. The restricted likelihood is maximised with respect to the
@@ -176,6 +178,7 @@ fit_nested <- function(y, X, acodes, scodes = NULL) {
 sae_model_reml <- function(data, y, x = NULL, area, verbose = FALSE) {
   yx <- .parse_yx(y, x)
   df <- as.data.frame(data); df$.row <- seq_len(nrow(df))
+  df[[area]] <- .num_id(df[[area]], area)
   df <- df[stats::complete.cases(df[c(yx$y, yx$x, area)]), , drop = FALSE]
   kept <- .ssort(.rmcoll(.cols(df, yx$x), yx$x))
   df <- df[order(df[[area]]), , drop = FALSE]
@@ -232,6 +235,7 @@ print.sae_reml <- function(x, ...) {
 sae_model_reml2 <- function(data, y, x = NULL, subarea, area, verbose = FALSE) {
   yx <- .parse_yx(y, x)
   df <- as.data.frame(data); df$.row <- seq_len(nrow(df))
+  df[[subarea]] <- .num_id(df[[subarea]], subarea)
   df <- df[stats::complete.cases(df[c(yx$y, yx$x, subarea)]), , drop = FALSE]
   if (nchar(format(trunc(df[[subarea]][1]), scientific = FALSE)) < area)
     stop("The digit value for subarea should be less than the number of digits in area()")

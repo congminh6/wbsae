@@ -32,7 +32,8 @@ sae_sim_reml2(
 \arguments{
 \item{data}{Survey data frame.}
 
-\item{y}{Dependent variable name, or a formula \code{y ~ x1 + x2}.}
+\item{y}{Dependent variable name, or a formula \code{y ~ x1 + x2} of variable names (create a
+transformed variable, such as \code{log(y)}, before the call).}
 
 \item{x}{Covariate names.}
 
@@ -61,7 +62,7 @@ households) and by \code{complex}.}
 \item{lny, bcox, lnskew}{Transformation of the dependent variable: log, zero-skewness Box-Cox
 (\code{\link{bcskew0}}) or zero-skewness log-shift (\code{\link{lnskew0}}).}
 
-\item{seed}{Random seed (default 12345, as in Stata).}
+\item{seed}{Random seed (default 12345, as in Stata). The session's random-number state is restored on exit.}
 
 \item{plines}{Numeric poverty lines.}
 

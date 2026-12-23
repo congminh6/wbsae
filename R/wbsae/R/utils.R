@@ -137,7 +137,32 @@ pline_name <- function(pl) {
   m
 }
 
-.set_seed <- function(seed) if (!is.null(seed)) set.seed(seed)
+# Set the seed for the calling function only: the session's random-number state is restored
+# when that function returns, so a call does not reset the user's own random numbers.
+.set_seed <- function(seed, envir = parent.frame()) {
+  if (is.null(seed)) return(invisible(NULL))
+  genv <- globalenv()
+  old <- if (exists(".Random.seed", envir = genv, inherits = FALSE)) get(".Random.seed", envir = genv, inherits = FALSE)
+  restore <- function() {
+    if (!is.null(old)) assign(".Random.seed", old, envir = genv)
+    else if (exists(".Random.seed", envir = genv, inherits = FALSE)) rm(".Random.seed", envir = genv)
+  }
+  do.call(on.exit, list(as.call(list(restore)), add = TRUE), envir = envir)
+  set.seed(seed)
+  invisible(NULL)
+}
+
+# Area identifiers are matched with the numeric identifiers of the census, so a factor (or
+# character) column is converted from its labels; as.numeric() alone would return the factor
+# codes.
+.num_id <- function(v, name) {
+  if (is.null(v)) stop(sprintf("Variable '%s' not found in the data", name))
+  if (is.numeric(v)) return(v)
+  out <- suppressWarnings(as.numeric(as.character(v)))
+  if (any(is.na(out) & !is.na(v)))
+    stop(sprintf("The identifier '%s' must be numeric (it is matched with the census identifiers)", name))
+  out
+}
 
 .dot <- function(z, verbose) {
   if (verbose) {
@@ -146,11 +171,25 @@ pline_name <- function(pl) {
   }
 }
 
-# allow y to be a formula y ~ x1 + x2
+# allow y to be a formula y ~ x1 + x2 of variable names. Terms are not evaluated (the same names
+# are read from the census file), so a transformation such as log(y) or I(x^2) is refused rather
+# than silently replaced by the variable it contains.
 .parse_yx <- function(y, x) {
   if (inherits(y, "formula")) {
+    if (length(y) != 3L) stop("The formula must have a dependent variable: y ~ x1 + x2")
+    if (!is.name(y[[2L]]))
+      stop(sprintf("The dependent variable in the formula must be a variable name, not %s. Create it as a variable first.",
+                   deparse1(y[[2L]])))
+    if ("." %in% all.vars(y[[3L]])) stop("'.' is not supported in the formula: please list the covariates")
     tt <- stats::terms(y)
-    return(list(y = all.vars(y)[1], x = attr(tt, "term.labels")))
+    labs <- attr(tt, "term.labels")
+    calls <- lapply(labs, str2lang)
+    bad <- labs[!vapply(calls, is.name, logical(1))]
+    if (length(bad))
+      stop("Covariates in the formula must be variable names, not ", paste(bad, collapse = ", "),
+           ". Create them as variables in the survey and the census first.")
+    if (attr(tt, "intercept") == 0) stop("A constant is always included: please remove '- 1' or '+ 0' from the formula")
+    return(list(y = as.character(y[[2L]]), x = vapply(calls, as.character, "")))
   }
   list(y = y, x = .as_list(x))
 }
